@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Il pensiero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un gioco da tavolo di carta, caldo e allegro, come tessere di legno.
+   IDEA: la torre della rivista diventa un cantiere: impalcature che si fanno pietra, scalette a pioli che si accendono.
+   PICTURE: la torre intera, sempre tutta sullo schermo, senza scorrere.
+   COLOUR and TYPE: carta crema e pietra, i colori originali di Elias per le scalette; Cinzel per il titolo, Nunito per le lettere.
+   LAYOUT: una riga di testa sottile, la torre che riempie lo schermo, una barra per scrivere che compare solo quando tocchi una parola. */
+:root{color-scheme:light;
+ --bg:light-dark(#F6F1E7,#151B2E);--ink:light-dark(#2B2B2B,#F3EEE4);--soft:light-dark(#6B6253,#A9B0C7);
+ --tile:light-dark(#FFFFFF,#2A3352);--tileE:light-dark(#FBF8F2,#1E2640);--edge:light-dark(#CFC4AF,#3A4466);
+ --shadow:light-dark(#D9CFBC,#0B1020);--frase:light-dark(#B03A2E,#FFD866);--panel:light-dark(#FFFDF8,#1C2338);
+ --sel:light-dark(#2B2B2B,#FFD866);--gold:#E8B730;
+ --stone:light-dark(#E2D5B6,#4A4436);--stoneE:light-dark(#A8946A,#7A6C4E);--stoneS:light-dark(#C9B892,#2C281F);--scaf:light-dark(#B89B6A,#8E7A55);--veil:light-dark(#5B5346,#0E1324);--grey:light-dark(#B3AB9C,#596079)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;
+ display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:8px;padding:4px 8px 6px}
+h1{font:900 22px/1.05 Nunito,sans-serif;margin:0;flex:1;white-space:nowrap}
+.tb{display:flex;gap:4px}
+button{font:800 15px Nunito,sans-serif;min-height:40px;min-width:40px;padding:0 12px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.g{background:transparent;color:var(--ink);border-color:var(--edge)}
+button[aria-pressed=true].t{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.legrow{display:flex;align-items:center;gap:8px;padding:6px 6px 0}
+.info{flex:1;text-align:center;font-size:16px;font-weight:700;color:var(--soft)}
+.info span{text-shadow:0 0 1px rgb(0 0 0 / .35)}
+.info .k{display:inline-flex;align-items:center;gap:4px;color:var(--ink)}
+.dot{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:10px;font-weight:900;flex:none}
+.fig{flex:1;min-height:0;position:relative}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.panel{flex:none;height:calc(196px + env(safe-area-inset-bottom));padding:4px 6px env(safe-area-inset-bottom);background:var(--panel);border-top:1px solid var(--edge);position:relative;display:flex;flex-direction:column}
+.toast{min-height:44px;padding:4px 8px;font-weight:700;font-size:15px;text-align:center;transition:opacity .4s;line-height:1.3}
+.toast small{display:block;font-weight:500;color:var(--soft);font-size:13px}
+.toast.off{opacity:0}
+.panel:has(#kb:not([hidden])) #msg{display:none}
+.pt{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:7;display:flex;align-items:center;gap:8px;padding:4px 14px 4px 12px;border-radius:24px;background:var(--panel);color:var(--ink);border:2px solid var(--ink);box-shadow:0 3px 10px rgb(0 0 0 / .25);font-family:Nunito,sans-serif;line-height:1}
+.pt small{font-size:12px;font-weight:900;letter-spacing:1px;color:var(--soft)}
+.pt b{font-size:28px;font-weight:900;min-width:1ch;text-align:center}
+.pt.su b{animation:ptSu .7s}.pt.giu b{animation:ptGiu .7s}
+@keyframes ptSu{0%{transform:scale(1)}35%{transform:scale(1.45);color:#008000}100%{transform:scale(1)}}
+@keyframes ptGiu{0%{transform:translateX(0)}20%{transform:translateX(-4px);color:#D7263D}40%{transform:translateX(4px);color:#D7263D}60%{transform:translateX(-3px)}100%{transform:translateX(0)}}
+.ptd{position:fixed;left:96px;top:calc(14px + env(safe-area-inset-top));z-index:7;font:900 24px Nunito,sans-serif;pointer-events:none;animation:ptVola 1.1s ease-out forwards}
+@keyframes ptVola{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+.qf{position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:7;width:42px;height:42px;border-radius:50%;padding:0;background:var(--panel);color:var(--ink);border:2px solid var(--ink);font:900 21px Nunito,sans-serif;box-shadow:0 3px 10px rgb(0 0 0 / .25)}
+.tip .card{text-align:left;max-width:380px}
+.tip .card p{font-size:15.5px;line-height:1.4;margin:0 0 10px}
+.tip .card b.t{letter-spacing:.04em}
+.qb{width:44px;height:44px;border-radius:50%;font:900 20px Nunito,sans-serif;padding:0;flex:none;margin-right:6px}
+.help{position:fixed;inset:0;background:rgb(10 12 20 / .55);display:none;place-items:center;padding:14px;z-index:10}
+.help.on{display:grid;animation:fade .4s}
+.help .card{max-height:calc(100dvh - 28px);overflow:auto;text-align:left;padding:20px 18px}
+.help .card h2{font:900 22px Nunito,sans-serif;color:var(--frase);margin:0 0 10px;text-align:center}
+.help h3{font:800 15px Nunito,sans-serif;margin:14px 0 6px;color:var(--ink)}
+.help p,.help li{font-size:14.5px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
+.help ul{padding-left:18px;margin:0}
+.help .tipi{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:14px}
+.help .sw{width:34px;height:10px;border-radius:5px}
+.help .es{display:block;margin:6px auto 4px;max-width:260px;width:100%}
+.help .row{justify-content:center;margin-top:14px}
+#idle[hidden],.kb[hidden]{display:none}
+.kb{display:grid;gap:5px;flex:1;align-content:end;padding-bottom:5px}
+.kr{display:flex;gap:4px;justify-content:center}
+.kr button{flex:1;max-width:44px;min-width:0;min-height:42px;padding:0;font-size:18px;background:var(--tile);color:var(--ink);border:1px solid var(--edge);border-bottom-width:3px;border-radius:8px}
+.kb{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative}
+.kr button{-webkit-tap-highlight-color:transparent;transition:background .06s}
+.kr button.giu{transform:translateY(2px);border-bottom-width:1px;background:var(--tileE)}
+.pop{position:fixed;z-index:9;pointer-events:none;display:none;place-items:center;font:900 30px Nunito,sans-serif;background:var(--tile);color:var(--ink);border:1px solid var(--edge);border-radius:10px;box-shadow:0 6px 16px rgb(0 0 0 / .28)}
+.pop.on{display:grid}
+.kr button.w{max-width:none;flex:1.6;font-size:15px}
+.kr.az button{min-height:36px}
+.kr button.ok{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.menu{position:absolute;right:10px;bottom:calc(100% + 6px);background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:10px;display:grid;gap:8px;z-index:6;box-shadow:0 10px 30px rgb(0 0 0 / .2);min-width:200px}
+.menu[hidden]{display:none}
+.menu p{margin:0;font-size:13px;color:var(--soft);font-weight:700}
+.word{cursor:pointer;outline:none}
+.flip{animation:flip .8s cubic-bezier(.3,1.4,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes flip{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+.lad{transition:opacity .9s}
+.sfondo{opacity:.42;pointer-events:none}.sfondo rect{fill:var(--stone);stroke:var(--stoneE);stroke-width:1}.sfondo{visibility:hidden}.sfondo.su{visibility:visible}
+.lad.sel{opacity:1!important}
+.lad.sel path:nth-child(1),.lad.sel path:nth-child(2){stroke-width:11px}.lad.sel path:nth-child(n+3){stroke-width:5.5px}
+.lad.dim{opacity:.18!important}
+.lit{animation:glow 2s ease-out}
+@keyframes glow{0%{filter:drop-shadow(0 0 0 transparent)}30%{filter:drop-shadow(0 0 8px currentColor)}100%{filter:drop-shadow(0 0 0 transparent)}}
+.pulse{animation:pulse 1.4s ease-in-out 2}
+@keyframes pulse{50%{opacity:.25}}
+.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.scaf{transition:opacity 1s}
+.built .scaf{opacity:0}
+.stone{opacity:0}.built .stone{opacity:1}
+.lad path{transition:stroke .8s,stroke-width .6s}
+.lad.off:not(.sel) path{stroke:var(--grey)}
+.lad.off:not(.sel) path:nth-child(1),.lad.off:not(.sel) path:nth-child(2){stroke-width:3px}
+.lad.off:not(.sel) path:nth-child(n+3){stroke-width:1.6px}
+.over{position:fixed;inset:0;background:rgb(10 12 20 / .55);display:none;place-items:center;padding:20px;z-index:8}
+.over.on{display:grid;animation:fade .8s}
+@keyframes fade{from{opacity:0}}
+.card{background:var(--panel);border-radius:18px;max-width:420px;width:100%;padding:24px 20px;text-align:center;box-shadow:0 20px 60px rgb(0 0 0 / .35)}
+.card h2{font:700 15px Nunito,sans-serif;color:var(--soft);margin:0 0 8px}
+.frase{font:900 clamp(32px,9vw,46px)/1.12 Nunito,sans-serif;color:var(--frase);margin:4px 0 14px;text-wrap:balance;animation:frasein 1.2s cubic-bezier(.2,.8,.2,1)}
+@keyframes frasein{from{opacity:0;transform:scale(.85);letter-spacing:.2em}}
+.stars{font-size:26px;color:var(--gold);letter-spacing:.1em;margin:6px 0}
+.bonus{color:var(--gold);font-weight:900;margin:0 0 10px}
+.grid{font-size:22px;letter-spacing:.1em;margin:4px 0 14px}
+.card .row{display:flex;gap:8px;justify-content:center}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+
+.vite{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:7;font-size:19px;letter-spacing:1px;color:#D7263D;background:var(--panel);border:1.5px solid var(--edge);border-radius:20px;padding:5px 9px;box-shadow:0 3px 10px rgb(0 0 0 / .15);line-height:1}
+.vite .persa{color:var(--edge);filter:grayscale(1)}
+.omfin .vp{color:var(--edge)}
+#om{pointer-events:none}
+#om line{stroke:var(--ink);stroke-linecap:round;stroke-width:4.4}
+#om line.st{stroke-width:3.8} #om line.br{stroke-width:3.6} #om line.av{stroke-width:3.1}
+#om .busto,#om circle,#om .pd{fill:var(--ink)}
+#om .dietro{opacity:.5}
+#om [class^="c"],#om [class^="s"],#om [class^="o"],#om [class^="a"]{transform-origin:0 0}
+/* fermo */
+.fermo .oA{transform:rotate(8deg)} .fermo .oB{transform:rotate(-6deg)} .fermo .aA,.fermo .aB{transform:rotate(-12deg)}
+.fermo .cA{transform:rotate(-4deg)} .fermo .cB{transform:rotate(5deg)} .fermo .corpo{animation:respira 2.4s ease-in-out infinite}
+/* camminata: gambe e braccia opposte, ginocchio che si piega dietro */
+.cammina .cA{animation:coscia .62s linear infinite} .cammina .cB{animation:coscia .62s linear infinite -.31s}
+.cammina .sA{animation:stinco .62s linear infinite} .cammina .sB{animation:stinco .62s linear infinite -.31s}
+.cammina .oA{animation:spalla .62s linear infinite -.31s} .cammina .oB{animation:spalla .62s linear infinite}
+.cammina .aA,.cammina .aB{transform:rotate(-28deg)} .cammina .corpo{animation:dondola .31s ease-in-out infinite}
+/* corsa */
+.corre .cA{animation:cosciaC .38s linear infinite} .corre .cB{animation:cosciaC .38s linear infinite -.19s}
+.corre .sA{animation:stincoC .38s linear infinite} .corre .sB{animation:stincoC .38s linear infinite -.19s}
+.corre .oA{animation:spallaC .38s linear infinite -.19s} .corre .oB{animation:spallaC .38s linear infinite}
+.corre .aA,.corre .aB{transform:rotate(-80deg)} .corre .corpo{animation:dondolaC .19s ease-in-out infinite}
+/* salita della scala: mani in alto alternate, ginocchia piegate */
+.sale .oA{animation:manoS .5s ease-in-out infinite alternate} .sale .oB{animation:manoS .5s ease-in-out infinite alternate-reverse}
+.sale .aA,.sale .aB{transform:rotate(25deg)}
+.sale .cA{animation:piedeS .5s ease-in-out infinite alternate-reverse} .sale .cB{animation:piedeS .5s ease-in-out infinite alternate}
+.sale .sA{animation:ginoS .5s ease-in-out infinite alternate-reverse} .sale .sB{animation:ginoS .5s ease-in-out infinite alternate}
+/* salto */
+.salta .oA{transform:rotate(-150deg)} .salta .oB{transform:rotate(-120deg)} .salta .cA{transform:rotate(-55deg)} .salta .sA{transform:rotate(80deg)} .salta .cB{transform:rotate(-20deg)} .salta .sB{transform:rotate(60deg)}
+/* festa */
+.festa .oA{animation:evv .32s ease-in-out infinite alternate} .festa .oB{animation:evv .32s ease-in-out infinite alternate-reverse} .festa .aA,.festa .aB{transform:rotate(15deg)}
+.festa .corpo{animation:salto .5s ease-in-out infinite alternate} .festa .cA{transform:rotate(-10deg)} .festa .cB{transform:rotate(12deg)}
+/* inciampo */
+.inciampa .corpo{animation:cadi 1.1s ease-in-out;transform-origin:0 0} .inciampa .oA{transform:rotate(-120deg)} .inciampa .oB{transform:rotate(60deg)}
+@keyframes respira{50%{transform:translateY(-.6px)}}
+@keyframes coscia{0%{transform:rotate(-28deg)}50%{transform:rotate(26deg)}100%{transform:rotate(-28deg)}}
+@keyframes stinco{0%{transform:rotate(4deg)}45%{transform:rotate(8deg)}65%{transform:rotate(62deg)}85%{transform:rotate(30deg)}100%{transform:rotate(4deg)}}
+@keyframes spalla{0%{transform:rotate(-30deg)}50%{transform:rotate(30deg)}100%{transform:rotate(-30deg)}}
+@keyframes dondola{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.4px)}}
+@keyframes cosciaC{0%{transform:rotate(-55deg)}50%{transform:rotate(38deg)}100%{transform:rotate(-55deg)}}
+@keyframes stincoC{0%{transform:rotate(20deg)}40%{transform:rotate(15deg)}65%{transform:rotate(105deg)}85%{transform:rotate(70deg)}100%{transform:rotate(20deg)}}
+@keyframes spallaC{0%{transform:rotate(-60deg)}50%{transform:rotate(55deg)}100%{transform:rotate(-60deg)}}
+@keyframes dondolaC{0%,100%{transform:translateY(0) rotate(10deg)}50%{transform:translateY(-2.6px) rotate(10deg)}}
+@keyframes manoS{from{transform:rotate(-165deg)}to{transform:rotate(-120deg)}}
+@keyframes piedeS{from{transform:rotate(-70deg)}to{transform:rotate(-15deg)}}
+@keyframes ginoS{from{transform:rotate(95deg)}to{transform:rotate(25deg)}}
+@keyframes evv{from{transform:rotate(-170deg)}to{transform:rotate(-140deg)}}
+@keyframes salto{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+@keyframes cadi{0%{transform:none}25%{transform:translate(8px,2px) rotate(75deg)}70%{transform:translate(8px,2px) rotate(75deg)}100%{transform:none}}
+.omfin{display:block;font-size:30px;letter-spacing:2px}
+.stars small{display:block;font:700 14px Nunito,sans-serif;color:var(--soft);letter-spacing:0}
+.bravo{text-align:center;padding:6px 8px 0;min-height:70px}
+.bravo:empty{display:none}
+.bravo .bw{font:900 30px/1.1 Nunito,sans-serif;color:var(--frase);display:inline-block;animation:bravoin .7s cubic-bezier(.2,1.6,.4,1) both}
+.bravo .bs{color:var(--gold);font-size:20px;letter-spacing:.3em;display:block;animation:fade .9s .3s both}
+.bravo .bp{display:block;font-size:13px;font-weight:700;color:var(--soft);margin-top:4px}
+.bravo .bar{display:block;height:6px;border-radius:3px;background:var(--edge);margin:4px auto 0;max-width:240px;overflow:hidden}
+.bravo .bar i{display:block;height:100%;background:var(--gold);border-radius:3px;transition:width 1s .4s}
+@keyframes bravoin{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+.sol-base{font:900 clamp(17px,4.6vw,22px)/1.2 Nunito,sans-serif;color:var(--soft);margin:2px 0 4px}
+.sol-freccia{font-size:20px;color:var(--gold);margin:0}
+.over .frase{font-size:clamp(46px,14vw,72px);margin:2px 0 12px}
+.cfx{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.cfx i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:cade linear forwards}
+@keyframes cade{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.lad.sel,.tile.hl .b,.flip,.lit,.pulse,.shake,.over.on{animation:none}.scaf,.lad{transition:none}}
+/*riquadro-compatto*/
+#over{padding:10px}
+#over .card{max-height:calc(100dvh - 20px)!important;overflow:auto!important;padding:14px 16px 0!important;overscroll-behavior:contain}
+#over .card h2{margin:0 0 4px}
+#over .frase{margin:2px 0 6px;line-height:1.08}
+#over .sol-freccia{margin:0}
+#over .stars{margin:2px 0}
+#over .bonus{margin:2px 0}
+#over .card .row{position:sticky;bottom:0;z-index:2;background:var(--panel);margin:8px -16px 0;padding:10px 16px 12px;flex-wrap:wrap;box-shadow:0 -10px 12px -12px rgb(0 0 0 / .35)}
+#over .note{margin:0 0 12px;font-size:12.5px}
+@media (max-height:740px){ #over .omfin{font-size:24px} #over .bw{font-size:24px} #over .card h2{font-size:13px} }
+</style>
+</head>
+<body>
+<main class="fig">
+ <svg id="tw" role="img" aria-label="La torre" preserveAspectRatio="xMidYMin meet"></svg>
+</main>
+<section class="panel">
+ <div class="toast" id="msg" role="status"></div>
+ <div id="idle">
+  <div class="legrow"><div class="info" id="info">Tocca una parola vuota per scriverla.</div><button id="menuB" class="g" type="button" aria-expanded="false" aria-label="Menu">···</button></div>
+  <div class="bravo" id="bravo" aria-live="polite"></div>
+ </div>
+ <div class="kb" id="kb" hidden></div>
+ <div class="pop" id="pop"></div>
+ <div class="menu" id="menu" hidden>
+  <p id="prog"></p>
+  <button id="suono" class="g" type="button">Suono sì</button>
+  <button id="codB" class="g" type="button">Codice studio</button>
+  <button id="reset" class="g" type="button">Ricomincia questa torre</button>
+  <p>Tocca una parola e scrivila con la tastiera qui sotto. La cima resta tutta coperta: prova a indovinarla quando vuoi. Se la indovini prima di finire la torre, vinci la stella d'oro. Tocca due volte la torre per ingrandire i due piani vicini.</p>
+ </div>
+</section>
+<div class="over" id="over" role="dialog" aria-modal="true" aria-labelledby="fh">
+ <div class="card">
+  <h2 id="fh">Torre completata! Ecco la soluzione</h2>
+  <p class="sol-base" id="fbase"></p>
+  <p class="sol-freccia">▲</p>
+  <p class="frase" id="ff"></p>
+  <div class="stars" id="fs"></div>
+  <p class="bonus" id="fb"></p>
+  <div class="grid" id="fg"></div>
+  <div class="row"><button id="copia" type="button">Copia risultato</button><button id="chiudi" type="button" class="g">Chiudi</button><button id="prossima" type="button" hidden>Prossima torre</button><button id="vaiP" type="button" hidden>Prossima torre</button></div>
+  <p class="note" id="fn"></p>
+  <p class="note" id="ftot" style="font-weight:700"></p>
+ </div>
+</div>
+<div class="pt" id="pt" aria-live="polite"><small>PUNTI</small><b id="ptN">0</b></div>
+<button id="qF" class="qf" type="button" aria-label="Aiuto: come si gioca">?</button>
+
+<div class="help tip" id="tip" role="dialog" aria-modal="true"><div class="card"><div id="tipT"></div><div class="row"><button id="tipAll" type="button" class="g">Regole complete</button><button id="tipOk" type="button">OK</button></div></div></div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="hh">
+ <div class="card">
+  <h2 id="hh">Come si gioca</h2>
+  <p><b>Scopo:</b> scoprire la frase in cima, che completa quella della base, salendo la torre piano per piano.</p>
+  <p>Ogni <b>scaletta</b> unisce due parole. Il colore dice il legame tra le due.</p>
+  <svg class="es" viewBox="0 0 260 150" aria-label="Esempio: BASSO diventa ALTO con una scaletta dei contrari">
+   <g font-family="Nunito,sans-serif" font-weight="900" font-size="20" text-anchor="middle">
+    <g fill="#FFFDF8" stroke="#C9B48F"><rect x="69" y="10" width="28" height="28" rx="5"/><rect x="100" y="10" width="28" height="28" rx="5"/><rect x="131" y="10" width="28" height="28" rx="5"/><rect x="162" y="10" width="28" height="28" rx="5"/></g>
+    <text x="83" y="31">A</text><text x="114" y="31">L</text><text x="145" y="31">T</text><text x="176" y="31">O</text>
+    <path d="M64 46H196M58 104H212" stroke="#E6C700" stroke-width="6" stroke-linecap="round"/>
+    <path d="M118 46L124 104M142 46L148 104" stroke="#E6C700" stroke-width="5"/>
+    <path d="M119 58H143M120 70H144M121 82H145M123 94H147" stroke="#E6C700" stroke-width="3"/>
+    <g fill="#FFFDF8" stroke="#C9B48F"><rect x="58" y="112" width="28" height="28" rx="5"/><rect x="89" y="112" width="28" height="28" rx="5"/><rect x="120" y="112" width="28" height="28" rx="5"/><rect x="151" y="112" width="28" height="28" rx="5"/><rect x="182" y="112" width="28" height="28" rx="5"/></g>
+    <text x="72" y="133">B</text><text x="103" y="133">A</text><text x="134" y="133">S</text><text x="165" y="133">S</text><text x="196" y="133">O</text>
+    <text x="162" y="80" font-size="11" text-anchor="start" fill="#B39B00">CONTRARIO</text>
+   </g>
+  </svg>
+  <h3>Cosa fare</h3>
+  <ul>
+   <li>Tocca una parola vuota: si colorano le sue scalette.</li>
+   <li>Guarda la parola all'altro capo e il colore, poi scrivi la parola e premi Invio.</li>
+   <li>A volte una scaletta tocca solo un pezzo di parola, o due parole vicine.</li>
+  </ul>
+  <h3>I colori delle scalette</h3>
+  <div class="tipi" id="tipiH"></div>
+  <h3>Punti</h3>
+  <ul>
+   <li><b>+1</b> per ogni parola indovinata.</li>
+   <li><b>−1</b> per ogni tentativo a vuoto, cioè senza nessuna lettera giusta al posto giusto.</li>
+   <li><b>0</b> per un tentativo sbagliato con almeno una lettera giusta: quelle lettere restano scritte.</li>
+  </ul>
+  <div class="row"><button id="helpOk" type="button">Ho capito, giochiamo</button></div>
+ </div>
+</div>
+
+<style>
+#codOv{overflow-y:auto;align-items:start;padding:12px 8px}#codOv .card{text-align:left;max-height:none;overflow:visible;margin:0 auto;padding:16px 14px 18px}#codOv .pp{display:none}#codOv .pp.on{display:block}
+#codOv .tit{font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:22px;line-height:1.1;letter-spacing:.04em;text-align:center;margin:0 0 4px;color:var(--ink)}
+#codOv .intro{text-align:center;margin:0 0 6px;font-size:15px}
+#codOv h2{font-size:24px;margin:0 0 8px;color:var(--ink)}
+#codOv .riga{display:flex;align-items:center;gap:12px;margin-top:10px}#codOv .riga .q{margin:0}#codOv .br{flex-basis:100%;height:0;margin-top:-6px}#codOv .q{margin:10px 0 5px;font-weight:800;color:var(--ink)}#codOv .chs{display:flex;flex-wrap:wrap;gap:6px}
+#codOv .ch{background:transparent;color:var(--ink);border:2px solid var(--edge);border-radius:999px;padding:8px 11px;font:inherit;font-size:15px;min-height:44px}
+#codOv .ch.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+#codOv select{font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid var(--edge);min-height:44px;background:var(--panel);color:var(--ink)}
+#codOv .cons{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:14px;line-height:1.4;text-align:left;cursor:pointer}
+#codOv .cons input{width:24px;height:24px;flex:none;margin:0;accent-color:#2b2620}
+#codOv details{font-size:13.5px;margin:4px 0 0 34px;text-align:left}#codOv summary{cursor:pointer;text-decoration:underline}
+#codOv .az{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#codOv .err{color:#D7263D;margin:6px 0 0}#codOv .err:empty{display:none}
+#codOv #qOk{width:100%;min-height:52px;font-size:18px}
+</style>
+<div class="over" id="codOv" style="z-index:30" role="dialog" aria-modal="true" aria-label="Prima di giocare"><div class="card">
+ <div class="pp" id="pp0">
+  <h1 class="tit">TORRE DI BABELE</h1>
+  <p class="intro">Cinque domande veloci, una volta sola.</p>
+  <div class="riga"><p class="q">Anno di nascita</p><select id="qAnno" aria-label="Anno di nascita"><option value="">Scegli</option></select></div>
+  <p class="q">Sesso</p><div class="chs" data-q="sesso"><button class="ch" data-v="F" type="button" aria-label="Femmina">F</button><button class="ch" data-v="M" type="button" aria-label="Maschio">M</button><button class="ch" data-v="altro" type="button">Altro</button><button class="ch" data-v="nd" type="button">Non rispondo</button></div>
+  <p class="q">Titolo di studio più alto</p><div class="chs" data-q="titolo_studio"><button class="ch" data-v="elementare" type="button">Primaria</button><button class="ch" data-v="media" type="button">Licenza media</button><button class="ch" data-v="diploma" type="button">Diploma</button><span class="br"></span><button class="ch" data-v="laurea_triennale" type="button" aria-label="Laurea triennale">Triennale</button><button class="ch" data-v="laurea_magistrale" type="button" aria-label="Laurea magistrale">Magistrale</button><button class="ch" data-v="post_laurea" type="button" aria-label="Dottorato o specializzazione">PhD</button></div>
+  <p class="q">Mano con cui scrivi</p><div class="chs" data-q="mano"><button class="ch" data-v="destra" type="button">Destra</button><button class="ch" data-v="sinistra" type="button">Sinistra</button><button class="ch" data-v="entrambe" type="button">Entrambe</button></div>
+  <p class="q">Fai cruciverba o altri giochi di parole?</p><div class="chs" data-q="giochi_parole"><button class="ch" data-v="mai" type="button">Mai</button><button class="ch" data-v="a_volte" type="button">A volte</button><button class="ch" data-v="spesso" type="button">Spesso</button></div>
+  <label class="cons"><input type="checkbox" id="consCk"><span>Acconsento a partecipare: risposte e tempi di gioco vengono registrati in forma anonima per uno studio sul linguaggio e la memoria.</span></label>
+  <details><summary>Leggi di più</summary><p id="consT">Il gioco registra solo le risposte, i tempi e le cinque informazioni qui sopra in modo completamente anonimo.<br>Non verranno chiesti altri dati personali.<br>Puoi chiedere la cancellazione dei tuoi dati anonimi in qualsiasi momento. <a id="consL" href="#" target="_blank" rel="noopener">Informativa completa</a></p></details>
+  <p class="err" id="qErr"></p>
+  <div class="az"><button id="qOk" type="button">Inizia a giocare</button></div></div>
+ <div class="pp" id="pp1"><h2>Codice studio</h2>
+  <p>Il tuo codice anonimo. Se hai cambiato telefono, scrivi qui quello vecchio: 4 cifre e una lettera.</p>
+  <input id="codIn" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="0001A" style="font-size:28px;font-weight:900;letter-spacing:.15em;text-align:center;width:100%;padding:12px;border-radius:12px;border:2px solid var(--edge);text-transform:uppercase">
+  <p class="err" id="codErr"></p>
+  <div class="az"><button id="codOk" type="button">Salva</button><button id="codNo" class="g" type="button">Chiudi</button></div></div>
+</div></div>
+<script src="config.js"></script>
+<script>window.TORRE_PROSSIMA="torre-9.html";window.TORRE_PROSSIMA_TESTO="Prossima torre";</script>
+<script>window.TORRE_ENDPOINT=window.TORRE_ENDPOINT||"";window.TORRE_N=2;</script>
+<script>
+/* Torre di Babele - registrazione dati per lo studio (v2: una riga per item).
+   Il telefono tiene, per ogni torre giocata, una riga riassuntiva per ogni parola (item)
+   e una per la partita, e le manda al foglio Google (Codice.gs) ogni volta che cambiano:
+   il foglio sostituisce la riga con lo stesso id, quindi resta sempre una riga per item.
+   Se manca la rete, le righe aspettano nel telefono. Nessun dato personale: solo il codice. */
+(function(){
+'use strict';
+const ENDPOINT = window.TORRE_ENDPOINT || '';
+const K_COD = 'torre-studio-codice', K_PROF = 'torre-studio-profilo', K_PUNTI = 'torre-studio-punti',
+      K_CODA = 'torre-studio-coda2', K_GIOC = 'torre-studio-giocate';
+const CONSENSO_VERSIONE = window.TORRE_CONSENSO || 'bozza-1';
+const RE_COD = /^\d{4}[A-Z]$/;
+const ls = { get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} } };
+const J = (k, d) => { try { return JSON.parse(ls.get(k) || 'null') ?? d } catch(e) { return d } };
+const now = () => performance.now();
+const dispositivo = (/iPhone|iPad/.test(navigator.userAgent)?'iOS':/Android/.test(navigator.userAgent)?'Android':/Mac/.test(navigator.userAgent)?'Mac':/Win/.test(navigator.userAgent)?'Windows':'altro')
+  + ' ' + Math.round(screen.width) + 'x' + Math.round(screen.height);
+const adesso = () => { const d = new Date(), z = n => String(n).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}` };
+
+// fase dello studio (config.js): se cambia (es. da «prova» allo studio vero) il telefono dimentica codice, profilo e punteggi della fase precedente
+const STUDIO = window.TORRE_STUDIO || '';
+if ((ls.get('torre-studio-fase') || '') !== STUDIO) { [K_COD, K_PROF, K_PUNTI, K_CODA, K_GIOC].forEach(k => ls.set(k, '')); ls.set('torre-studio-fase', STUDIO) }
+function codiceDaLink(){ const m = location.search.match(/[?&](?:p|codice)=(\d{4}[A-Za-z])/); return m ? m[1].toUpperCase() : null }
+let codice = codiceDaLink() || ls.get(K_COD) || '';
+if (!RE_COD.test(codice)) codice = '';
+if (codice) ls.set(K_COD, codice);
+
+// ---- tempo attivo: il tempo con l'app in secondo piano non conta
+let pausaTot = 0, pausaDa = null;
+const orologio = () => now() - pausaTot - (pausaDa !== null ? now() - pausaDa : 0);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { tick(); salvaGiocata(); pausaDa = now(); invia(true) }
+  else if (pausaDa !== null) { pausaTot += now() - pausaDa; pausaDa = null; segno = orologio() }
+});
+
+// ---- la giocata corrente: riga della partita + righe degli item, salvate nel telefono
+let G = null;          // {gid, key, partita:{…}, item:{wi:{…}}, ordine}
+let segno = 0;         // ultimo istante in cui è stato sommato il tempo attivo della partita
+let ep = null;         // parola aperta: {wi, tTent, tasti, canc, tempi:[]}
+const giocate = () => J(K_GIOC, {});
+function salvaGiocata(){ if (!G) return; const g = giocate(); g[G.key] = G; ls.set(K_GIOC, JSON.stringify(g)) }
+function tick(){ if (!G) return; const t = orologio(); G.partita.tempo_attivo_ms = Math.round((G.partita.tempo_attivo_ms || 0) + (t - segno)); segno = t }
+const nuovoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+
+function item(wi, info){
+  let it = G.item[wi];
+  if (!it) {
+    it = G.item[wi] = { parola_n: wi, piano: info.piano, parola: info.parola, lunghezza: info.lunghezza, cima: info.cima ? 1 : 0,
+      scalette: info.scalette || '', lettere_note_iniziali: info.note ?? '', ordine: ++G.ordine, stato: 'non_risolta',
+      prima_visita: adesso(), visite: 0, attesa_ms: '', latenza_ms: '', tempo_primo_tentativo_ms: '', tempo_soluzione_ms: '',
+      tempo_attivo_ms: 0, tentativi: 0, vuoti: 0, parziali: 0, pezzi: 0, aiuti: 0, cancellazioni: 0, collegamenti: '',
+      risposte: [], esiti: [], visibili: [], latenze: [], durate: [], tempi_tasti: [] };
+  }
+  return it;
+}
+const base = () => ({ codice, tornata: codice.slice(4), torre: G.numero, torre_parte: G.parte, titolo: G.titolo, giocata: G.gid, dispositivo });
+function rigaItem(wi){ const it = G.item[wi];
+  const r = Object.assign({}, it, { risposte: it.risposte.join('|'), esiti: it.esiti.join('|'), visibili: it.visibili.join('|'),
+    latenze: it.latenze.join('|'), durate: it.durate.join('|'), tempi_tasti: it.tempi_tasti.join('|') });
+  metti('Item', `${codice}|${G.key}|${G.gid}|${wi}`, Object.assign(base(), r)) }
+function rigaPartita(){ tick(); metti('Partite', `${codice}|${G.key}|${G.gid}`, Object.assign(base(), G.partita)) }
+
+const REG = {
+  attivo: () => !!codice,
+  codice: () => codice,
+  impostaCodice(c){ c = String(c||'').trim().toUpperCase(); if (!RE_COD.test(c)) return false; codice = c; ls.set(K_COD, c); return true },
+  nuovoCodice(c){ const vecchio = codice; if (!REG.impostaCodice(c)) return false; if (vecchio && vecchio !== codice) { ls.set(K_PROF, ''); ls.set(K_PUNTI, '{}'); ls.set(K_GIOC, '{}') } return true },
+  esci(){ codice = ''; ls.set(K_COD, '') },
+
+  // apertura di una torre. stato.esito: nuova | ripresa | gia_finita
+  torre(numero, parte, titolo, stato){
+    const key = String(numero) + (parte ? '.' + parte : ''), vecchia = giocate()[key];
+    const ricominciata = vecchia && stato && stato.esito === 'nuova' && (vecchia.partita.stato === 'finita' || Object.values(vecchia.item).some(it => it.stato !== 'non_risolta'));
+    if (vecchia && !ricominciata) { G = vecchia; if (codice) G.partita.sessioni = (G.partita.sessioni || 0) + 1 }
+    else G = { gid: nuovoId(), key, ordine: 0, item: {},
+      partita: { stato: 'in_corso', inizio: adesso(), fine: '', sessioni: codice ? 1 : 0, tempo_attivo_ms: 0, parole_scritte: 0, automatiche: 0, tentativi: 0, tentativi_vuoti: 0, aiuti_usati: 0, punti: 0, stelle: '', punti_totali: '' } };
+    G.numero = numero; G.parte = parte; G.titolo = titolo; segno = orologio(); ep = null; G.tFine = orologio();
+    salvaGiocata(); if (codice) rigaPartita() },
+
+  scegli(wi, info){ if (!G) return; const t = orologio(), it = item(wi, info);
+    if (it.visite === 0) it.attesa_ms = Math.max(0, Math.round(t - G.tFine));
+    it.visite++; ep = { wi, tTent: t, tasti: 0, canc: 0, tempi: [] }; salvaGiocata() },
+  tasto(k){ if (!ep) return; const t = Math.round(orologio() - ep.tTent); ep.tasti++; if (k === '⌫') { ep.canc++; ep.tempi.push('-' + t) } else ep.tempi.push(String(t)) },
+
+  // Invio: esito = giusta | pezzo | parziale | vuoto
+  invio(risposta, esito, giuste, extra){ if (!ep || !G) return; const t = orologio(), it = G.item[ep.wi]; extra = extra || {};
+    const primo = ep.tempi.find(x => x[0] !== '-'), dur = Math.round(t - ep.tTent);
+    it.tentativi++; if (esito === 'vuoto') it.vuoti++; if (esito === 'parziale') it.parziali++; if (esito === 'pezzo') it.pezzi++;
+    if (it.tentativi === 1) { it.latenza_ms = primo != null ? +primo : ''; it.tempo_primo_tentativo_ms = dur; it.collegamenti = extra.collegamenti || '' }
+    it.risposte.push(risposta); it.esiti.push(esito); it.visibili.push(extra.visibili || ''); it.latenze.push(primo != null ? primo : '');
+    it.durate.push(dur); it.tempi_tasti.push(ep.tempi.join(' ')); it.cancellazioni += ep.canc; it.tempo_attivo_ms += dur;
+    G.partita.tentativi++; if (esito === 'vuoto') G.partita.tentativi_vuoti++;
+    if (esito === 'giusta') { it.stato = 'risolta'; it.tempo_soluzione_ms = it.tempo_attivo_ms; G.partita.parole_scritte++; G.tFine = t; ep = null }
+    else { ep.tTent = t; ep.tasti = 0; ep.canc = 0; ep.tempi = [] }
+    salvaGiocata(); if (codice) { rigaItem(it.parola_n); rigaPartita() } },
+  aiuto(){ if (!ep || !G) return; const t = orologio(), it = G.item[ep.wi]; it.aiuti++; G.partita.aiuti_usati++;
+    it.tempo_attivo_ms += Math.round(t - ep.tTent); ep.tTent = t; ep.tasti = 0; ep.canc = 0; ep.tempi = [];
+    salvaGiocata(); if (codice) rigaItem(it.parola_n) },
+  chiudi(){ if (!ep || !G) return; const t = orologio(), it = G.item[ep.wi]; it.tempo_attivo_ms += Math.round(t - ep.tTent);
+    G.tFine = t; ep = null; salvaGiocata(); if (codice) rigaItem(it.parola_n) },
+  automatica(info){ if (!G) return; const it = item(info.wi, info); if (it.stato === 'non_risolta') { it.stato = 'automatica'; G.partita.automatiche++ }
+    salvaGiocata(); if (codice) rigaItem(info.wi) },
+  fine(extra){ if (!G) return; ep = null; extra = extra || {};
+    const pt = J(K_PUNTI, {}); if (extra.punti != null && (pt[G.key] == null || extra.punti > pt[G.key])) { pt[G.key] = extra.punti; ls.set(K_PUNTI, JSON.stringify(pt)) }
+    Object.assign(G.partita, extra, { stato: 'finita', fine: adesso(), punti_totali: totale() });
+    salvaGiocata(); if (codice) { rigaPartita(); invia(false) } },
+
+  totale: () => totale(),
+  torriFinite: () => Object.keys(J(K_PUNTI, {})).length,
+  profilo: () => { const p = J(K_PROF, null); return p && typeof p === 'object' ? p : null },
+  salvaProfilo(p){ p = Object.assign({ consenso: CONSENSO_VERSIONE }, p); ls.set(K_PROF, JSON.stringify(p));
+    const d = adesso(); metti('Partecipanti', codice, Object.assign({ codice, data: d.slice(0,10), ora: d.slice(11), dispositivo }, p)); invia(false) },
+  consensoVersione: CONSENSO_VERSIONE,
+  async chiediCodice(){
+    if (!ENDPOINT) { const c = String(Math.floor(Math.random() * 9000) + 1000) + 'Z'; REG.nuovoCodice(c); return c }
+    try { const r = await fetch(ENDPOINT + '?nuovo=1'); const j = await r.json(); if (j && j.ok && REG.nuovoCodice(j.codice)) return j.codice } catch(e) {}
+    return null },
+  async recupera(){ if (!ENDPOINT || !codice) return null;
+    try { const r = await fetch(ENDPOINT + '?codice=' + encodeURIComponent(codice)); const j = await r.json(); if (!j || !j.ok) return null;
+      if (j.profilo && !REG.profilo()) ls.set(K_PROF, JSON.stringify(j.profilo));
+      if (j.punti) { const pt = J(K_PUNTI, {}); Object.keys(j.punti).forEach(k => { if (pt[k] == null || j.punti[k] > pt[k]) pt[k] = j.punti[k] }); ls.set(K_PUNTI, JSON.stringify(pt)) }
+      return j } catch(e) { return null } },
+  inCoda: () => Object.keys(coda).length,
+  invia: () => invia(true)
+};
+window.REG = REG;
+function totale(){ return Object.values(J(K_PUNTI, {})).reduce((a, b) => a + (+b || 0), 0) }
+
+// ---- coda: per ogni riga solo l'ultima versione
+let coda = J(K_CODA, {}); if (typeof coda !== 'object' || Array.isArray(coda)) coda = {};
+let versione = 0;
+function metti(scheda, id, dati){ coda[scheda + '§' + id] = { scheda, id, v: ++versione + '-' + Date.now(), dati: Object.assign(dati, { aggiornato: adesso() }) }; salvaCoda(); programma() }
+const salvaCoda = () => ls.set(K_CODA, JSON.stringify(coda));
+let timer = null, inViaggio = false;
+const programma = () => { if (!timer) timer = setTimeout(() => { timer = null; invia(false) }, 4000) };
+async function invia(subito){
+  const chiavi = Object.keys(coda);
+  if (!ENDPOINT || inViaggio || !chiavi.length || !navigator.onLine) return;
+  const pacco = chiavi.slice(0, 100).map(k => coda[k]);
+  const corpo = JSON.stringify({ righe: pacco.map(r => ({ scheda: r.scheda, id: r.id, dati: r.dati })) });
+  if (subito && document.hidden && navigator.sendBeacon) { try { navigator.sendBeacon(ENDPOINT, new Blob([corpo], { type: 'text/plain' })) } catch(e) {} return }
+  inViaggio = true;
+  try {
+    const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: corpo });
+    const j = await r.json();
+    if (j && j.ok) { pacco.forEach(p => { const k = p.scheda + '§' + p.id; if (coda[k] && coda[k].v === p.v) delete coda[k] }); salvaCoda(); if (Object.keys(coda).length) programma() }
+    else setTimeout(programma, 30000);
+  } catch(e) { setTimeout(programma, 30000) }
+  finally { inViaggio = false }
+}
+window.addEventListener('online', () => invia(false));
+setTimeout(() => invia(false), 1500);
+})();
+
+</script>
+<script>
+{
+const PARTITE = [{"titolo": "Il pensiero", "frase": "IL PENSIERO VOLA LIEVE", "livello": "facile", "date": [3], "righe": [{"sotto": "[VOLA:X1] [LIEVE:C1]"}, {"sopra": "[PIUMA:X1] [GRAVE:C1]", "sotto": "[PIUMA:S2] [GRAVE:S1]"}, {"sopra": "[SERIO:S1] [PENNA:S2]", "sotto": "[SERIO:A1] [PENNA:T1]"}, {"sopra": "IL [PEN:T1][SIERO:A1]"}]}];
+const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Una lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['Una lettera in più','#8B4513','+1'],M:['Una lettera in meno','#7A3DB8','−1']};
+const ORD = ['C','L','A','B','S','X','T','K'];
+const $ = id => document.getElementById(id);
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fermo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+function parse(m){ const t=[], sp=[]; let k=0, st=0;
+ for(let i=0;i<m.length;i++){ const c=m[i];
+  if(c==='['){st=k} else if(c===':'){const j=m.indexOf(']',i); m.slice(i+1,j).split(',').forEach(lab=>sp.push({s:st,e:k,lab})); i=j}
+  else { t.push(c); if(c!==' ') k++ } }
+ return {t:t.join(''), sp} }
+
+// ---- suono
+let AC=null, suonoOn=true; try{ suonoOn=localStorage.getItem('torre-suono')!=='no' }catch(e){}
+function nota(f,t0,dur,vol,tipo='sine'){ const o=AC.createOscillator(), g=AC.createGain(); o.type=tipo; o.frequency.value=f;
+ g.gain.setValueAtTime(0,AC.currentTime+t0); g.gain.linearRampToValueAtTime(vol,AC.currentTime+t0+.01); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t0+dur);
+ o.connect(g).connect(AC.destination); o.start(AC.currentTime+t0); o.stop(AC.currentTime+t0+dur+.05) }
+function voce(f,t0,dur,vol){ // voce di coro: dente di sega con vibrato, filtrata sulle formanti della vocale A
+ const T=AC.currentTime+t0, o=AC.createOscillator(), lfo=AC.createOscillator(), lg=AC.createGain(), g=AC.createGain();
+ o.type='sawtooth'; o.frequency.value=f; o.detune.value=(Math.random()-.5)*14; lfo.frequency.value=5+Math.random(); lg.gain.value=f*.012; lfo.connect(lg).connect(o.frequency);
+ [[800,6,1],[1150,8,.6],[2900,10,.25]].forEach(([fr,q,a])=>{ const b=AC.createBiquadFilter(); b.type='bandpass'; b.frequency.value=fr; b.Q.value=q; const ga=AC.createGain(); ga.gain.value=a; o.connect(b).connect(ga).connect(g) });
+ g.gain.setValueAtTime(0,T); g.gain.linearRampToValueAtTime(vol,T+.25); g.gain.setValueAtTime(vol,T+dur-.3); g.gain.linearRampToValueAtTime(0,T+dur);
+ g.connect(AC.destination); o.start(T); lfo.start(T); o.stop(T+dur+.05); lfo.stop(T+dur+.05) }
+function applauso(t0,dur){ // applauso: tanti battiti di mani (rumore filtrato), fitti all'inizio e radi alla fine
+ const sr=AC.sampleRate, n=Math.floor(sr*.03), buf=AC.createBuffer(1,n,sr), d=buf.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);
+ const tot=Math.floor(dur*38); for(let i=0;i<tot;i++){ const x=Math.random(), t=AC.currentTime+t0+dur*(x<.8?x*.75:x); const src=AC.createBufferSource(); src.buffer=buf; src.playbackRate.value=.7+Math.random()*.7;
+  const b=AC.createBiquadFilter(); b.type='bandpass'; b.frequency.value=900+Math.random()*1800; b.Q.value=1.2; const g=AC.createGain(); g.gain.value=.05+Math.random()*.1; src.connect(b).connect(g).connect(AC.destination); src.start(t) } }
+// mattoni che si posano: tonfo sordo di laterizio, piccolo colpo secco, poi un filo di polvere/ghiaia; i mattoni di un corso arrivano quasi insieme (2-3 tocchi sfasati)
+let PB=null;
+function posa(forte, vol=1){ const sr=AC.sampleRate, t=AC.currentTime;
+ if(!PB){ const n=Math.floor(sr*.5); PB=AC.createBuffer(1,n,sr); const d=PB.getChannelData(0); let l=0; for(let i=0;i<n;i++){ const w=Math.random()*2-1; l=l*.6+w*.4; d[i]=l } }
+ const rumore=(dl,f,q,tipo,vol,dec)=>{ const src=AC.createBufferSource(); src.buffer=PB; const b=AC.createBiquadFilter(); b.type=tipo; b.frequency.value=f; b.Q.value=q; const g=AC.createGain();
+  g.gain.setValueAtTime(0,t+dl); g.gain.linearRampToValueAtTime(vol,t+dl+.006); g.gain.exponentialRampToValueAtTime(.0005,t+dl+dec); src.connect(b).connect(g).connect(AC.destination); src.start(t+dl,Math.random()*.2); src.stop(t+dl+dec+.05) };
+ const tonfo=(dl,f,vol)=>{ const o=AC.createOscillator(), g=AC.createGain(); o.type='sine'; o.frequency.setValueAtTime(f,t+dl); o.frequency.exponentialRampToValueAtTime(f*.6,t+dl+.12);
+  g.gain.setValueAtTime(0,t+dl); g.gain.linearRampToValueAtTime(vol,t+dl+.008); g.gain.exponentialRampToValueAtTime(.0005,t+dl+.22); o.connect(g).connect(AC.destination); o.start(t+dl); o.stop(t+dl+.25) };
+ const k=(forte?1.3:1)*vol, tocchi=[0,.045+Math.random()*.03,.1+Math.random()*.05];
+ tocchi.forEach((dl,i)=>{ const v=(1-i*.28)*k, f=1+(Math.random()-.5)*.2;
+  tonfo(dl,135*f,.22*v);                          // corpo del mattone che batte
+  rumore(dl,420*f,1.1,'lowpass',.32*v,.13);       // tonfo sordo
+  rumore(dl+.002,1900*f,2.2,'bandpass',.07*v,.045) });   // spigolo di laterizio, leggero
+ rumore(.12,900,.6,'bandpass',forte?.05:.03,forte?.5:.32) }   // polvere e ghiaia che si assestano
+// cascata di mattoni: scroscio continuo (rumore che cresce e cala) + pioggia fitta e irregolare di piccoli tocchi di laterizio e ghiaia
+function scroscio(dur){ if(!suonoOn) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); posa(false,0); const t=AC.currentTime, d=dur/1000;
+ const src=AC.createBufferSource(); src.buffer=PB; src.loop=true; const lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.setValueAtTime(500,t); lp.frequency.linearRampToValueAtTime(900,t+d*.5); lp.frequency.linearRampToValueAtTime(350,t+d+.4);
+ const g=AC.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.16,t+d*.25); g.gain.setValueAtTime(.16,t+d*.75); g.gain.exponentialRampToValueAtTime(.001,t+d+.5);
+ src.connect(lp).connect(g).connect(AC.destination); src.start(t); src.stop(t+d+.6);
+ let x=0; while(x<d){ x+= .012+Math.random()*.045; const dl=x, f=600+Math.random()*1600, v=(.03+Math.random()*.06)*Math.sin(Math.PI*Math.min(1,x/d));
+  const s2=AC.createBufferSource(); s2.buffer=PB; const b=AC.createBiquadFilter(); b.type='bandpass'; b.frequency.value=f; b.Q.value=3; const g2=AC.createGain();
+  g2.gain.setValueAtTime(0,t+dl); g2.gain.linearRampToValueAtTime(v,t+dl+.003); g2.gain.exponentialRampToValueAtTime(.0005,t+dl+.03+Math.random()*.04);
+  s2.connect(b).connect(g2).connect(AC.destination); s2.start(t+dl,Math.random()*.3); s2.stop(t+dl+.1) } }catch(e){} }
+// tonfi di mattone fitti e sovrapposti, volume e tono che cambiano: scorrono senza pause
+function suonaPosa(v){ if(!suonoOn) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); posa(false,v) }catch(e){} }
+function suona(tipo){ if(!suonoOn) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume();
+ if(tipo==='parola'){ nota(660,0,.2,.08); nota(990,.09,.3,.06) }
+ else if(tipo==='posa'||tipo==='posaF') posa(tipo==='posaF')
+ else if(tipo==='posaL') posa(false,.45)
+ else if(tipo==='blocco'){ nota(110,0,.25,.18,'triangle'); nota(82,0,.3,.12) }
+ else if(tipo==='scegli'){ nota(523,0,.12,.07,'triangle'); nota(784,.06,.16,.05,'triangle') }
+ else if(tipo==='tasto'){ nota(1046,0,.04,.025,'square') }
+ else if(tipo==='vola'){ nota(1320,0,.1,.03); nota(1760,.08,.12,.02) }
+ else if(tipo==='cade'){ [700,520,380,260].forEach((f,i)=>nota(f,i*.12,.18,.06,'triangle')); nota(90,.55,.3,.12) }
+ else if(tipo==='approva'){ [[523,659,784],[587,740,880]].forEach((acc,j)=>acc.forEach(f=>{ voce(f,j*.32,j?.9:.45,.045); voce(f*1.004,j*.32+.02,j?.9:.45,.025) })); applauso(.2,1.4) }
+ else if(tipo==='bravo'){ [784,988,1175].forEach((f,i)=>nota(f,.25+i*.08,.35,.05,'triangle')) }
+ else if(tipo==='gioia'){ const fan=[[523,0],[659,.12],[784,.24],[1047,.36],[784,.6],[1047,.72]]; fan.forEach(([f,t])=>{ nota(f,t,.3,.09,'triangle'); nota(f*2,t,.18,.02) });
+   [523,659,784,1047,1319].forEach(f=>nota(f,.95,1.8,.06,'triangle')); [262,392].forEach(f=>nota(f,.95,1.8,.07));
+   for(let i=0;i<10;i++) nota(1568+Math.random()*1200,1.1+i*.09,.15,.02) }
+ else if(tipo==='coro'){ // coro di gioia (Do - Fa - Sol - Do, "Aaa") con applauso
+   [[[262,330,392,523],0,1],[[262,349,440,523],.9,.9],[[247,294,392,587],1.7,.9],[[262,330,392,523,659],2.5,2.2]].forEach(([acc,t,du])=>acc.forEach(f=>{ voce(f,t,du,.05); voce(f*1.003,t+.02,du,.03) }));
+   applauso(.6,4.2) }
+ else if(tipo==='quasi'){ nota(587,0,.15,.06,'triangle'); nota(740,.1,.22,.05,'triangle') }
+ else if(tipo==='dai'){ nota(392,0,.18,.05,'triangle'); nota(523,.14,.28,.05,'triangle') }
+ else if(tipo==='frase'){ [523,659,784,1047].forEach((f,i)=>nota(f,i*.16,.9,.06)) } }catch(e){} }
+
+const on=(el,ev,fn)=>{ if(el['_h'+ev]) el.removeEventListener(ev,el['_h'+ev]); el['_h'+ev]=fn; el.addEventListener(ev,fn) };
+let toastT=null;
+function msg(a,b='',ms=0){ const t=$('msg'); t.innerHTML=esc(a)+(b?`<small>${esc(b)}</small>`:''); t.classList.remove('off'); clearTimeout(toastT); if(ms) toastT=setTimeout(()=>t.classList.add('off'),ms) }
+// tastiera nella pagina: la torre non si sposta mai
+const KB=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM⌫'];
+$('kb').innerHTML = KB.map(r=>`<div class="kr">${[...r].map(c=>`<button type="button" data-k="${c}"${c==='⌫'?' class="w" aria-label="Cancella"':''}>${c}</button>`).join('')}</div>`).join('') + '<div class="kr az"><button type="button" class="w" data-k="esc">Chiudi</button><button type="button" class="w ok" data-k="ok">Invio ⏎</button></div>';
+
+function gioco(PARTITA){
+// ---- modello
+const R = PARTITA.righe.map(r => { const a=r.sopra?parse(r.sopra):null, b=r.sotto?parse(r.sotto):null; return {txt:(a||b).t, sopra:a?a.sp:[], sotto:b?b.sp:[], sposta:r.sposta||0, ramo:r.ramo||0, ramoD:r.ramoD||0} });
+PARTITA.righe.forEach((r,ri)=>{ (r.sopraX||[]).forEach(x=>R[ri].sopra.push({...x})); (r.sottoX||[]).forEach(x=>R[ri].sotto.push({...x})) });
+const N = R.length, DATE = new Set(PARTITA.date ?? [N-1]);
+const words = []; R.forEach((r,ri) => { r.chars=[...r.txt.replace(/ /g,'')]; r.wOf=[]; let k=0;
+ const nw=r.txt.split(' ').length; r.txt.split(' ').forEach((w,j) => { const L=[...w].length; words.push({ri,s:k,e:k+L,txt:w,g:j<r.ramo?1:(j>=nw-r.ramoD?2:0)}); for(let i=0;i<L;i++) r.wOf.push(words.length-1); k+=L }) });
+const ladders = []; for(let ri=0;ri<N-1;ri++) for(const a of R[ri].sotto){ for(let rj=ri+1;rj<N;rj++){ const b=R[rj].sopra.find(x=>x.lab===a.lab); if(b){ ladders.push({t:a.lab[0],up:{ri,s:a.s,e:a.e},dn:{ri:rj,s:b.s,e:b.e}}); break } } }
+const len = wi => words[wi].e-words[wi].s;
+// cime: la riga 0 e la riga più alta di ogni torre laterale
+const CIMAG = [0,1,2].map(g=>Math.min(N, ...words.filter(w=>w.g===g).map(w=>w.ri))); words.forEach(w=>{ w.cima = w.ri===0 || (w.g>0 && w.ri===CIMAG[w.g]) });
+
+// ---- stato
+const KEY='torre-v3e-'+norm(PARTITA.titolo);
+const nuovo = () => ({solved:[], hints:{}, rev:{}, blind:0, done:false, tent:0, tw:{}, scritte:0, vuoti:0, vw:{}});
+let st = nuovo();
+try { const v=JSON.parse(localStorage.getItem(KEY)); if(v&&Array.isArray(v.solved)) st=Object.assign(nuovo(),v) } catch(e){}
+const save = () => { try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){} };
+// lettere date dall'inizio: quelle che nessuna scaletta raggiunge dal piano di sotto (a ogni livello),
+// e quelle che arrivano identiche (bonus) da una parola data
+const PRE = {};
+words.forEach((w,wi) => { if(DATE.has(w.ri)) return; const idx=[];
+ for(let k=w.s;k<w.e;k++){ const sp=R[w.ri].sotto.find(x=>k>=x.s&&k<x.e);
+  const dalBasso = sp && !(sp.lab[0]==='B' && ladders.some(l=>l.t==='B' && l.up.ri===w.ri && l.up.s===sp.s && DATE.has(l.dn.ri)));
+  if(!dalBasso) idx.push(k-w.s) }
+ if(idx.length) PRE[wi]=idx });
+const FULL = new Set(Object.keys(PRE).map(Number).filter(wi=>PRE[wi].length===len(wi)));
+const isGiven = wi => DATE.has(words[wi].ri) || FULL.has(wi);
+const isSolved = wi => isGiven(wi) || st.solved.includes(wi);
+const spanOn = sp => { for(let k=sp.s;k<sp.e;k++) if(!isSolved(R[sp.ri].wOf[k])) return false; return true };
+const ladOn = l => spanOn(l.up) && spanOn(l.dn);
+const rowBuilt = ri => words.every((w,i)=>w.ri!==ri || w.g!==0 || isSolved(i));   // solo la torre principale (per l'omino)
+const grBuilt = (ri,g) => words.every((w,i)=>w.ri!==ri || w.g!==g || isSolved(i));
+let hold = new Set();
+function bonusFree(wi){ const w=words[wi], out=[]; if(hold.has(wi)) return out;
+ // scaletta bonus: ogni lettera passa da sola all'altro piano appena la parola che la contiene è trovata
+ ladders.forEach(l => { if(l.t!=='B') return; for(const [me,ot] of [[l.up,l.dn],[l.dn,l.up]]) if(me.ri===w.ri)
+  for(let k=Math.max(me.s,w.s); k<Math.min(me.e,w.e); k++) if(isSolved(R[ot.ri].wOf[ot.s+k-me.s])) out.push(k-w.s) }); return out }
+// cima coperta: una lettera per ogni parola trovata, fino al 60%
+const NT = R[0].chars.length;
+let seed=[...PARTITA.titolo].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const rnd=()=>(seed=(seed*1103515245+12345)>>>0)/4294967296;
+const ORDT=[...Array(NT).keys()]; for(let i=NT-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [ORDT[i],ORDT[j]]=[ORDT[j],ORDT[i]] }
+const nTrov = () => words.filter((w,i)=>w.ri!==0 && !isGiven(i) && st.solved.includes(i)).length;
+const peek = () => [];   // la cima resta tutta coperta fino alla fine
+function shown(wi){ const w=words[wi], s=new Set([...(PRE[wi]||[]), ...(st.rev[wi]||[]), ...bonusFree(wi)]);
+ if(w.ri===0) peek().forEach(k=>{ if(k>=w.s&&k<w.e) s.add(k-w.s) }); return s }
+const hintsTot = () => Object.values(st.hints).reduce((a,b)=>a+b,0);
+let sel=null, typed='', vis=null, seg=null;
+// pezzi di parola: se una parola è raggiunta da sotto da due o più scalette diverse, ogni pezzo si scrive a parte (es. AGRO + DOLCI)
+const PEZZI = words.map((w,wi) => { const out=[]; R[w.ri].sotto.forEach(x => { const a=Math.max(x.s,w.s), b=Math.min(x.e,w.e); if(a<b) out.push([...Array(b-a).keys()].map(j=>a-w.s+j)) });
+ const cov=new Set(out.flat()); let run=[]; for(let i=0;i<=len(wi);i++){ if(i<len(wi) && !cov.has(i)) run.push(i); else if(run.length){ out.push(run); run=[] } }
+ out.sort((p,q)=>p[0]-q[0]); const pre=new Set(PRE[wi]||[]), vivi=out.filter(p=>p.some(i=>!pre.has(i)));
+ const intera=R[w.ri].sopra.some(x=>x.s<=w.s && x.e>=w.e);
+ return vivi.length>=2 && !intera ? vivi : null });
+const pezzoFatto = (wi,p) => { const sh=shown(wi); return p.every(i=>sh.has(i)) };
+// lettere da scrivere: tutta la parola, tranne i pezzi già dati (lettere date dall'inizio o arrivate da una scaletta bonus), es. NA+VETTA → si scrive VETTA
+const fisse = wi => new Set([...(PRE[wi]||[]), ...bonusFree(wi)]);
+const pos = wi => { const f=fisse(wi), base=(wi===sel && seg) ? seg : [...Array(len(wi)).keys()]; return base.filter(i=>!f.has(i)) };
+const tp = (wi,i) => { const j=pos(wi).indexOf(i); return j<0 ? '' : (typed[j]||'') };
+const buchi = wi => { const sh=shown(wi); return [...Array(len(wi)).keys()].filter(i=>!sh.has(i)) };
+
+// ---- geometria
+const largo = Math.max(...R.map(r=>r.chars.length)) > 18;
+const P=largo?36:42, T=largo?33:38, G=largo?14:16, M=largo?6:8, TOP=176, FS=largo?25:23;
+const gOf = (r,j,nw) => j<r.ramo?1:(j>=nw-r.ramoD?2:0);
+const grW = (r,g) => { const a=r.txt.split(' '), ws=a.filter((_,j)=>gOf(r,j,a.length)===g); return ws.length? ws.join('').length*P+(ws.length-1)*G : 0 };
+const rowW = r => grW(r,0);
+const LM = 0; // l'omino cammina sulla torre stessa
+const GAPR = 0.9*P; // spazio tra la torre principale e quella laterale
+const OFFR = Math.max(0, ...R.filter(r=>r.ramo).map(r=>grW(r,0)/2+grW(r,1)/2)) + GAPR, OFFD = Math.max(0, ...R.filter(r=>r.ramoD).map(r=>grW(r,0)/2+grW(r,2)/2)) + GAPR;
+const SX = Math.max(...R.map(r=>Math.max(grW(r,0)/2, r.ramo? OFFR+grW(r,1)/2 : 0))), DX = Math.max(...R.map(r=>Math.max(grW(r,0)/2, r.ramoD? OFFD+grW(r,2)/2 : 0)));
+const W = SX + DX + 2*M;
+const CM = M + SX;
+// i piani si distanziano per riempire l'altezza libera (la larghezza decide la grandezza delle tessere)
+const DY = Math.round(Math.min(240, Math.max(118, ((innerHeight-196)/innerWidth*W - TOP - T/2 - 26)/(N-1))));
+const H = TOP + (N-1)*DY + T/2 + 26;
+R.forEach((r,ri) => { r.y=TOP+ri*DY; r.x=[]; const xs=[CM-grW(r,0)/2+P/2+r.sposta*P, CM-OFFR-grW(r,1)/2+P/2, CM+OFFD-grW(r,2)/2+P/2], a=r.txt.split(' ');
+ a.forEach((w,j) => { const g=gOf(r,j,a.length); for(const _ of w){ r.x.push(xs[g]); xs[g]+=P } xs[g]+=G }) });
+const OFF = T/2+8;
+const anchor = (sp,side) => { const r=R[sp.ri]; return [(r.x[sp.s]+r.x[sp.e-1])/2, r.y+(side==='sotto'?OFF:-OFF)] };
+ladders.forEach(l => { const [x1,y1]=anchor(l.up,'sotto'), [x2,y2]=anchor(l.dn,'sopra'); l.m=[(x1+x2)/2,(y1+y2)/2] });
+ladders.forEach((l,i) => ladders.forEach((o,j) => { if(j>i && Math.hypot(l.m[0]-o.m[0],l.m[1]-o.m[1])<30){ l.tb=.3; o.tb=.3 } }));
+
+function ladderSVG(l,i){ const c=TIPI[l.t][1], [x1,y1]=anchor(l.up,'sotto'), [x2,y2]=anchor(l.dn,'sopra');
+ const dx=x2-x1, dy=y2-y1, d0=Math.hypot(dx,dy), ux=dx/d0, uy=dy/d0, px=-uy*7, py=ux*7;
+ // montanti e pioli disegnati dal basso verso l'alto, così la scala si costruisce salendo
+ const ra=`M${x2+px} ${y2+py}L${x1+px} ${y1+py}`, rb=`M${x2-px} ${y2-py}L${x1-px} ${y1-py}`;
+ let p=''; for(let d=d0-8; d>5; d-=11){ const cx=x1+ux*d, cy=y1+uy*d; p+=`M${cx+px} ${cy+py}L${cx-px} ${cy-py}` }
+ const tt=l.tb??.5, mx=x1+dx*tt, my=y1+dy*tt, dash=l.t==='B'?' stroke-dasharray="7 5"':'';
+ const line = (sp,side) => { const r=R[sp.ri], xa=r.x[sp.s]-P*.44, xb=r.x[sp.e-1]+P*.44, y=r.y+(side==='sotto'?OFF:-OFF);
+  return `<path d="M${xa} ${y}H${xb}" stroke-width="7" stroke-linecap="round"${dash}/>` };
+ return `<g class="lad" id="l${i}" stroke="${c}" color="${c}" fill="none">${line(l.up,'sotto')}${line(l.dn,'sopra')}
+  <path d="${ra}" stroke-width="3.2" stroke-linecap="round"${dash}/><path d="${rb}" stroke-width="3.2" stroke-linecap="round"${dash}/><path d="${p}" stroke-width="3.2" stroke-linecap="round"/></g>` }
+function costruisciScala(l, delay=0){ const i=ladders.indexOf(l), g=$('l'+i); if(!g || fermo() || !g.animate) return;
+ const ps=g.querySelectorAll('path'), [x1,y1]=anchor(l.up,'sotto'), [x2,y2]=anchor(l.dn,'sopra');
+ const allarga=(el,x,y,d)=>{ el.style.transformOrigin=`${x}px ${y}px`; el.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:450,delay:d,easing:'ease-out',fill:'backwards'}) };
+ allarga(ps[1],x2,y2,delay);
+ [ps[2],ps[3],ps[4]].forEach(p => { if(l.t==='B' && p!==ps[4]){ p.style.transformOrigin=`${x2}px ${y2}px`; p.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:1000,delay:delay+400,easing:'ease-in-out',fill:'backwards'}); return }
+  p.setAttribute('pathLength','1'); p.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:1000,delay:delay+400,easing:'ease-in-out',fill:'backwards'}).onfinish=()=>p.removeAttribute('pathLength') });
+ allarga(ps[0],x1,y1,delay+1350) }
+
+// piano completato: mattoni tenui che cadono dal cielo e coprono il piano sullo sfondo, dietro le parole
+function sfondoSVG(r,ri){ return [0,1,2].map(g=>sfondoG(r,ri,g)).join('') }
+function sfondoG(r,ri,g){ const id=g?`sf${ri}_${g}`:`sf${ri}`; if(r.sposta) return `<g class="sfondo" id="${id}"></g>`; const nx=(ri+2<N && R[ri+1].sposta)?ri+2:ri+1; const ws=words.filter(w=>w.ri===ri && w.g===g); if(!ws.length) return ''; let x0=Math.max(0,r.x[ws[0].s]-P/2-12), x1=Math.min(W,r.x[ws[ws.length-1].e-1]+P/2+12);
+ const wm=words.filter(w=>w.ri===ri && w.g===0); if(g && wm.length){ if(g===1) x1=r.x[wm[0].s]-P/2-6; else x0=r.x[wm[wm.length-1].e-1]+P/2+6 }   // le torrette si appoggiano alla torre centrale
+ const y0=r.y-OFF, y1=ri===N-1?r.y+T/2+16:R[nx].y-OFF, n=Math.max(2,Math.round((y1-y0)/17)), bh=(y1-y0)/n, bw=bh*2.1; let s='';
+ for(let c=0;c<n;c++){ const y=y1-(c+1)*bh; for(let x=x0-(c%2?bw/2:0); x<x1; x+=bw){ const a=Math.max(x,x0), b=Math.min(x+bw,x1); if(b-a<4) continue;
+  s+=`<rect data-c="${c}" x="${a+.8}" y="${y+.8}" width="${b-a-1.6}" height="${bh-1.6}" rx="2"/>` } }
+ if(ws.some(w=>w.cima)){ const mh=bh*1.1, mw=bw*.8, k=Math.max(3,Math.round((x1-x0)/(mw*1.8))), passo=(x1-x0-mw)/(k-1);   // merli sopra la cima di ogni torre
+  for(let i=0;i<k;i++) s+=`<rect data-c="${n}" x="${(x0+i*passo+.8).toFixed(1)}" y="${(y0-mh+.8).toFixed(1)}" width="${(mw-1.6).toFixed(1)}" height="${(mh-1.6).toFixed(1)}" rx="2"/>` }
+ return `<g class="sfondo" id="${id}">${s}</g>` }
+let sfondiSu=null;
+function cadono(ri, anim){ const g=$(typeof ri==='string'?ri:'sf'+ri); ri=parseInt(String(ri).replace('sf','')); if(!g) return; g.classList.add('su'); if(!anim || fermo() || !g.animate) return;
+ const bs=[...g.querySelectorAll('rect')]; if(!bs.length) return; const corsi=Math.max(...bs.map(b=>+b.dataset.c))+1, DUR=900+corsi*110, TOCCA=.6, arrivi=[];
+ // cascata: mattoni fitti che piovono senza pause, molto sovrapposti, sempre dal basso verso l'alto
+ bs.forEach(b=>{ const c=+b.dataset.c, d=Math.max(0, (c+Math.random()*1.6-.3)/corsi*DUR*.75), D=+b.getAttribute('y')+80, rot=(Math.random()-.5)*24, cade=650+Math.random()*250;
+  b.style.transformBox='fill-box'; b.style.transformOrigin='50% 100%';
+  b.animate([
+   {transform:`translateY(${-D}px) rotate(${rot}deg)`, easing:'cubic-bezier(.5,0,.95,.55)'},
+   {transform:'translateY(0) rotate(0) scaleY(.9)', offset:TOCCA, easing:'ease-out'},
+   {transform:`translateY(-4px) rotate(${rot*.1}deg)`, offset:.78, easing:'ease-in'},
+   {transform:'translateY(0)', offset:.9},
+   {transform:'none'}],{duration:cade, delay:d, fill:'backwards'});
+  arrivi.push([d+cade*TOCCA, b]) });
+ arrivi.sort((x,y)=>x[0]-y[0]); const t0=arrivi[0][0], t1=arrivi[arrivi.length-1][0];
+ let ult=-1e9, gap=0; arrivi.forEach(([t,b],i)=>{ const fine=i===arrivi.length-1; if(!fine && t-ult<gap) return; ult=t; gap=55+Math.random()*95;
+  const v=.45+Math.random()*.4; setTimeout(()=>{ if(fine) suona('posaF'); else suonaPosa(v); if(Math.random()<.5) polvere(b) }, t);
+  if(fine) setTimeout(()=>{ words.forEach(w=>{ if(w.ri!==ri) return; for(let k=w.s;k<w.e;k++){ const e=$(`t${ri}_${k}`); e && e.animate && e.animate([{transform:'none'},{transform:'translateY(2.5px)'},{transform:'none'}],{duration:220,easing:'ease-out'}) } }) }, t+40) }) }
+// sbuffo di polvere dove si posa un corso di mattoni
+function polvere(r){ const fx=$('fx'); if(!fx||!r) return; const y=+r.getAttribute('y')+(+r.getAttribute('height')), x0=+r.getAttribute('x'), x1=x0+(+r.getAttribute('width'));
+ for(let i=0;i<3;i++){ const e=document.createElementNS(NS,'ellipse'), x=x0+(x1-x0)*(i+.5)/3+(Math.random()-.5)*8;
+  e.setAttribute('cx',x); e.setAttribute('cy',y); e.setAttribute('rx',8); e.setAttribute('ry',3.5); e.setAttribute('fill','var(--stoneE)'); e.setAttribute('pointer-events','none'); fx.appendChild(e);
+  e.style.transformBox='fill-box'; e.style.transformOrigin='center';
+  const a=e.animate([{transform:'scale(.3)',opacity:.3},{transform:`translate(${(Math.random()-.5)*14}px,-5px) scale(1.7)`,opacity:0}],{duration:600,easing:'ease-out'}); a.onfinish=()=>e.remove() } }
+const SF = []; R.forEach((r,ri)=>[0,1,2].forEach(g=>{ if(words.some(w=>w.ri===ri&&w.g===g)) SF.push([ri,g,g?`sf${ri}_${g}`:`sf${ri}`]) }));
+function sfondi(anim){ SF.forEach(([ri,g,id])=>{ const b=grBuilt(ri,g)&&sostenuto(ri,g); if(sfondiSu===null){ if(b) cadono(id,false); return } if(b && !sfondiSu.has(id)){ sfondiSu.add(id); if(anim) setTimeout(()=>cadono(id,true),1300); else cadono(id,false) } });
+ if(sfondiSu===null){ sfondiSu=new Set(); SF.forEach(([ri,g,id])=>{ if(grBuilt(ri,g)&&sostenuto(ri,g)) sfondiSu.add(id) }) } }
+
+function floorSVG(r,ri){ let s=`<g class="floor" id="f${ri}">`;
+ words.forEach((w,wi) => { if(w.ri!==ri) return; const xa=r.x[w.s]-P/2+3, xb=r.x[w.e-1]+P/2-3, y=r.y-T/2-8, h=T+18, ww=xb-xa;
+  let sc=`<rect x="${xa}" y="${y}" width="${ww}" height="${h}" rx="3" fill="none" stroke="var(--scaf)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  for(let x=xa; x<xb-1; x+=P){ const x2=Math.min(x+P,xb); sc+=`<path d="M${x} ${y+h}L${x2} ${y}M${x} ${y}L${x2} ${y+h}" stroke="var(--scaf)" stroke-width="1.2" opacity=".55"/>` }
+  let bl=''; for(let k=w.s;k<w.e;k++){ const bx=r.x[k]-P/2+(k===w.s?3:0), bw=P-(k===w.s?3:0)-(k===w.e-1?3:0);
+   bl+=`<g class="blk"><rect x="${bx}" y="${y+4}" width="${bw}" height="${h}" rx="4" fill="var(--stoneS)"/><rect x="${bx}" y="${y}" width="${bw}" height="${h}" rx="4" fill="var(--stone)" stroke="var(--stoneE)" stroke-width="1.1"/></g>` }
+  s+=`<g class="wfl" id="wf${wi}"><g class="scaf">${sc}</g><g class="stone">${bl}</g></g>` });
+ return s+'</g>' }
+
+// zoom: doppio tocco mostra solo i due piani collegati, un altro doppio tocco torna alla torre intera
+let vb=[0,0,W,H], zoom=false, vbAnim=0;
+function vaiVB(t){ const svg=$('tw'), a=vb.slice(), t0=performance.now(), d=fermo()?1:450; cancelAnimationFrame(vbAnim);
+ const step=n=>{ const k=Math.min(1,(n-t0)/d), e=k<.5?2*k*k:1-(-2*k+2)**2/2; vb=a.map((v,i)=>v+(t[i]-v)*e); svg.setAttribute('viewBox',vb.join(' ')); if(k<1) vbAnim=requestAnimationFrame(step) };
+ vbAnim=requestAnimationFrame(step) }
+// zoom sulla parola toccata due volte e sulle parole a cui è collegata: sempre parole intere, il resto sparisce
+function attenua(ws, ls){ R.forEach((r,ri)=>{ $('f'+ri).querySelectorAll('.wfl').forEach(f=>{ const wi=+f.id.slice(2); f.style.opacity = !ws||ws.has(wi)?'':'0' }) });
+ words.forEach((w,wi)=>{ $('w'+wi).style.opacity = !ws||ws.has(wi)?'':'0'; $('w'+wi).style.pointerEvents = !ws||ws.has(wi)?'':'none' });
+ ladders.forEach((l,i)=>{ $('l'+i).style.opacity = !ls||ls.has(l)?'':'0' }) }
+function zoomA(ySvg, xSvg, wiTap){ if(zoom){ zoom=false; attenua(null); vaiVB([0,0,W,H]); return }
+ let wi=wiTap; if(wi==null){ let best=1e9; words.forEach((w,i)=>{ const r=R[w.ri], cx=(r.x[w.s]+r.x[w.e-1])/2, d=Math.hypot((cx-xSvg)/2, r.y-ySvg); if(d<best){best=d; wi=i} }) }
+ const ws=new Set([wi]), ls=new Set(); partnerOf(wi).forEach(({l,ot})=>{ ls.add(l); for(let k=ot.s;k<ot.e;k++) ws.add(R[ot.ri].wOf[k]) });
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; ws.forEach(i=>{ const w=words[i], r=R[w.ri]; x0=Math.min(x0,r.x[w.s]-P/2); x1=Math.max(x1,r.x[w.e-1]+P/2); y0=Math.min(y0,r.y-T/2-24); y1=Math.max(y1,r.y+T/2+24) });
+ let w=Math.max(x1-x0+P, 8*P), h=y1-y0; const svg=$('tw'), asp=svg.clientHeight/svg.clientWidth, cx=(x0+x1)/2, cy=(y0+y1)/2;
+ if(h/w < asp) h=w*asp; else w=h/asp;
+ zoom=true; attenua(ws, ls); vaiVB([cx-w/2, cy-h/2, w, h]) }
+function draw(){
+ const svg=$('tw'); zoom=false; vb=[0,0,W,H]; svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ sfondiSu=null; let s = R.map(sfondoSVG).join('') + R.map(floorSVG).join('') + ladders.map(ladderSVG).join('');
+ words.forEach((w,wi) => { const r=R[w.ri]; let g='';
+  for(let k=w.s;k<w.e;k++){ const x=r.x[k]-T/2, y=r.y-T/2;
+   g+=`<g class="tile" id="t${w.ri}_${k}"><rect x="${x}" y="${y+3}" width="${T}" height="${T}" rx="7" fill="var(--shadow)"/>
+   <rect class="b" x="${x}" y="${y}" width="${T}" height="${T}" rx="7" stroke-width="1.2"/>
+   <text x="${r.x[k]}" y="${r.y+FS*.35}" text-anchor="middle" font-size="${FS}" font-weight="900"></text></g>` }
+  const x0=r.x[w.s]-P/2, x1=r.x[w.e-1]+P/2;
+  s+=`<g class="word" id="w${wi}" data-w="${wi}" role="button" tabindex="0" aria-label="Parola di ${len(wi)} lettere">${g}<rect x="${x0}" y="${r.y-T/2-14}" width="${x1-x0}" height="${T+28}" fill="transparent"/></g>` });
+ svg.innerHTML = s + '<g id="fx"></g><g id="lb"></g><g id="om"></g>'; paint(false); omInit() }
+
+const FRASI=new Set([0,N-1,PARTITA.mezzo].filter(x=>x!=null));
+// un piano si costruisce solo se tutti i piani sotto sono completi (la torre non sta in piedi senza base)
+const sostenuto = (ri,g) => { for(let j=ri+1;j<N;j++) if(!grBuilt(j,0) || !grBuilt(j,g||0)) return false; return true };
+function paint(anim){
+ const nuoviR=[...new Set(words.filter((w,wi)=>isSolved(wi)&&sostenuto(w.ri,w.g)&&$('wf'+wi).dataset.b!=='1').map(w=>w.ri))].sort((a,b)=>b-a);
+ words.forEach((w,wi) => { const f=$('wf'+wi), b=isSolved(wi)&&sostenuto(w.ri,w.g), was=f.dataset.b==='1'; f.dataset.b=b?'1':'0';
+  if(b && !was && anim) costruisci(wi, Math.max(0,nuoviR.indexOf(w.ri))*900); else f.classList.toggle('built', b) });
+ // parola scelta: si evidenziano le scalette che la toccano e le lettere a cui portano
+ const HL={}, LS=new Set(), foc=sel!==null?sel:vis; (sel!==null?utili(sel):vis!==null?partnerOf(vis):[]).forEach(({l,ot}) => { LS.add(l); for(let k=ot.s;k<ot.e;k++) HL[ot.ri+'_'+k]=TIPI[l.t][1] });
+ ladders.forEach((l,i) => { const g=$('l'+i), o=ladOn(l), was=g.dataset.on==='1'; g.classList.toggle('sel', LS.has(l)); g.classList.toggle('dim', foc!==null && !LS.has(l));
+  g.dataset.on=o?'1':'0';
+  if(o && !was && anim){ // la scaletta si costruisce e si colora dopo che i blocchi sono arrivati
+   setTimeout(() => { g.classList.remove('off'); costruisciScala(l);
+    g.classList.remove('lit'); void g.getBBox(); g.classList.add('lit'); suona('vola') }, 1300) }
+  else if(!(o && !was)) g.classList.toggle('off', !o) });
+ words.forEach((w,wi) => { const r=R[w.ri], solved=isSolved(wi), isSel=sel===wi, sh=solved?null:shown(wi);
+  for(let k=w.s;k<w.e;k++){ const t=$(`t${w.ri}_${k}`), b=t.querySelector('.b'), tx=t.querySelector('text'), i=k-w.s;
+   let ch='', col='var(--ink)', veil=false;
+   if(solved){ ch=r.chars[k]; if(w.cima) col='var(--frase)' }
+   else if(isSel && tp(wi,i)){ ch=tp(wi,i); col='var(--soft)' }
+   else if(sh.has(i) && !inVolo.has(w.ri+'_'+k)){ ch=r.chars[k]; col=(PRE[wi]?.includes(i)||bonusFree(wi).includes(i))?'var(--ink)':'var(--frase)' }
+   else if(w.cima){ ch='?'; veil=true; col='var(--bg)' }
+   tx.textContent=ch; tx.setAttribute('fill',col); const inSeg=!isSel || !seg || seg.includes(i); tx.setAttribute('fill-opacity', isSel && inSeg && !tp(wi,i) && sh.has(i) && !fisse(wi).has(i) ? .3 : 1);
+   b.setAttribute('fill', solved?'var(--tile)':veil?'var(--veil)':'var(--tileE)');
+   const hc=HL[w.ri+'_'+k]; t.classList.toggle('hl', !!hc);
+   const fr=FRASI.has(w.ri)||!!w.cima, grande=fr&&(solved||(sh&&sh.has(i))); tx.setAttribute('font-size', hc?FS+5:grande?Math.round(FS*1.25):FS); const io=isSel||vis===wi; tx.setAttribute('font-weight', grande?900:(foc===null||hc||io?700:500)); t.style.opacity = foc===null||hc||io ? 1 : .62;
+   const sl=isSel&&inSeg; b.setAttribute('stroke', sl?'var(--sel)':hc||(fr?'#E8B730':'var(--edge)')); b.setAttribute('stroke-width', sl?2.8:hc?4:fr?3.2:1.2) } });
+ const tot=words.filter((_,i)=>!isGiven(i)).length, ok=words.filter((_,i)=>!isGiven(i)&&isSolved(i)).length;
+ 
+ $('prog').textContent = `${ok} di ${tot} parole · ${punti()} punti`; mostraPunti(); sfondi(anim);
+ $('suono').textContent = suonoOn?'Suono sì':'Suono no' }
+
+// ---- la torre si costruisce: i blocchi di pietra cadono uno a uno
+function costruisci(wi, delay){ const f=$('wf'+wi), ri=words[wi].ri; f.classList.add('built');
+ if(fermo() || !f.animate) return;
+ [...f.querySelectorAll('.blk')].forEach((b,i) => { const d=delay+i*110;
+  b.animate([{transform:'translateY(-110px)',opacity:0},{transform:'translateY(-110px)',opacity:1,offset:.05},{transform:'translateY(5px)',opacity:1,offset:.75},{transform:'translateY(0)',opacity:1}],{duration:800,delay:d,easing:'cubic-bezier(.55,0,.75,.4)',fill:'backwards'});
+  if(i%2===0) setTimeout(()=>suona('blocco'), d+600) });
+ const tiles=[words[wi]]; const n=f.querySelectorAll('.blk').length;
+ tiles.forEach(w => { for(let k=w.s;k<w.e;k++){ const t=$(`t${ri}_${k}`); t.animate([{transform:'translateY(-14px)',opacity:.4},{transform:'translateY(0)',opacity:1}],{duration:600,delay:delay+n*110+300+k*40,easing:'cubic-bezier(.3,1.6,.5,1)',fill:'backwards'}) } }) }
+function apertura(){ if(fermo()) return;
+ // il cantiere si monta dal basso: impalcature che salgono piano per piano, poi la base in pietra
+ for(let ri=N-1, j=0; ri>=0; ri--, j++){ const f=$('f'+ri); f.querySelectorAll('.wfl:not(.built) .scaf').forEach(s=>s.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:700,delay:300+j*180,easing:'ease-out',fill:'backwards'})) }
+ words.forEach((w,wi) => { if(isSolved(wi)&&sostenuto(w.ri,w.g)) costruisci(wi, 150+(N-1-w.ri)*300) });
+ ladders.forEach((l,i) => $('l'+i).animate([{opacity:0},{opacity:1}],{duration:900,delay:300+N*180,fill:'backwards'})) }
+
+// ---- interazione
+// collegamenti utili: quelli che portano a lettere già note (se nessuna è nota, tutti)
+const utili = wi => { const p=partnerOf(wi), k=p.filter(({ot})=>spanOn(ot)); return k.length?k:p };
+const partnerOf = wi => { const w=words[wi], out=[];
+ ladders.forEach(l => { for(const [me,ot] of [[l.up,l.dn],[l.dn,l.up]]) if(me.ri===w.ri && me.s<w.e && me.e>w.s) out.push({l,me,ot}) }); return out };
+const spanTxt = sp => { const r=R[sp.ri]; let o=''; for(let k=sp.s;k<sp.e;k++){ if(k>sp.s && r.wOf[k]!==r.wOf[k-1]) o+=' '; o+=r.chars[k] } return o };
+const schema = (wi,only) => { const w=words[wi], sh=shown(wi); return R[w.ri].chars.slice(w.s,w.e).map((c,i)=>only&&!only.includes(i)?null:sh.has(i)?c:'_').filter(c=>c!==null).join(' ') };
+const schemaSel = wi => schema(wi, wi===sel && seg ? seg : null);
+// etichetta animata accanto a ogni scaletta della parola scelta, al posto della legenda
+const NOMI={S:'SINONIMO',C:'CONTRARIO',A:'ANAGRAMMA',K:'CATEGORIA',T:'TRADUZIONE',L:'UNA LETTERA',X:'ASSOCIAZIONE',B:'BONUS',P:'UNA LETTERA IN PIÙ',M:'UNA LETTERA IN MENO'};
+function etichette(){ const lb=$('lb'); if(!lb) return; lb.innerHTML=''; if(sel===null && vis===null) return;
+ (sel!==null?utili(sel):partnerOf(vis)).forEach(({l},n) => { const [x1,y1]=anchor(l.up,'sotto'), [x2,y2]=anchor(l.dn,'sopra'), tt=l.tb??.5, c=TIPI[l.t][1], txt=NOMI[l.t];
+  const w=txt.length*13.5+26, h=32, R0=17; let x=x1+(x2-x1)*tt, y=y1+(y2-y1)*tt; x=Math.max(w/2+2, Math.min(W-w/2-2*R0-8, x)); const qx=x+w/2+R0+4;
+  const g=document.createElementNS(NS,'g'); g.setAttribute('pointer-events','none');
+  g.innerHTML=`<rect x="${x-w/2}" y="${y-h/2+3}" width="${w}" height="${h}" rx="${h/2}" fill="rgb(0 0 0 / .18)"/><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${c}" stroke="var(--bg)" stroke-width="2.5"/><text x="${x}" y="${y+6.5}" text-anchor="middle" font-size="19" font-weight="900" letter-spacing="1" fill="${l.t==='C'?'#1A1A1A':'#fff'}">${txt}</text><g class="qL" pointer-events="all" style="cursor:pointer" role="button" aria-label="Spiegazione: ${txt}"><circle cx="${qx}" cy="${y+3}" r="${R0}" fill="rgb(0 0 0 / .18)"/><circle cx="${qx}" cy="${y}" r="${R0}" fill="var(--panel)" stroke="${c}" stroke-width="3"/><text x="${qx}" y="${y+7.5}" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">?</text><circle cx="${qx}" cy="${y}" r="${R0+10}" fill="transparent"/></g>`;
+  const q=g.querySelector('.qL'); q.addEventListener('click',e=>{ e.stopPropagation(); window.apriTip&&window.apriTip(l) }); q.addEventListener('pointerdown',e=>e.stopPropagation());
+  lb.appendChild(g);
+  if(!fermo() && g.animate) g.animate([{transform:'scale(0)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:500,delay:900+n*250,easing:'ease-out',fill:'backwards'});
+  g.style.transformOrigin=`${x}px ${y}px` }) }
+function chiudiBar(np){ if(sel!==null && !isSolved(sel)) REG.chiudi(); sel=null; seg=null; vis=null; typed=''; etichette(); $('kb').hidden=true; $('idle').hidden=false; if(np!==true) paint(false) }
+// si scrive sempre la parola intera: le lettere già note restano in trasparenza come guida finché non le riscrivi
+function scriviSel(){ const wi=sel, w=words[wi], r=R[w.ri], sh=shown(wi);
+ const P=pos(wi); for(const i of P){ const tx=$(`t${w.ri}_${w.s+i}`).querySelector('text'), ch=typed[P.indexOf(i)]||'', nota=!ch && sh.has(i);
+  tx.textContent = ch || (nota ? r.chars[w.s+i] : (w.cima?'?':'')); tx.setAttribute('fill', ch?'var(--soft)':nota?'var(--ink)':(w.cima?'var(--bg)':'var(--ink)')); tx.setAttribute('fill-opacity', nota?.3:1);
+  tx.parentNode.querySelector('.b').setAttribute('fill', ch||nota||w.ri!==0?'var(--tileE)':'var(--veil)') } }
+function vibra(){ try{ if(navigator.vibrate) navigator.vibrate(8) }catch(e){} }
+function tasto(k){ if(sel===null) return; const n=pos(sel).length;
+ if(k!=='ok' && k!=='aiuto') suona('tasto');
+ if(k==='⌫'){ if(typed) REG.tasto('⌫'); typed=typed.slice(0,-1); scriviSel() } else if(k==='ok') check(); else if(k==='esc'){ chiudiBar(); msg('') } else if(k==='aiuto') aiuto();
+ else if(/^[A-Z]$/.test(k) && typed.length<n){ REG.tasto(k); typed+=k; scriviSel(); if(typed.length===n) msg('Parola completa', 'Premi Invio per provarla, o Cancella per correggere.') } }
+function select(wi, ti){ $('bravo').innerHTML='';
+ if(isSolved(wi)){ chiudiBar(true); vis=wi; paint(false); etichette(); partnerOf(wi).forEach(({l},n)=>costruisciScala(l, n*250)); suona('scegli');
+  msg(isGiven(wi)?'Parola data':'Parola già trovata', 'Ecco le scalette che la collegano. Tocca una parola vuota per scrivere.'); return }
+ vis=null; sel=wi; typed=''; seg=null;
+ if(PEZZI[wi]){ const aperti=PEZZI[wi].filter(p=>!pezzoFatto(wi,p)); seg=(ti!=null && aperti.find(p=>p.includes(ti))) || aperti[0] || null }
+ REG.scegli(wi,{piano:words[wi].ri,parola:words[wi].txt,lunghezza:len(wi),note:shown(wi).size,scalette:[...new Set(utili(wi).map(x=>x.l.t))].join(''),cima:words[wi].cima});
+ const n=seg?seg.length:len(wi); if(!buchi(wi).length){ const W=norm(words[wi].txt); typed=pos(wi).map(i=>W[i]).join(''); check(); return } suona('scegli'); setTimeout(()=>{ etichette(); utili(wi).forEach(({l},n)=>costruisciScala(l, n*250)) },0); $('kb').hidden=false; $('idle').hidden=true; $('menu').hidden=true;
+ const sh=shown(wi), P=pos(wi); if(seg) msg(`Scrivi questo pezzo di parola, ${P.length} letter${P.length===1?'a':'e'}`, `${schemaSel(wi)} · l’altro pezzo lo scrivi a parte (tocca le sue lettere), poi premi Invio.`); else if(P.length<n) msg(`Scrivi solo le ${P.length} lettere che mancano`, `${schemaSel(wi)} · il pezzo già scritto resta, poi premi Invio.`); else if(sh.size) msg(`Scrivi tutta la parola, ${n} lettere`, `Già note: ${schemaSel(wi)} · poi premi Invio.`);
+ else if(words[wi].cima) msg(`Parola della cima, ${n} lettere`, 'Indovinala presto per la stella d’oro.');
+ else msg(`Parola di ${n} lettere`, 'Guarda le scalette colorate che la toccano.');
+ paint(false) }
+
+// dopo una parola giusta: le lettere che passano identiche (scaletta bonus) arrivano da sole; se completano una parola, quella è trovata
+let voli=0; const inVolo=new Set();   // tessere in cui una lettera bonus sta ancora volando
+function voloBonus(r1,k1,r2,k2){ if(fermo()) return 350; const fx=$('fx'); if(!fx) return 350; const x1=R[r1].x[k1], y1=R[r1].y, x2=R[r2].x[k2], y2=R[r2].y, d=600+(voli++)*140, D=1100;
+ const g=document.createElementNS(NS,'g'); g.setAttribute('pointer-events','none');
+ g.innerHTML=`<rect x="${x1-P/2+2}" y="${y1-T/2}" width="${P-4}" height="${T}" rx="6" fill="#FF53CA" stroke="#fff" stroke-width="2"/><text x="${x1}" y="${y1+FS*.36}" text-anchor="middle" font-size="${FS}" font-weight="900" fill="#fff">${R[r1].chars[k1]}</text>`;
+ fx.appendChild(g); setTimeout(()=>suona('vola'), d);
+ g.animate([{transform:'translate(0,0) scale(1)',opacity:0},{transform:'translate(0,-6px) scale(1.15)',opacity:1,offset:.15},{transform:`translate(${x2-x1}px,${y2-y1}px) scale(1.1)`,opacity:1,offset:.85},{transform:`translate(${x2-x1}px,${y2-y1}px) scale(1)`,opacity:0}],{duration:D,delay:d,easing:'ease-in-out',fill:'both'}).onfinish=()=>g.remove();
+ g.style.transformOrigin=`${x1}px ${y1}px`; g.style.transformBox='view-box';
+ setTimeout(()=>{ voli=Math.max(0,voli-1) }, d+D); return d+D-150 }
+function trasferisci(wi){ const auto=[], fatte=new Set([wi]); let coda=[wi];
+ while(coda.length){ const x=coda.shift(), nuove=[];
+  ladders.forEach(l => { if(l.t!=='B') return; for(const [me,ot] of [[l.up,l.dn],[l.dn,l.up]]){ const r=R[me.ri];
+   let tocca=false; for(let k=me.s;k<me.e;k++) if(r.wOf[k]===x) tocca=true; if(!tocca) continue;
+   const lg=$('l'+ladders.indexOf(l)); if(lg && !fermo()){ lg.classList.remove('pulse'); void lg.getBBox(); lg.classList.add('pulse') }
+   for(let k=ot.s;k<ot.e;k++){ const t=R[ot.ri].wOf[k]; if(R[me.ri].wOf[me.s+k-ot.s]!==x || isSolved(t)) continue;
+    const dl=voloBonus(me.ri, me.s+k-ot.s, ot.ri, k); if(!fermo()){ const kk=ot.ri+'_'+k; inVolo.add(kk); setTimeout(()=>{ inVolo.delete(kk); paint(false) }, dl+150) }
+    const tile=$(`t${ot.ri}_${k}`); if(tile && !fermo()){ tile.style.animationDelay=dl+'ms'; tile.classList.remove('flip'); void tile.getBBox(); tile.classList.add('flip') }
+    if(!fatte.has(t) && !buchi(t).length){ fatte.add(t); st.solved.push(t); auto.push(t); nuove.push(t) } } } });
+  coda.push(...nuove) }
+ return auto }
+// tentativo sbagliato: le lettere azzeccate al posto giusto restano scritte; se non ce n'è nessuna, arriva una lettera d'aiuto
+const QUASI=['Ci sei quasi!','Buona strada!','Fuochino!','Stai andando bene!','Quasi!'];
+const DAI=['Niente paura!','Riprova, ce la fai!','Non mollare!','Coraggio!','Capita a tutti!'];
+const aCaso = a => a[Math.floor(Math.random()*a.length)];
+function sbagliata(wi, want){ const sh=shown(wi), P=pos(wi), giuste=P.filter((i,j)=>!sh.has(i) && typed[j]===want[i]); typed='';
+ if(giuste.length){ st.rev[wi]=(st.rev[wi]||[]).concat(giuste); save(); paint(false); suona('quasi');
+  giuste.forEach(i=>{ const t=$(`t${words[wi].ri}_${words[wi].s+i}`); if(t && !fermo()){ t.style.animationDelay='0ms'; t.classList.remove('flip'); void t.getBBox(); t.classList.add('flip') } });
+  msg(aCaso(QUASI), `${giuste.length===1?'Una lettera è':giuste.length+' lettere sono'} al posto giusto e ${giuste.length===1?'resta scritta':'restano scritte'}: ${schemaSel(wi)} · questo tentativo non conta`); return }
+ st.vuoti++; st.vw[wi]=(st.vw[wi]||0)+1;   // conta solo il tentativo a vuoto
+ const libere=seg ? buchi(wi).filter(i=>seg.includes(i)) : buchi(wi);   // la lettera d'aiuto non completa mai la parola: almeno l'ultima resta da scrivere
+ if(libere.length>1){ const nx=aCaso(libere); st.rev[wi]=(st.rev[wi]||[]).concat(nx); save(); paint(false); suona('dai');
+  const t=$(`t${words[wi].ri}_${words[wi].s+nx}`); if(t && !fermo()){ t.style.animationDelay='0ms'; t.classList.remove('flip'); void t.getBBox(); t.classList.add('flip') }
+  msg(aCaso(DAI), `Nessuna lettera al posto giusto, eccone una in regalo: ${schemaSel(wi)}`) }
+ else { save(); paint(false); suona('dai'); msg(aCaso(DAI), `Manca una sola lettera: ${schemaSel(wi)}`) }
+ const g=$('w'+wi); g.classList.remove('shake'); void g.getBBox(); g.classList.add('shake') }
+function check(){ if(sel===null) return; const wi=sel, w=words[wi], want=norm(w.txt), bu=buchi(wi);
+ const P=pos(wi); if(typed.length<P.length){ msg(`Servono ${P.length} lettere.`, P.length<len(wi)?'Scrivi solo la parte che manca, anche le lettere già note in trasparenza. Il tentativo conta solo quando premi Invio.':'Scrivi tutta la parola, anche le lettere già note. Il tentativo conta solo quando premi Invio.'); return }
+ const ch=[...want]; P.forEach((i,j)=>ch[i]=typed[j]); const got=ch.join('');
+ st.tent++; st.tw[wi]=(st.tw[wi]||0)+1;
+ { const sh0=shown(wi), gi=P.filter((i,j)=>!sh0.has(i) && typed[j]===want[i]).length, altri=seg?bu.filter(i=>!seg.includes(i)).length:0;
+   REG.invio(got, got!==want?(gi?'parziale':'vuoto'):(altri?'pezzo':'giusta'), gi, {aiuti_rimasti:MAXA-hintsTot(), visibili:[...want].map((c,i)=>sh0.has(i)?c:'_').join(''), collegamenti:partnerOf(wi).map(({l,ot})=>l.t+':'+spanTxt(ot).replace(/ /g,'_')+':'+(spanOn(ot)?1:0)).join(' ')}) }
+ if(got!==want){ sbagliata(wi, want); return }
+ if(seg){ const nuove=seg.filter(i=>!shown(wi).has(i)); st.rev[wi]=(st.rev[wi]||[]).concat(nuove);
+  if(buchi(wi).length){ save(); const g=seg; chiudiBar(true); paint(false); suona('quasi');
+   g.forEach(i=>{ const t=$(`t${w.ri}_${w.s+i}`); if(t && !fermo()){ t.style.animationDelay='0ms'; t.classList.remove('flip'); void t.getBBox(); t.classList.add('flip') } });
+   msg('Pezzo giusto!', `${schema(wi)} · ora scrivi l’altro pezzo di questa parola.`); return } }
+ st.scritte++;
+ if(w.cima && words.some((x,i)=>!x.cima && !isSolved(i))) st.blind += len(wi) - shown(wi).size;
+ st.solved.push(wi); const auto=trasferisci(wi); auto.forEach(t=>REG.automatica({wi:t,piano:words[t].ri,parola:words[t].txt,lunghezza:len(t)})); save(); chiudiBar(true);
+ suona('parola'); paint(true); omSalta(); setTimeout(()=>omSali(wi), 700); if(auto.length) setTimeout(()=>{ omSali(auto[auto.length-1]) }, 1400);
+ const fine = words.every((_,i)=>isSolved(i));
+ if(fine) setTimeout(finale, 2600);
+ else $('msg').classList.add('off');
+ if(!fine) bravo() }
+const LODI=['Bravo!','Ottimo!','Grande intuito!','Che occhio!','Perfetto!','Fantastico!','Ben fatto!','Geniale!','Continua così!','Impeccabile!','Mente brillante!','Eccellente!'];
+let ultimaLode=-1;
+function bravo(){ let i; do{ i=Math.floor(Math.random()*LODI.length) }while(i===ultimaLode && LODI.length>1); ultimaLode=i;
+ const tot=words.filter((_,j)=>!isGiven(j)).length, ok=words.filter((_,j)=>!isGiven(j)&&isSolved(j)).length;
+ $('info').textContent=''; $('bravo').innerHTML=`<span class="bw">${LODI[i]}</span><span class="bp">Parole trovate: ${ok} su ${tot}</span><span class="bar"><i style="width:${Math.round((ok-1)/tot*100)}%"></i></span>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{ const b=$('bravo').querySelector('.bar i'); if(b) b.style.width=Math.round(ok/tot*100)+'%' })); suona('approva') }
+function coriandoli(){ if(fermo()) return; const c=document.createElement('div'); c.className='cfx'; const col=['#FF0000','#FFC700','#008000','#0000FF','#FF53CA','#FF6600','#9B30FF','#E8B730'];
+ for(let i=0;i<90;i++){ const e=document.createElement('i'); e.style.left=Math.random()*100+'%'; e.style.background=col[i%col.length]; e.style.animationDuration=(2.2+Math.random()*2.2)+'s'; e.style.animationDelay=(Math.random()*1.2)+'s'; e.style.transform=`rotate(${Math.random()*360}deg)`; c.appendChild(e) }
+ document.body.appendChild(c); setTimeout(()=>c.remove(),6000) }
+
+function flipWord(wi,delay=0){ const w=words[wi]; for(let k=w.s;k<w.e;k++){ const t=$(`t${w.ri}_${k}`); t.style.animationDelay=(delay+(k-w.s)*120)+'ms'; t.classList.remove('flip'); void t.getBBox(); t.classList.add('flip') } }
+
+function cascata(wi){ const fx=$('fx'); let n=0; const gruppi=partnerOf(wi);
+ const fatto=new Set(); gruppi.forEach(({ot})=>{ for(let k=ot.s;k<ot.e;k++){ const t=R[ot.ri].wOf[k]; if(!isSolved(t)) fatto.add(t) } });
+ gruppi.forEach(({l,me,ot}) => { const meSide=me===l.up?'sotto':'sopra', [x1,y1]=anchor(me,meSide), [x2,y2]=anchor(ot,meSide==='sotto'?'sopra':'sotto');
+  const txt=spanTxt(me), c=TIPI[l.t][1], wd=Math.max(34, txt.length*17+18), d=500+n++*500;
+  const tg=new Set(); for(let k=ot.s;k<ot.e;k++){ const t=R[ot.ri].wOf[k]; if(!isSolved(t)) tg.add(t) }
+  if(l.t==='B') tg.forEach(t=>hold.add(t));
+  const g=document.createElementNS(NS,'g');
+  g.innerHTML=`<rect x="${x1-wd/2}" y="${y1-15}" width="${wd}" height="30" rx="15" fill="${c}" stroke="var(--bg)" stroke-width="2"/><text x="${x1}" y="${y1+6.5}" text-anchor="middle" font-size="18" font-weight="900" fill="${l.t==='C'?'#1A1A1A':'#fff'}">${esc(txt)}</text>`;
+  fx.appendChild(g);
+  const arriva=()=>{ g.remove(); tg.forEach(t=>hold.delete(t)); paint(true); const lg=$('l'+ladders.indexOf(l)); lg.classList.remove('pulse'); void lg.getBBox(); lg.classList.add('pulse') };
+  if(fermo() || !g.animate){ arriva(); return }
+  setTimeout(()=>suona('vola'), d);
+  g.animate([{transform:'translate(0px,0px) scale(.6)',opacity:0},{transform:'translate(0px,0px) scale(1.2)',opacity:1,offset:.2},{transform:'translate(0px,0px) scale(1)',opacity:1,offset:.3},{transform:`translate(${x2-x1}px,${y2-y1}px) scale(1)`,opacity:1,offset:.85},{transform:`translate(${x2-x1}px,${y2-y1}px) scale(.4)`,opacity:0}],
+   {duration:2000,delay:d,easing:'ease-in-out',fill:'both'}).onfinish=arriva });
+ if(!gruppi.length) paint(true) }
+
+function aiuto(){ if(sel===null) return; const wi=sel, n=len(wi), sh=shown(wi);
+ if(hintsTot()>=MAXA){ msg('Aiuti finiti', 'Hai usato tutti e 5 gli aiuti: ora l’omino deve arrivare in cima da solo.'); return }
+ const libere=Array.from({length:n},(_,i)=>i).filter(i=>!sh.has(i)); if(!libere.length) return;
+ const nx=libere[Math.floor(Math.random()*libere.length)]; // una lettera a caso tra quelle non ancora scoperte
+ st.rev[wi]=(st.rev[wi]||[]).concat(nx); st.hints[wi]=(st.hints[wi]||0)+1; save(); REG.aiuto({aiuti_rimasti:MAXA-hintsTot()}); perdiVita(); tastoAiuto();
+ if(shown(wi).size>=n){ typed=''; check(); return }
+ msg('Hai usato un aiuto', `Lettera svelata: ${schemaSel(wi)} · aiuti rimasti ${vivi()} su 5`); typed=''; paint(false) }
+
+
+// punteggio: contano solo i tentativi a vuoto (nessuna lettera nuova al posto giusto), pesati sulle parole scritte (non quelle automatiche)
+const quotaVuoti = () => st.scritte ? st.vuoti/st.scritte : 0;
+const punti = () => Math.max(0, st.scritte - st.vuoti);   // +1 per parola scritta, -1 per tentativo a vuoto, mai sotto 0
+let ptPrima=null;
+function mostraPunti(){ const p=punti(), el=$('pt'); if(!el) return; $('ptN').textContent=p; el.setAttribute('aria-label',`Punti: ${p}`);
+ if(ptPrima!==null && p!==ptPrima && !fermo()){ const su=p>ptPrima; el.classList.remove('su','giu'); void el.offsetWidth; el.classList.add(su?'su':'giu');
+  const d=document.createElement('div'); d.className='ptd'; d.textContent=(su?'+':'−')+Math.abs(p-ptPrima); d.style.color=su?'#008000':'#D7263D'; d.style.left=(el.getBoundingClientRect().right+6)+'px'; document.body.appendChild(d); setTimeout(()=>d.remove(),1200) }
+ ptPrima=p }
+const stelle = () => { const q=quotaVuoti(); return q<=.2?3:q<=.45?2:1 };
+// ---- l'omino e i 5 aiuti (cuori): ogni aiuto spegne un cuore
+// cammina sui pianerottoli e sale/scende le scale fino alla parola appena trovata
+const MAXA=5, NOM=5;
+const vivi = () => NOM - Math.min(MAXA, hintsTot());
+const omSz = 1.5;                         // grandezza dell'omino (unità della torre)
+const barra = ri => R[ri].y - OFF;         // piano su cui cammina: sopra le tessere della riga
+const cx = wi => { const w=words[wi], r=R[w.ri]; return (r.x[w.s]+r.x[w.e-1])/2 };
+let om = { wi:null, x:0, y:0, dir:1, coda:Promise.resolve() };
+const gamba = (c) => `<g transform="translate(0 -17)"><g class="c${c}"><line x1="0" y1="0" x2="0" y2="9"/><g transform="translate(0 9)"><g class="s${c}"><line class="st" x1="0" y1="0" x2="0" y2="8.4"/><path class="pd" d="M-1.6 7.2 L4.6 7.6 Q5.6 8.6 4.6 9.6 L-1.8 9.6 Z"/></g></g></g></g>`;
+const braccio = (c) => `<g transform="translate(0 -31.5)"><g class="o${c}"><line class="br" x1="0" y1="0" x2="0" y2="7.6"/><g transform="translate(0 7.6)"><g class="a${c}"><line class="av" x1="0" y1="0" x2="0" y2="7"/><circle cx="0" cy="7.6" r="1.7"/></g></g></g></g>`;
+const OMHTML = `<g id="omB" class="fermo"><g class="corpo">
+ <g class="dietro">${braccio('B')}${gamba('B')}</g>
+ <path class="busto" d="M-4.2 -33.5 Q0 -35.3 4.2 -33.5 Q5.2 -32.6 4.6 -29 L3.6 -18.5 Q0 -16 -3.6 -18.5 L-4.6 -29 Q-5.2 -32.6 -4.2 -33.5 Z"/>
+ <rect class="busto" x="-1.6" y="-36.8" width="3.2" height="3.5" rx="1.2"/>
+ <ellipse class="busto" cx="0.6" cy="-41" rx="4.6" ry="5.3"/>
+ <g class="davanti">${gamba('A')}${braccio('A')}</g></g></g>`;
+function omPosa(p){ const b=$('omB'); if(b) b.setAttribute('class',p) }
+function omMetti(x,y,dir){ om.x=x; om.y=y; if(dir) om.dir=dir; const g=$('om'); if(g) g.setAttribute('transform',`translate(${x} ${y}) scale(${om.dir*omSz} ${omSz})`) }
+function omInit(){ const g=$('om'); if(!g) return; g.innerHTML=OMHTML;
+ const lv=pianoPronto(), best=words.findIndex(w=>w.ri===lv && w.g===0); om.wi=best; const w=words[best];
+ omMetti(lv===N-1 ? R[w.ri].x[w.s]-P*0.25 : cx(best), barra(w.ri), 1); omPosa('fermo'); omSegna() }
+// percorso tra due parole: si cammina lungo il piano, le scale si usano se entrambe le parole sono trovate
+function omPercorso(a,b){ const prev=new Map([[a,null]]), q=[a];
+ const ok = i => isSolved(i);
+ while(q.length){ const u=q.shift(); if(u===b) break; const w=words[u];
+  const vic=[]; words.forEach((v,i)=>{ if(i!==u && v.ri===w.ri && ok(i)) vic.push([i,null]) });
+  ladders.forEach(l=>{ if(!ladOn(l)) return; const su=R[l.up.ri].wOf[l.up.s], giu=R[l.dn.ri].wOf[l.dn.s];
+   const tocca = (sp) => { for(let k=sp.s;k<sp.e;k++) if(R[sp.ri].wOf[k]===u && sp.ri===w.ri) return true; return false };
+   if(tocca(l.dn)) vic.push([su,l]); else if(tocca(l.up)) vic.push([giu,l]) });
+  vic.forEach(([i,l])=>{ if(!prev.has(i)){ prev.set(i,[u,l]); q.push(i) } }) }
+ if(!prev.has(b)) return null; const passi=[]; let c=b; while(prev.get(c)){ const [u,l]=prev.get(c); passi.unshift({da:u,a:c,l}); c=u } return passi }
+// tratti di animazione: cammina, sali/scendi la scala, salta sopra o sotto le tessere
+function omTratti(passi, b){ const T_=[]; let x=om.x, y=om.y;
+ const va=(nx,ny,tipo)=>{ T_.push({x0:x,y0:y,x1:nx,y1:ny,tipo}); x=nx; y=ny };
+ passi.forEach(({da,a,l})=>{ const wa=words[da], wb=words[a];
+  if(!l){ va(cx(a), barra(wb.ri), 'cammina'); return }
+  const [xs,ys]=anchor(l.up,'sotto'), [xg,yg]=anchor(l.dn,'sopra');
+  if(wb.ri<wa.ri){ va(xg, barra(wa.ri), 'cammina'); va(xs, ys, 'sale'); va(xs, barra(wb.ri), 'salta') }
+  else { va(xs, barra(wa.ri), 'cammina'); va(xs, ys, 'salta'); va(xg, yg, 'scende') } });
+ va(cx(b), barra(words[b].ri), 'cammina'); return T_.filter(t=>Math.hypot(t.x1-t.x0,t.y1-t.y0)>1) }
+const VEL={cammina:230, sale:170, scende:190};   // corre sempre, anche sulle scale
+function omAnima(tratti){ return new Promise(fine=>{ if(!tratti.length || fermo()){ const t=tratti[tratti.length-1]; if(t) omMetti(t.x1,t.y1); omPosa('fermo'); fine(); return }
+ const durate=tratti.map(t=>t.tipo==='salta'?520:1000*Math.hypot(t.x1-t.x0,t.y1-t.y0)/VEL[t.tipo]);
+ const tot=durate.reduce((a,b)=>a+b,0), k=tot>5500?5500/tot:1;            // percorsi lunghi: corre
+ let i=0, t0=performance.now();
+ const passo=now=>{ const t=tratti[i], d=durate[i]*k, u=Math.min(1,(now-t0)/d);
+  const corre = k<0.75;
+  omPosa(t.tipo==='salta'?'salta':'corre');
+  let x=t.x0+(t.x1-t.x0)*u, y=t.y0+(t.y1-t.y0)*u;
+  if(t.tipo==='salta') y -= Math.sin(Math.PI*u)*30;                           // arco del salto
+  const dir = Math.abs(t.x1-t.x0)>2 ? Math.sign(t.x1-t.x0) : 0;
+  omMetti(x,y,dir||undefined);
+  if(u>=1){ i++; t0=now; if(i>=tratti.length){ omPosa('fermo'); fine(); return } }
+  requestAnimationFrame(passo) };
+ requestAnimationFrame(passo) }) }
+function omVai(b, festa){ om.coda = om.coda.then(()=>{ const passi=omPercorso(om.wi,b);
+ if(!passi){ om.wi=b; return omAnima([{x0:om.x,y0:om.y,x1:cx(b),y1:barra(words[b].ri),tipo:'salta'}]) }
+ const tr=omTratti(passi,b); om.wi=b; return omAnima(tr) }).then(()=>{ if(festa) omFesta() }); return om.coda }
+const pianoPronto = () => { let lv=N-1; while(lv>0 && rowBuilt(lv-1)) lv--; return lv };
+function omSali(wi){ const lv=pianoPronto(); if(st.done || om.wi===null || words[om.wi].ri<=lv) return;
+ const dest = (words[wi].ri===lv && words[wi].g===0) ? wi : words.findIndex(w=>w.ri===lv && w.g===0); omVai(dest) }
+function omSalta(){ if(om.wi===null) return; om.coda = om.coda.then(()=>new Promise(fine=>{ if(fermo()){ fine(); return }
+ const x=om.x, y=om.y, t0=performance.now(), D=650, H=38; omPosa('festa');
+ const passo=n=>{ const k=Math.min(1,(n-t0)/D); omMetti(x, y-H*4*k*(1-k)); if(k<1) requestAnimationFrame(passo); else { omMetti(x,y); omPosa('fermo'); fine() } };
+ requestAnimationFrame(passo) })) }
+function omFesta(){ omPosa('festa'); suona('bravo') }
+function omSegna(){ const v=$('vite'); if(!v) return; return; v.innerHTML=[...Array(NOM)].map((_,i)=>`<span class="${i<vivi()?'':'persa'}">❤</span>`).join('') }
+function perdiVita(){ suona('cade'); omSegna(); const h=$('vite').children[vivi()]; if(h&&h.animate&&!fermo()) h.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:500});
+ omPosa('inciampa'); setTimeout(()=>omPosa('fermo'), 1100) }
+const tastoAiuto = () => { return; const b=document.querySelector('#kb [data-k="aiuto"]'); if(b){ const r=MAXA-hintsTot(); b.textContent=r>0?`Aiuto · ${r}`:'Aiuti finiti'; b.disabled=r<=0 } };
+const oro = () => st.blind >= NT*.4;
+const risultato = () => (oro()?'✦ ':'') + words.map((w,i)=>isGiven(i)||!st.tw[i]?null:(!st.vw[i]?'🟩':st.vw[i]===1?'🟨':'🟥')).filter(Boolean).join('');
+// riquadro finale: tutta la frase, base compresa, nello stesso carattere; grandezza secondo la parola più lunga
+// (se base e cima non formano una frase unica, la base resta sopra con la freccia, ma con lo stesso carattere e grandezza)
+function fraseIntera(){ const ff=$('ff'), fb=$('fbase'); if(!ff) return; const unita=!PARTITA.frase || norm(PARTITA.frase).startsWith(norm(R[N-1].txt));
+ const mz=PARTITA.mezzo?R[PARTITA.mezzo].txt:''; ff.querySelectorAll('span').forEach(s=>{ if(mz && s.textContent.trim()===mz) s.style.fontSize='' });
+ const L=Math.max(...R[N-1].txt.concat(' ',R[0].txt,' ',mz).split(/\s+/).map(w=>w.length)), fs=Math.round(Math.max(20,Math.min(60,(Math.min(innerWidth*.8,460)-24)/(.74*L))))+'px';
+ if(unita){ ff.insertBefore(document.createTextNode(R[N-1].txt+' '), ff.firstChild); fb.hidden=true; document.querySelectorAll('.sol-freccia').forEach(e=>e.hidden=true) }
+ else { fb.hidden=false; fb.className='frase'; fb.style.fontSize=fs; fb.style.margin='4px 0 0'; document.querySelectorAll('.sol-freccia').forEach(e=>e.hidden=false) }
+ ff.style.fontSize=fs }
+function finale(){ st.done=true; save(); REG.fine({punti:punti(),parole_scritte:st.scritte,tentativi_vuoti:st.vuoti,aiuti_usati:hintsTot(),stelle:stelle()}); const arrivo=omVai(words.findIndex(w=>w.ri===0 && w.g===0), false); if(zoom){ zoom=false; attenua(null); vaiVB([0,0,W,H]) }
+ // la frase in evidenza: cima e base restano accese, il resto della torre si attenua
+ setTimeout(()=>{ words.forEach((w,wi)=>{ const fr=w.cima||w.ri===N-1||w.ri===PARTITA.mezzo; $('w'+wi).style.transition='opacity 1s'; $('w'+wi).style.opacity=fr?'':'.25';
+   if(fr) for(let k=w.s;k<w.e;k++){ const b=$(`t${w.ri}_${k}`).querySelector('.b'); b.setAttribute('stroke','#E8B730'); b.setAttribute('stroke-width','4') } });
+  R.forEach((r,ri)=>{ if(ri!==0&&ri!==N-1&&ri!==PARTITA.mezzo){ $('f'+ri).style.transition='opacity 1s'; $('f'+ri).style.opacity='.25' } }); ladders.forEach((l,i)=>{ $('l'+i).style.transition='opacity 1s'; $('l'+i).style.opacity='.2' }) }, N*260+600); msg('Torre completata!', corrente<PARTITE.length-1?'Nel riquadro trovi la prossima torre.':'Hai finito tutte le torri.');
+ // la torre si illumina dal basso verso la cima, poi si svela la frase
+ if(!fermo()) for(let ri=N-1,j=0; ri>=0; ri--,j++){ const f=$('f'+ri); f.animate([{filter:'brightness(1)'},{filter:'brightness(1.35) drop-shadow(0 0 6px #E8B730)'},{filter:'brightness(1)'}],{duration:900,delay:j*260}) }
+ setTimeout(()=>{ words.forEach((w,wi)=>{ if(w.cima) flipWord(wi, w.s*120) }); suona('frase') }, N*260);
+ // prima l'omino arriva in cima (dopo che la torre si è illuminata), poi salta e si sentono coro e applauso; la soluzione compare alla fine
+ Promise.all([arrivo, new Promise(r=>setTimeout(r, N*260+900))]).then(()=>{ omPosa('festa'); suona('coro'); coriandoli(); $('info').textContent='Hai costruito tutta la torre!';
+  setTimeout(() => { { const mz=PARTITA.mezzo?R[PARTITA.mezzo].txt+' ':'', c1=words.filter(w=>w.ri===0&&w.g===0).map(w=>w.txt).join(' '), c2=[1,2].map(g=>words.filter(w=>w.g===g&&w.cima).map(w=>w.txt).join(' ')).filter(Boolean); $('ff').innerHTML=(mz?'<span style="font-size:.6em">'+mz+'</span><br>':'')+c1+(c2.length?'<br><span style="font-size:.6em;opacity:.8">e anche</span><br><span style="font-size:.7em">'+c2.join('<br>')+'</span>':'') } $('fbase').textContent=R[N-1].txt; fraseIntera(); $('bravo').innerHTML='<span class="bw">Complimenti!</span><span class="bs">★ ★ ★</span><span class="bp">Tutte le parole trovate</span><span class="bar"><i style="width:100%"></i></span>'; const s=stelle(); $('fs').innerHTML=`<span class="omfin">${punti()} ${punti()===1?'punto':'punti'}</span><small>${st.scritte} parole indovinate · ${st.vuoti===0?'nessun tentativo a vuoto':st.vuoti===1?'1 tentativo a vuoto':st.vuoti+' tentativi a vuoto'}</small>`;
+  $('fb').textContent=oro()?'✦ Stella d’oro: cima indovinata in anticipo':''; $('fg').textContent=risultato();
+  $('prossima').hidden = corrente>=PARTITE.length-1; $('fn').textContent='1 punto per ogni parola indovinata, meno 1 per ogni tentativo a vuoto.'; { const n=REG.torriFinite(); $('ftot').textContent=n?`Punteggio complessivo: ${REG.totale()} punti in ${n} torr${n===1?'e':'i'}`:''; if(window.TORRE_PROSSIMA){ $('vaiP').hidden=false; $('vaiP').textContent=window.TORRE_PROSSIMA_TESTO||'Prossima torre' } } $('over').classList.add('on'); requestAnimationFrame(adattaFrase) }, 3400) }) }
+
+// ---- eventi
+let ultimo={t:0,x:0,y:0};
+on($('tw'),'click', e => { const now=performance.now();
+ if(now-ultimo.t<350 && Math.hypot(e.clientX-ultimo.x,e.clientY-ultimo.y)<40){ ultimo.t=0; const svg=$('tw'), pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; const q=pt.matrixTransform(svg.getScreenCTM().inverse()); const gw=e.target.closest('.word'); zoomA(q.y, q.x, gw?+gw.dataset.w:null); return }
+ ultimo={t:now,x:e.clientX,y:e.clientY};
+ const g=e.target.closest('.word'); if(g){ const wi=+g.dataset.w; let ti=null;
+  if(PEZZI[wi]){ const svg=$('tw'), pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; const q=pt.matrixTransform(svg.getScreenCTM().inverse()), w=words[wi]; let best=1e9;
+   for(let k=w.s;k<w.e;k++){ const b=$(`t${w.ri}_${k}`).getBBox(), d=Math.abs(b.x+b.width/2-q.x); if(d<best){ best=d; ti=k-w.s } } }
+  if(sel===wi && seg && ti!=null && seg.includes(ti)) return;
+  select(wi, ti) } else if(sel!==null||vis!==null) chiudiBar() });
+on($('tw'),'keydown', e => { const g=e.target.closest('.word'); if(sel!==null) return; if(g&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); select(+g.dataset.w) } });
+let kbTouch=0;
+function premi(b){ b.classList.add('giu'); vibra(); const k=b.dataset.k;
+ if(/^[A-Z]$/.test(k)){ const r=b.getBoundingClientRect(), p=$('pop'); p.textContent=k; p.style.left=(r.left-6)+'px'; p.style.width=(r.width+12)+'px'; p.style.height=(r.height+10)+'px'; p.style.top=(r.top-r.height-16)+'px'; p.classList.add('on') }
+ tasto(k) }
+function rilascia(){ $('kb').querySelectorAll('.giu').forEach(b=>b.classList.remove('giu')); $('pop').classList.remove('on') }
+on($('kb'),'pointerdown', e => { const b=e.target.closest('[data-k]'); if(!b) return; e.preventDefault(); kbTouch=performance.now(); premi(b) });
+['pointerup','pointercancel','pointerleave'].forEach(ev => $('kb').addEventListener(ev, () => setTimeout(rilascia, 70)));
+on($('kb'),'click', e => { const b=e.target.closest('[data-k]'); if(!b || performance.now()-kbTouch<800) return; tasto(b.dataset.k) });
+on(document,'keydown', e => { if(sel===null || e.metaKey || e.ctrlKey || e.altKey) return; const k=e.key;
+ if(k==='Backspace') tasto('⌫'); else if(k==='Enter') tasto('ok'); else if(k==='Escape') tasto('esc'); else if(/^[a-zA-Z]$/.test(k)) tasto(k.toUpperCase()); else return; e.preventDefault() });
+on($('reset'),'click', () => { st=nuovo(); hold.clear(); save(); $('menu').hidden=true; $('over').classList.remove('on'); chiudiBar(); draw(); apertura(); tastoAiuto(); intro() });
+on($('chiudi'),'click', () => $('over').classList.remove('on'));
+on($('copia'),'click', async () => { const t=`Torre di Babele · ${PARTITA.titolo}\n${punti()} punti · ${st.scritte} parole, ${st.vuoti} tentativi a vuoto\n${risultato()}`;
+ try{ await navigator.clipboard.writeText(t); $('fn').textContent='Risultato copiato.' }catch(e){ $('fn').textContent=t } });
+function intro(){ msg('Parti dalla base: «'+R[N-1].txt+'»', 'Tocca una parola vuota e scrivila.', 5000) }
+
+$('over').classList.remove('on'); sel=null; $('kb').hidden=true; $('idle').hidden=false;
+draw(); apertura(); tastoAiuto();
+{ const SP={C:['significato opposto','ALTO → BASSO'],S:['stesso significato','CASA → DIMORA'],A:['stesse lettere in altro ordine','ROMA → AMOR'],L:['cambia una sola lettera','MENTO → MENTA'],X:['parole che vanno insieme','CAVALLO → TROIA'],T:['dall\u2019italiano all\u2019inglese','CANE → DOG'],P:['salendo si aggiunge una lettera','ORA → ORCA'],M:['salendo si toglie una lettera','CASTA → CASA']};
+  $('tipiH').innerHTML=Object.keys(SP).map(k=>`<span class="sw" style="background:${TIPI[k][1]}"></span><span><b style="color:${TIPI[k][1]}">${NOMI[k]}</b> · ${SP[k][0]}<br>${SP[k][1]}</span>`).join('');
+  const apriH=()=>{ $('help').classList.add('on'); $('menu').hidden=true };
+  const FR={S:p=>`Trova un sinonimo di ${p}: una parola che vuol dire la stessa cosa.`,C:p=>`Trova il contrario di ${p}.`,A:p=>`Usa le stesse lettere di ${p}, in un altro ordine.`,T:p=>`Traduci ${p} (dall’italiano all’inglese o viceversa).`,L:p=>`Cambia una sola lettera di ${p}.`,X:p=>`Trova una parola che si associa a ${p}.`,B:p=>`Copia le stesse lettere di ${p}.`,K:p=>`Trova una parola della stessa categoria di ${p}.`,P:(p,su)=>su?`Aggiungi una lettera a ${p}, in un punto qualsiasi.`:`Togli una lettera a ${p}.`,M:(p,su)=>su?`Togli una lettera a ${p}.`:`Aggiungi una lettera a ${p}, in un punto qualsiasi.`};
+  const apriTip=soloL=>{ const wi=sel??vis; if(wi==null){ apriH(); return } const w=words[wi]; const righe=(sel!==null?utili(sel):partnerOf(vis)).filter(x=>!soloL||x.l===soloL).map(({l,me,ot})=>{ const p=spanOn(ot)?'«'+spanTxt(ot)+'»':'«'+(()=>{ const r=R[ot.ri]; let o=''; for(let k=ot.s;k<ot.e;k++){ const wj=r.wOf[k]; if(k>ot.s&&wj!==r.wOf[k-1]) o+='  '; const ww=words[wj]; o+=(shown(wj).has(k-ww.s)?r.chars[k]:'_')+(k<ot.e-1?' ':'') } return o })()+'»';
+     const parte=(me.s>w.s||me.e<w.e)?' Vale solo per le caselle collegate a questa scaletta.':'';
+     return `<p><b class="t" style="color:${TIPI[l.t][1]}">${NOMI[l.t]}</b> · ${FR[l.t](p,me.ri<ot.ri)}${parte}</p>` });
+    $('tipT').innerHTML=righe.join('')||'<p>Questa parola non ha scalette: le sue lettere sono già date.</p>'; $('tip').classList.add('on') };
+  window.apriTip=apriTip; on($('qF'),'click',apriH);
+  on($('tipOk'),'click',()=>$('tip').classList.remove('on'));
+  on($('tipAll'),'click',()=>{ $('tip').classList.remove('on'); apriH() });
+  on($('helpOk'),'click',()=>{ $('help').classList.remove('on'); try{localStorage.setItem('torre-aiuto-visto-2','1')}catch(e){} });
+  let visto=false; try{ visto=localStorage.getItem('torre-aiuto-visto-2')==='1' }catch(e){}
+   }
+REG.torre(window.TORRE_N, typeof corrente!=='undefined'&&PARTITE.length>1?corrente+1:'', PARTITA.titolo, {punti:punti(),parole_scritte:st.scritte,tentativi_vuoti:st.vuoti,aiuti_usati:hintsTot(),esito:st.done?'gia_finita':(st.solved.length?'ripresa':'nuova')});
+if(st.done && words.every((_,i)=>isSolved(i))) msg('Torre già completata.', 'Ricomincia dal menu ··· per rigiocarla.'); else intro();
+}
+
+on($('suono'),'click', () => { suonoOn=!suonoOn; try{localStorage.setItem('torre-suono',suonoOn?'si':'no')}catch(e){} $('suono').textContent=suonoOn?'Suono sì':'Suono no'; suona('parola') });
+on($('menuB'),'click', () => { const m=$('menu'); m.hidden=!m.hidden; $('menuB').setAttribute('aria-expanded', !m.hidden) });
+document.addEventListener('click', e => { if(!$('menu').hidden && !e.target.closest('#menu,#menuB')){ $('menu').hidden=true; $('menuB').setAttribute('aria-expanded','false') } });
+
+{ const ov=$('codOv'), inp=$('codIn'), err=$('codErr'), ANNI={elementare:5,media:8,qualifica:11,diploma:13,laurea_triennale:16,laurea_magistrale:18,post_laurea:21};
+  const passo=n=>{ ['pp0','pp1'].forEach((id,i)=>$(id).classList.toggle('on',i===n)); ov.classList.add('on'); if(n===1) setTimeout(()=>inp.focus(),50) };
+  const aggB=()=>{ $('codB').textContent = REG.attivo() ? 'Codice studio: '+REG.codice() : 'Codice studio' };
+  const y=new Date().getFullYear(); $('qAnno').innerHTML+=Array.from({length:y-10-1920+1},(_,i)=>`<option>${y-10-i}</option>`).join('');
+  if(window.TORRE_INFORMATIVA) $('consL').href=window.TORRE_INFORMATIVA; else $('consL').hidden=true;
+  const risposte={}, qErr=$('qErr');
+  ov.querySelectorAll('.chs').forEach(g=>g.addEventListener('click',e=>{ const b=e.target.closest('.ch'); if(!b) return; g.querySelectorAll('.ch').forEach(x=>x.classList.toggle('on',x===b)); risposte[g.dataset.q]=b.dataset.v; qErr.textContent='' }));
+  on($('qAnno'),'change',()=>{ qErr.textContent='' }); on($('consCk'),'change',()=>{ qErr.textContent='' });
+  on($('qOk'),'click',async()=>{ const anno=$('qAnno').value;
+    if(!anno || ['sesso','titolo_studio','mano','giochi_parole'].some(k=>!risposte[k])){ qErr.textContent='Manca ancora qualche risposta.'; return }
+    if(!$('consCk').checked){ qErr.textContent='Per iniziare serve la spunta sul consenso.'; return }
+    if(!REG.attivo()){ $('qOk').disabled=true; qErr.textContent='Un momento…'; const c=await REG.chiediCodice(); $('qOk').disabled=false;
+      if(!c){ qErr.textContent='Serve la connessione a internet: controlla e riprova.'; return } }
+    REG.salvaProfilo({anno_nascita:+anno, sesso:risposte.sesso, titolo_studio:risposte.titolo_studio, anni_scolarita:ANNI[risposte.titolo_studio], mano:risposte.mano, giochi_parole:risposte.giochi_parole});
+    ov.classList.remove('on'); setTimeout(()=>location.reload(), 300) });
+  on($('codOk'),'click',async()=>{ if(!REG.nuovoCodice(inp.value)){ err.textContent='Il codice è fatto di 4 cifre e una lettera, per esempio 0001A.'; return }
+    err.textContent='Un momento…'; await REG.recupera(); err.textContent=''; location.reload() });
+  on(inp,'keydown',e=>{ if(e.key==='Enter') $('codOk').click() });
+  on($('codNo'),'click',()=>{ if(REG.profilo()) ov.classList.remove('on'); else passo(0) });
+  on($('codB'),'click',()=>{ $('menu').hidden=true; inp.value=REG.codice(); err.textContent=''; passo(1) });
+  on($('vaiP'),'click',()=>{ location.href=window.TORRE_PROSSIMA });
+  aggB(); if(!REG.profilo()) passo(0); }
+// una torre alla volta: quando la finisci passi alla successiva
+let corrente=0;
+function apri(n){ corrente=Math.max(0,Math.min(PARTITE.length-1,n)); try{ localStorage.setItem('torre-demo3s-corrente',corrente) }catch(e){}
+ try{ history.replaceState(null,'','#torre-'+(corrente+1)) }catch(e){} gioco(PARTITE[corrente]) }
+on($('prossima'),'click', () => apri(corrente+1));
+let n0=parseInt((location.hash.match(/torre-(\d+)/)||[])[1])-1; if(isNaN(n0)){ try{ n0=+(localStorage.getItem('torre-demo3s-corrente')||0) }catch(e){ n0=0 } }
+apri(n0||0);
+}
+
+function adattaFrase(){ const ff=document.getElementById('ff'), fb=document.getElementById('fbase'); if(!ff) return; const vis=e=>e&&!e.hidden&&e.offsetHeight>0;
+ let fs=parseFloat(getComputedStyle(ff).fontSize); const maxH=Math.max(110, innerHeight*.30), alt=()=>ff.offsetHeight+(vis(fb)?fb.offsetHeight:0);
+ for(let k=0;k<50 && fs>16 && (alt()>maxH || ff.scrollWidth>ff.clientWidth+1); k++){ fs-=2; ff.style.fontSize=fs+'px'; if(vis(fb)) fb.style.fontSize=fs+'px' } }
+addEventListener('resize',()=>{ const o=document.getElementById('over'); if(o&&o.classList.contains('on')) adattaFrase() });
+</script>
+</body>
+</html>

@@ -182,6 +182,17 @@ button:disabled{opacity:.4;cursor:default}
 .cfx i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:cade linear forwards}
 @keyframes cade{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.lad.sel,.tile.hl .b,.flip,.lit,.pulse,.shake,.over.on{animation:none}.scaf,.lad{transition:none}}
+/*riquadro-compatto*/
+#over{padding:10px}
+#over .card{max-height:calc(100dvh - 20px)!important;overflow:auto!important;padding:14px 16px 0!important;overscroll-behavior:contain}
+#over .card h2{margin:0 0 4px}
+#over .frase{margin:2px 0 6px;line-height:1.08}
+#over .sol-freccia{margin:0}
+#over .stars{margin:2px 0}
+#over .bonus{margin:2px 0}
+#over .card .row{position:sticky;bottom:0;z-index:2;background:var(--panel);margin:8px -16px 0;padding:10px 16px 12px;flex-wrap:wrap;box-shadow:0 -10px 12px -12px rgb(0 0 0 / .35)}
+#over .note{margin:0 0 12px;font-size:12.5px}
+@media (max-height:740px){ #over .omfin{font-size:24px} #over .bw{font-size:24px} #over .card h2{font-size:13px} }
 </style>
 </head>
 <body>
@@ -990,7 +1001,7 @@ function finale(){ st.done=true; save(); REG.fine({punti:punti(),parole_scritte:
  Promise.all([arrivo, new Promise(r=>setTimeout(r, N*260+900))]).then(()=>{ omPosa('festa'); suona('coro'); coriandoli(); $('info').textContent='Hai costruito tutta la torre!';
   setTimeout(() => { { const mz=PARTITA.mezzo?R[PARTITA.mezzo].txt+' ':'', c1=words.filter(w=>w.ri===0&&w.g===0).map(w=>w.txt).join(' '), c2=[1,2].map(g=>words.filter(w=>w.g===g&&w.cima).map(w=>w.txt).join(' ')).filter(Boolean); $('ff').innerHTML=(mz?'<span style="font-size:.6em">'+mz+'</span><br>':'')+c1+(c2.length?'<br><span style="font-size:.6em;opacity:.8">e anche</span><br><span style="font-size:.7em">'+c2.join('<br>')+'</span>':'') } $('fbase').textContent=R[N-1].txt; fraseIntera(); $('bravo').innerHTML='<span class="bw">Complimenti!</span><span class="bs">★ ★ ★</span><span class="bp">Tutte le parole trovate</span><span class="bar"><i style="width:100%"></i></span>'; const s=stelle(); $('fs').innerHTML=`<span class="omfin">${punti()} ${punti()===1?'punto':'punti'}</span><small>${st.scritte} parole indovinate · ${st.vuoti===0?'nessun tentativo a vuoto':st.vuoti===1?'1 tentativo a vuoto':st.vuoti+' tentativi a vuoto'}</small>`;
   $('fb').textContent=oro()?'✦ Stella d’oro: cima indovinata in anticipo':''; $('fg').textContent=risultato();
-  $('prossima').hidden = corrente>=PARTITE.length-1; $('fn').textContent='1 punto per ogni parola indovinata, meno 1 per ogni tentativo a vuoto.'; { const n=REG.torriFinite(); $('ftot').textContent=n?`Punteggio complessivo: ${REG.totale()} punti in ${n} torr${n===1?'e':'i'}`:''; if(window.TORRE_PROSSIMA){ $('vaiP').hidden=false; $('vaiP').textContent=window.TORRE_PROSSIMA_TESTO||'Prossima torre' } } $('over').classList.add('on') }, 3400) }) }
+  $('prossima').hidden = corrente>=PARTITE.length-1; $('fn').textContent='1 punto per ogni parola indovinata, meno 1 per ogni tentativo a vuoto.'; { const n=REG.torriFinite(); $('ftot').textContent=n?`Punteggio complessivo: ${REG.totale()} punti in ${n} torr${n===1?'e':'i'}`:''; if(window.TORRE_PROSSIMA){ $('vaiP').hidden=false; $('vaiP').textContent=window.TORRE_PROSSIMA_TESTO||'Prossima torre' } } $('over').classList.add('on'); requestAnimationFrame(adattaFrase) }, 3400) }) }
 
 // ---- eventi
 let ultimo={t:0,x:0,y:0};
@@ -1073,6 +1084,11 @@ on($('prossima'),'click', () => apri(corrente+1));
 let n0=parseInt((location.hash.match(/torre-(\d+)/)||[])[1])-1; if(isNaN(n0)){ try{ n0=+(localStorage.getItem('torre-nuova7s-corrente')||0) }catch(e){ n0=0 } }
 apri(n0||0);
 }
+
+function adattaFrase(){ const ff=document.getElementById('ff'), fb=document.getElementById('fbase'); if(!ff) return; const vis=e=>e&&!e.hidden&&e.offsetHeight>0;
+ let fs=parseFloat(getComputedStyle(ff).fontSize); const maxH=Math.max(110, innerHeight*.30), alt=()=>ff.offsetHeight+(vis(fb)?fb.offsetHeight:0);
+ for(let k=0;k<50 && fs>16 && (alt()>maxH || ff.scrollWidth>ff.clientWidth+1); k++){ fs-=2; ff.style.fontSize=fs+'px'; if(vis(fb)) fb.style.fontSize=fs+'px' } }
+addEventListener('resize',()=>{ const o=document.getElementById('over'); if(o&&o.classList.contains('on')) adattaFrase() });
 </script>
 </body>
 </html>

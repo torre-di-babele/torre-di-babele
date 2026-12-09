@@ -213,7 +213,7 @@ button:disabled{opacity:.4;cursor:default}
   <div class="stars" id="fs"></div>
   <p class="bonus" id="fb"></p>
   <div class="grid" id="fg"></div>
-  <div class="row"><button id="copia" type="button">Copia risultato</button><button id="chiudi" type="button" class="g">Chiudi</button><button id="prossima" type="button" hidden>Prossima torre</button></div>
+  <div class="row"><button id="copia" type="button">Copia risultato</button><button id="chiudi" type="button" class="g">Chiudi</button><button id="prossima" type="button" hidden>Prossima torre</button><button id="vaiP" type="button" hidden>Prossima torre</button></div>
   <p class="note" id="fn"></p>
   <p class="note" id="ftot" style="font-weight:700"></p>
  </div>
@@ -292,6 +292,7 @@ button:disabled{opacity:.4;cursor:default}
   <div class="az"><button id="codOk" type="button">Salva</button><button id="codNo" class="g" type="button">Chiudi</button></div></div>
 </div></div>
 <script src="config.js"></script>
+<script>window.TORRE_PROSSIMA="index.html";window.TORRE_PROSSIMA_TESTO="Torna alla pagina iniziale";</script>
 <script>window.TORRE_ENDPOINT=window.TORRE_ENDPOINT||"";window.TORRE_N=9;</script>
 <script>
 /* Torre di Babele - registrazione dati per lo studio (v2: una riga per item).
@@ -989,7 +990,7 @@ function finale(){ st.done=true; save(); REG.fine({punti:punti(),parole_scritte:
  Promise.all([arrivo, new Promise(r=>setTimeout(r, N*260+900))]).then(()=>{ omPosa('festa'); suona('coro'); coriandoli(); $('info').textContent='Hai costruito tutta la torre!';
   setTimeout(() => { { const mz=PARTITA.mezzo?R[PARTITA.mezzo].txt+' ':'', c1=words.filter(w=>w.ri===0&&w.g===0).map(w=>w.txt).join(' '), c2=[1,2].map(g=>words.filter(w=>w.g===g&&w.cima).map(w=>w.txt).join(' ')).filter(Boolean); $('ff').innerHTML=(mz?'<span style="font-size:.6em">'+mz+'</span><br>':'')+c1+(c2.length?'<br><span style="font-size:.6em;opacity:.8">e anche</span><br><span style="font-size:.7em">'+c2.join('<br>')+'</span>':'') } $('fbase').textContent=R[N-1].txt; fraseIntera(); $('bravo').innerHTML='<span class="bw">Complimenti!</span><span class="bs">★ ★ ★</span><span class="bp">Tutte le parole trovate</span><span class="bar"><i style="width:100%"></i></span>'; const s=stelle(); $('fs').innerHTML=`<span class="omfin">${punti()} ${punti()===1?'punto':'punti'}</span><small>${st.scritte} parole indovinate · ${st.vuoti===0?'nessun tentativo a vuoto':st.vuoti===1?'1 tentativo a vuoto':st.vuoti+' tentativi a vuoto'}</small>`;
   $('fb').textContent=oro()?'✦ Stella d’oro: cima indovinata in anticipo':''; $('fg').textContent=risultato();
-  $('prossima').hidden = corrente>=PARTITE.length-1; $('fn').textContent='1 punto per ogni parola indovinata, meno 1 per ogni tentativo a vuoto.'; { const n=REG.torriFinite(); $('ftot').textContent=n?`Punteggio complessivo: ${REG.totale()} punti in ${n} torr${n===1?'e':'i'}`:'' } $('over').classList.add('on') }, 3400) }) }
+  $('prossima').hidden = corrente>=PARTITE.length-1; $('fn').textContent='1 punto per ogni parola indovinata, meno 1 per ogni tentativo a vuoto.'; { const n=REG.torriFinite(); $('ftot').textContent=n?`Punteggio complessivo: ${REG.totale()} punti in ${n} torr${n===1?'e':'i'}`:''; if(window.TORRE_PROSSIMA){ $('vaiP').hidden=false; $('vaiP').textContent=window.TORRE_PROSSIMA_TESTO||'Prossima torre' } } $('over').classList.add('on') }, 3400) }) }
 
 // ---- eventi
 let ultimo={t:0,x:0,y:0};
@@ -1062,6 +1063,7 @@ document.addEventListener('click', e => { if(!$('menu').hidden && !e.target.clos
   on(inp,'keydown',e=>{ if(e.key==='Enter') $('codOk').click() });
   on($('codNo'),'click',()=>{ if(REG.profilo()) ov.classList.remove('on'); else passo(0) });
   on($('codB'),'click',()=>{ $('menu').hidden=true; inp.value=REG.codice(); err.textContent=''; passo(1) });
+  on($('vaiP'),'click',()=>{ location.href=window.TORRE_PROSSIMA });
   aggB(); if(!REG.profilo()) passo(0); }
 // una torre alla volta: quando la finisci passi alla successiva
 let corrente=0;

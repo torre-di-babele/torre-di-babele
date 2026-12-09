@@ -313,6 +313,9 @@ const dispositivo = (/iPhone|iPad/.test(navigator.userAgent)?'iOS':/Android/.tes
   + ' ' + Math.round(screen.width) + 'x' + Math.round(screen.height);
 const adesso = () => { const d = new Date(), z = n => String(n).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}` };
 
+// fase dello studio (config.js): se cambia (es. da «prova» allo studio vero) il telefono dimentica codice, profilo e punteggi della fase precedente
+const STUDIO = window.TORRE_STUDIO || '';
+if ((ls.get('torre-studio-fase') || '') !== STUDIO) { [K_COD, K_PROF, K_PUNTI, K_CODA, K_GIOC].forEach(k => ls.set(k, '')); ls.set('torre-studio-fase', STUDIO) }
 function codiceDaLink(){ const m = location.search.match(/[?&](?:p|codice)=(\d{4}[A-Za-z])/); return m ? m[1].toUpperCase() : null }
 let codice = codiceDaLink() || ls.get(K_COD) || '';
 if (!RE_COD.test(codice)) codice = '';
@@ -1030,7 +1033,7 @@ draw(); apertura(); tastoAiuto();
   on($('tipAll'),'click',()=>{ $('tip').classList.remove('on'); apriH() });
   on($('helpOk'),'click',()=>{ $('help').classList.remove('on'); try{localStorage.setItem('torre-aiuto-visto-2','1')}catch(e){} });
   let visto=false; try{ visto=localStorage.getItem('torre-aiuto-visto-2')==='1' }catch(e){}
-  if(!visto) setTimeout(apriH, 600); }
+   }
 REG.torre(window.TORRE_N, typeof corrente!=='undefined'&&PARTITE.length>1?corrente+1:'', PARTITA.titolo, {punti:punti(),parole_scritte:st.scritte,tentativi_vuoti:st.vuoti,aiuti_usati:hintsTot(),esito:st.done?'gia_finita':(st.solved.length?'ripresa':'nuova')});
 if(st.done && words.every((_,i)=>isSolved(i))) msg('Torre già completata.', 'Ricomincia dal menu ··· per rigiocarla.'); else intro();
 }

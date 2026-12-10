@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Torre di Babele – Il contrabbasso in soffitta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@ button:disabled{opacity:.4;cursor:default}
 .info .k{display:inline-flex;align-items:center;gap:4px;color:var(--ink)}
 .dot{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:10px;font-weight:900;flex:none}
 .fig{flex:1;min-height:0;position:relative}
-.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .panel{flex:none;height:calc(345px + env(safe-area-inset-bottom));padding:4px 6px env(safe-area-inset-bottom);background:var(--panel);border-top:1px solid var(--edge);position:relative;display:flex;flex-direction:column}
 .toast{min-height:44px;padding:4px 8px;font-weight:700;font-size:15px;text-align:center;transition:opacity .4s;line-height:1.3}
 .toast small{display:block;font-weight:500;color:var(--soft);font-size:13px}
@@ -201,6 +201,26 @@ button:disabled{opacity:.4;cursor:default}
 #over .card .row{position:sticky;bottom:0;z-index:2;background:var(--panel);margin:8px -16px 0;padding:10px 16px 12px;flex-wrap:wrap;box-shadow:0 -10px 12px -12px rgb(0 0 0 / .35)}
 #over .note{margin:0 0 12px;font-size:12.5px}
 @media (max-height:740px){ #over .omfin{font-size:24px} #over .bw{font-size:24px} #over .card h2{font-size:13px} }
+
+/* rifiniture: caratteri più grandi, avanzamento sempre visibile */
+.toast{font-size:19px;min-height:50px}
+.toast small{font-size:16px}
+.info{font-size:22px;color:var(--ink)}
+.bravo{min-height:0;padding-top:2px}
+.bravo .bp,.bravo .bar{display:none}
+.bravo .bw{font-size:32px}
+#progr{text-align:center;font-size:19px;font-weight:800;color:var(--soft);margin-top:8px}
+#progr b{color:var(--ink);font-size:24px}
+#progr .bar{display:block;height:12px;border-radius:6px;background:var(--edge);margin:6px auto 0;max-width:280px;overflow:hidden}
+#progr .bar i{display:block;height:100%;background:var(--gold);border-radius:5px;transition:width 1s .3s}
+html,body{touch-action:pan-x pan-y}
+.toast{padding:4px 50px}
+.toast.off,.toast:empty{display:none}
+#menuB{position:absolute;top:6px;right:6px;z-index:2}
+.legrow{padding:4px 50px 0}
+.legrow:has(.info:empty){display:none}
+#idle{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:6px}
+.panel{touch-action:none}
 </style>
 </head>
 <body>
@@ -211,8 +231,9 @@ button:disabled{opacity:.4;cursor:default}
  <div class="guida" id="guida" aria-live="polite"></div>
  <div class="toast" id="msg" role="status"></div>
  <div id="idle">
-  <div class="legrow"><div class="info" id="info">Tocca una parola vuota per scriverla.</div><button id="menuB" class="g" type="button" aria-expanded="false" aria-label="Menu">···</button></div>
+  <div class="legrow"><div class="info" id="info">Tocca una parola vuota</div></div><button id="menuB" class="g" type="button" aria-expanded="false" aria-label="Menu">···</button>
   <div class="bravo" id="bravo" aria-live="polite"></div>
+  <div id="progr"></div>
  </div>
  <div class="kb" id="kb" hidden></div>
  <div class="pop" id="pop"></div>
@@ -718,7 +739,28 @@ function draw(){
 const FRASI=new Set([0,N-1,PARTITA.mezzo].filter(x=>x!=null));
 // un piano si costruisce solo se tutti i piani sotto sono completi (la torre non sta in piedi senza base)
 const sostenuto = (ri) => { for(let j=ri+1;j<N;j++) if(!rowBuilt(j)) return false; return true };
-function paint(anim){
+function progr(){ const e=document.getElementById('progr'); if(!e) return;
+ const tot=words.filter((_,j)=>!isGiven(j)).length, ok=words.filter((_,j)=>!isGiven(j)&&isSolved(j)).length;
+ const t=`Parole trovate <b>${ok}</b> su ${tot}`; if(e.dataset.t===t) return; e.dataset.t=t;
+ const old=e.querySelector('.bar i'); const w0=old?old.style.width:'0%';
+ e.innerHTML=t+`<span class="bar"><i style="width:${w0}"></i></span>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{ e.querySelector('.bar i').style.width=Math.round(ok/tot*100)+'%' })) }
+(function(){ window._zoomOn=()=>zoom;
+ const no=e=>e.preventDefault();
+ document.addEventListener('gesturestart',no,{passive:false});
+ document.addEventListener('gesturechange',no,{passive:false});
+ document.addEventListener('touchmove',e=>{ if(e.touches.length>1) e.preventDefault() },{passive:false});
+ const svg=document.getElementById('tw'); let d0=0, mid=null, fatto=false;
+ const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ svg.addEventListener('touchstart',e=>{ if(e.touches.length===2){ d0=dist(e.touches); fatto=false;
+   mid={x:(e.touches[0].clientX+e.touches[1].clientX)/2,y:(e.touches[0].clientY+e.touches[1].clientY)/2} } },{passive:true});
+ svg.addEventListener('touchmove',e=>{ if(e.touches.length!==2||!d0||fatto) return; const r=dist(e.touches)/d0;
+   if(r>1.2 && !zoom){ fatto=true; const pt=svg.createSVGPoint(); pt.x=mid.x; pt.y=mid.y; const q=pt.matrixTransform(svg.getScreenCTM().inverse());
+     const el=document.elementFromPoint(mid.x,mid.y), gw=el&&el.closest&&el.closest('.word'); zoomA(q.y,q.x,gw?+gw.dataset.w:null) }
+   else if(r<0.83 && zoom){ fatto=true; zoomA(0,0,null) } },{passive:true});
+ svg.addEventListener('touchend',e=>{ if(e.touches.length<2) d0=0 },{passive:true});
+})();
+function paint(anim){ progr();
  const nuoviR=[...new Set(words.filter((w,wi)=>isSolved(wi)&&sostenuto(w.ri,w.g)&&$('wf'+wi).dataset.b!=='1').map(w=>w.ri))].sort((a,b)=>b-a);
  words.forEach((w,wi) => { const f=$('wf'+wi), b=isSolved(wi)&&sostenuto(w.ri,w.g), was=f.dataset.b==='1'; f.dataset.b=b?'1':'0';
   if(b && !was && anim) costruisci(wi, Math.max(0,nuoviR.indexOf(w.ri))*900); else f.classList.toggle('built', b) });
@@ -793,7 +835,7 @@ function tasto(k){ if(sel===null) return; const n=pos(sel).length;
  else if(/^[A-Z]$/.test(k) && typed.length<n){ REG.tasto(k); typed+=k; scriviSel(); if(typed.length===n) msg('Parola completa', 'Premi Invio per provarla, o Cancella per correggere.') } }
 function select(wi, ti){ { const g=guidaT(); if(g!==null && wi!==g && !isSolved(wi)){ wi=g; ti=null; scuotiGuida() } } $('bravo').innerHTML='';
  if(isSolved(wi)){ chiudiBar(true); vis=wi; paint(false); etichette(); partnerOf(wi).forEach(({l},n)=>costruisciScala(l, n*250)); suona('scegli');
-  msg(isGiven(wi)?'Parola data':'Parola già trovata', 'Ecco le scalette che la collegano. Tocca una parola vuota per scrivere.'); return }
+  msg(isGiven(wi)?'Parola data':'Parola già trovata', 'Ecco le sue scalette.'); return }
  vis=null; sel=wi; typed=''; seg=null;
  if(PEZZI[wi]){ const aperti=PEZZI[wi].filter(p=>!pezzoFatto(wi,p)); seg=(ti!=null && aperti.find(p=>p.includes(ti))) || aperti[0] || null }
  REG.scegli(wi,{piano:words[wi].ri,parola:words[wi].txt,lunghezza:len(wi),note:shown(wi).size,scalette:[...new Set(utili(wi).map(x=>x.l.t))].join(''),cima:words[wi].cima});
@@ -1022,7 +1064,7 @@ on($('reset'),'click', () => { st=nuovo(); hold.clear(); save(); $('menu').hidde
 on($('chiudi'),'click', () => $('over').classList.remove('on'));
 on($('copia'),'click', async () => { const t=`Torre di Babele · ${PARTITA.titolo}\n${punti()} punti · ${st.scritte} parole, ${st.vuoti} tentativi a vuoto\n${risultato()}`;
  try{ await navigator.clipboard.writeText(t); $('fn').textContent='Risultato copiato.' }catch(e){ $('fn').textContent=t } });
-function intro(){ msg('Parti dalla base: «'+R[N-1].txt+'»', '', 5000) }
+function intro(){ msg('') }
 
 $('over').classList.remove('on'); sel=null; $('kb').hidden=true; $('idle').hidden=false;
 draw(); apertura(); tastoAiuto();

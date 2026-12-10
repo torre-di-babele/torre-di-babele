@@ -473,7 +473,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 const PARTITE = [{"titolo": "Impara a giocare", "frase": "UN AMORE PER IL MARE NASCE ANCORA", "livello": "facile", "date": [3], "righe": [{"sotto": "[NASCE:C1] [ANCORA:S1]"}, {"sopra": "[MUORE:C1] [PIÙ:S1]", "sotto": "[MUORE:A1] [PIÙ:T1]"}, {"sopra": "[UMORE:A1] [MORE:T1]", "sotto": "[UMORE:L1] [MORE:L2]"}, {"sopra": "UN [AMORE:L1] PER IL [MARE:L2]"}], "guida": [{"w": "UMORE", "t": "L", "txt": "Cambia una lettera di <b>AMORE</b>: è il tuo stato d’animo."}, {"w": "MORE", "t": "L", "txt": "Cambia una lettera di <b>MARE</b>: frutti di bosco."}, {"w": "MUORE", "t": "A", "txt": "Rimescola le lettere di <b>UMORE</b>."}, {"w": "PIÙ", "t": "T", "txt": "Traduci <b>MORE</b> dall’inglese."}, {"w": "NASCE", "t": "C", "txt": "Il contrario di <b>MUORE</b>."}, {"w": "ANCORA", "t": "S", "txt": "Un sinonimo di <b>PIÙ</b>: «ne voglio ___»."}]}];
-const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Una lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★']};
+const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
@@ -770,7 +770,7 @@ const spanTxt = sp => { const r=R[sp.ri]; let o=''; for(let k=sp.s;k<sp.e;k++){ 
 const schema = (wi,only) => { const w=words[wi], sh=shown(wi); return R[w.ri].chars.slice(w.s,w.e).map((c,i)=>only&&!only.includes(i)?null:sh.has(i)?c:'_').filter(c=>c!==null).join(' ') };
 const schemaSel = wi => schema(wi, wi===sel && seg ? seg : null);
 // etichetta animata accanto a ogni scaletta della parola scelta, al posto della legenda
-const NOMI={S:'SINONIMO',C:'CONTRARIO',A:'ANAGRAMMA',K:'CATEGORIA',T:'TRADUZIONE',L:'UNA LETTERA',X:'ASSOCIAZIONE',B:'BONUS'};
+const NOMI={S:'SINONIMO',C:'CONTRARIO',A:'ANAGRAMMA',K:'CATEGORIA',T:'TRADUZIONE',L:'CAMBIA 1 LETTERA',X:'ASSOCIAZIONE',B:'BONUS'};
 function etichette(){ const lb=$('lb'); if(!lb) return; lb.innerHTML=''; if(sel===null && vis===null) return;
  (sel!==null?utili(sel):partnerOf(vis)).forEach(({l},n) => { const [x1,y1]=anchor(l.up,'sotto'), [x2,y2]=anchor(l.dn,'sopra'), tt=l.tb??.5, c=TIPI[l.t][1], txt=NOMI[l.t];
   const w=txt.length*13.5+26, h=32, R0=17; let x=x1+(x2-x1)*tt, y=y1+(y2-y1)*tt; x=Math.max(w/2+2, Math.min(W-w/2-2*R0-8, x)); const qx=x+w/2+R0+4;
@@ -1022,7 +1022,7 @@ on($('reset'),'click', () => { st=nuovo(); hold.clear(); save(); $('menu').hidde
 on($('chiudi'),'click', () => $('over').classList.remove('on'));
 on($('copia'),'click', async () => { const t=`Torre di Babele · ${PARTITA.titolo}\n${punti()} punti · ${st.scritte} parole, ${st.vuoti} tentativi a vuoto\n${risultato()}`;
  try{ await navigator.clipboard.writeText(t); $('fn').textContent='Risultato copiato.' }catch(e){ $('fn').textContent=t } });
-function intro(){ msg('Parti dalla base: «'+R[N-1].txt+'»', 'Tocca una parola vuota e scrivila.', 5000) }
+function intro(){ msg('Parti dalla base: «'+R[N-1].txt+'»', '', 5000) }
 
 $('over').classList.remove('on'); sel=null; $('kb').hidden=true; $('idle').hidden=false;
 draw(); apertura(); tastoAiuto();
@@ -1043,7 +1043,7 @@ draw(); apertura(); tastoAiuto();
 
 // ---- modalità guidata (partita introduttiva)
 const GUIDA=(PARTITA.guida||[]).map(p=>({...p, wi:words.findIndex(w=>norm(w.txt)===norm(p.w))}));
-const NOMIG={C:'CONTRARIO',S:'SINONIMO',A:'ANAGRAMMA',L:'UNA LETTERA',T:'TRADUZIONE',X:'ASSOCIAZIONE',B:'BONUS'};
+const NOMIG={C:'CONTRARIO',S:'SINONIMO',A:'ANAGRAMMA',L:'CAMBIA 1 LETTERA',T:'TRADUZIONE',X:'ASSOCIAZIONE',B:'BONUS'};
 let guidaVia=false;
 function passoG(){ return GUIDA.findIndex(p=>!isSolved(p.wi)) }
 function guidaT(){ if(!GUIDA.length || !guidaVia) return null; const i=passoG(); return i<0?null:GUIDA[i].wi }

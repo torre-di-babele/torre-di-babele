@@ -464,7 +464,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 const PARTITE = [{"titolo": "Il pensiero", "frase": "IL PENSIERO VOLA LIEVE", "livello": "facile", "date": [3], "righe": [{"sotto": "[VOLA:X1] [LIEVE:C1]"}, {"sopra": "[PIUMA:X1] [GRAVE:C1]", "sotto": "[PIUMA:S2] [GRAVE:S1]"}, {"sopra": "[SERIO:S1] [PENNA:S2]", "sotto": "[SERIO:A1] [PENNA:T1]"}, {"sopra": "IL [PEN:T1][SIERO:A1]"}]}];
-const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Una lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['Una lettera in più','#8B4513','+1'],M:['Una lettera in meno','#7A3DB8','−1']};
+const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
@@ -776,7 +776,7 @@ const spanTxt = sp => { const r=R[sp.ri]; let o=''; for(let k=sp.s;k<sp.e;k++){ 
 const schema = (wi,only) => { const w=words[wi], sh=shown(wi); return R[w.ri].chars.slice(w.s,w.e).map((c,i)=>only&&!only.includes(i)?null:sh.has(i)?c:'_').filter(c=>c!==null).join(' ') };
 const schemaSel = wi => schema(wi, wi===sel && seg ? seg : null);
 // etichetta animata accanto a ogni scaletta della parola scelta, al posto della legenda
-const NOMI={S:'SINONIMO',C:'CONTRARIO',A:'ANAGRAMMA',K:'CATEGORIA',T:'TRADUZIONE',L:'UNA LETTERA',X:'ASSOCIAZIONE',B:'BONUS',P:'UNA LETTERA IN PIÙ',M:'UNA LETTERA IN MENO'};
+const NOMI={S:'SINONIMO',C:'CONTRARIO',A:'ANAGRAMMA',K:'CATEGORIA',T:'TRADUZIONE',L:'CAMBIA 1 LETTERA',X:'ASSOCIAZIONE',B:'BONUS',P:'1 LETTERA IN +',M:'1 LETTERA IN −'};
 function etichette(){ const lb=$('lb'); if(!lb) return; lb.innerHTML=''; if(sel===null && vis===null) return;
  (sel!==null?utili(sel):partnerOf(vis)).forEach(({l},n) => { const [x1,y1]=anchor(l.up,'sotto'), [x2,y2]=anchor(l.dn,'sopra'), tt=l.tb??.5, c=TIPI[l.t][1], txt=NOMI[l.t];
   const w=txt.length*13.5+26, h=32, R0=17; let x=x1+(x2-x1)*tt, y=y1+(y2-y1)*tt; x=Math.max(w/2+2, Math.min(W-w/2-2*R0-8, x)); const qx=x+w/2+R0+4;
@@ -1028,7 +1028,7 @@ on($('reset'),'click', () => { st=nuovo(); hold.clear(); save(); $('menu').hidde
 on($('chiudi'),'click', () => $('over').classList.remove('on'));
 on($('copia'),'click', async () => { const t=`Torre di Babele · ${PARTITA.titolo}\n${punti()} punti · ${st.scritte} parole, ${st.vuoti} tentativi a vuoto\n${risultato()}`;
  try{ await navigator.clipboard.writeText(t); $('fn').textContent='Risultato copiato.' }catch(e){ $('fn').textContent=t } });
-function intro(){ msg('Parti dalla base: «'+R[N-1].txt+'»', 'Tocca una parola vuota e scrivila.', 5000) }
+function intro(){ msg('Parti dalla base: «'+R[N-1].txt+'»', '', 5000) }
 
 $('over').classList.remove('on'); sel=null; $('kb').hidden=true; $('idle').hidden=false;
 draw(); apertura(); tastoAiuto();

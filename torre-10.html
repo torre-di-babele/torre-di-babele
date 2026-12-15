@@ -484,7 +484,8 @@ setTimeout(() => invia(false), 1500);
 </script>
 <script>
 {
-const PARTITE = [{"titolo": "La notte di Natale", "frase": "LA NOTTE DI NATALE NASCE UNA STELLA", "livello": "medio", "date": [4], "righe": [{"sotto": "[NASCE:L1] [UNA:M1] [STELLA:T1]"}, {"sopra": "[PASCE:L1] [LUNA:M1] [STAR:T1]", "sotto": "[PASCE:P1] [LUNA:C1] [STAR:S1]"}, {"sopra": "[PACE:P1] [SOLE:C1] [DIVO:S1]", "sotto": "[PACE:L2] [SOLE:X1] [DIVO:P2]"}, {"sopra": "[GIORNO:X1] [TACE:L2] [DIO:P2]", "sotto": "[GIORNO:C2] [TACE:L3] [DIO:P3]"}, {"sopra": "LA [NOTTE:C2] [DI:P3] NA[TALE:L3]"}]}];
+function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
+const PARTITE = _tdb("MLlXvCKaalAsYGwGZo2gg7XTRA9iwEuEBVcUBQAlGq0uOYyL6LOkSExxIX4RpobkZDrSe0OpGRXtpqt/v+oGNbLtOqMq2yw4htwsMfAlquJHXaXqLpyDNRAvqzgbKtFeBsLgXVNWHFgMjyKSjAq7NZxTXZstwkeKoKHXl1wHEQXN06mySxaFU+XGdzYZKknGJqUaZEOAB9fLBjfzGEfv913REMLmtgBHWKUPThp0eXaWsjYZ3uBQXANOs5S5RyOiuM3l9yeYVL0rBHmPE7XAhqFMU2bSm7JEUd+xZft/jjGHRiQMPrmlePRKpShnzP/ApaBKUGcbowGoJUOrImgbb5WaGIN+IQyDFaGD8rvkGxJZnUscCqdtLsPMW/B51gh3nNcpppNc8cucCONrAaKseMXu+WUqIEjiaE8fwp8jj+VWzYrTGMRBNSbURQ78B5VF5FypCEuFn7jmdc7eSbAHKGK/hGWGRmOr55QJxlbo6AR8HCl/zXK5wAFO69nOCArYeY/iU6JJir2dBmy7KQpaKDAZ0PGVG/QzIFUztO+AhEoxTJNMnkNCT5HFDKNyHrQSpXf+pfE5YpI5KVMmgO7Naww7RfwZbYNM1BQ=",1270505566);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);

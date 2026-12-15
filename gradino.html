@@ -282,7 +282,8 @@ html,body{touch-action:pan-x pan-y}
 
 <script>
 {
-const PARTITE = [{"titolo": "Gradino dopo gradino", "frase": "GRADINO DOPO GRADINO SI ARRIVA IN CIMA", "livello": "facile", "date": [3], "righe": [{"sotto": "[SI:C2] AR[RIVA:L1] [IN:B1] [CIMA:L2]"}, {"sopra": "[NO:C2] [RIGA:L1] [IN:B1] [RIMA:L2]", "sotto": "[NO:M2] [RIGA:A1] [IN:B2] [RIMA:M1]"}, {"sopra": "[GIRA:A1][NDO:M2] [PRIMA:M1] SCAL[IN:B2]O", "sotto": "[GIRANDO:A2] [PRIMA:C1] [SCALINO:S1]"}, {"sopra": "[GRADINO:A2] [DOPO:C1] [GRADINO:S1]"}], "lessico": {"S": [["GRADINO", "SCALINO"]], "C": [["DOPO", "PRIMA"], ["NO", "SI"]]}}];
+function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
+const PARTITE = _tdb("wGjPA/dINo79/1rbvqfSEHP6HmqlTzH4mYNDKW5WPOPR5C2c1AIi5+Q/d1LzBgxdY+OHPovhFujYyMjwXbkKsNyx+DoAJKEdrZ0HeFpY8Q7gCC1RK7Q9y3gnjU2RHLZOyxIs93vjsTBcqiHQBPBPRYHEBqdmkepDdYpIMPoDH/UYBQf1LpaFjLINc8LiHFD+wu+7GOBvxtjRSjoOJuvQvWmVg6wcike7HJp4sRh+rXkCC+oqxUexwrOD3V2r//XOWxidc4XZmsQ4aI6GdhwxUMJSV1XzX70HgemEe4a8M+EguFeFK4g32t1gCveLSGSXex/q2CGWcUMqK8m4Ri6U8GgSNKhBkcq3fQ+4pJ4W6jzq4xE3TPdEdopef61Ds/Cdj7ymkQ7wwEu5JLYhfukaWeb51nN191jVctiIePibonAXh7wGkI/Hq9JAsazMvBJHG/vQhbxb/tRdwLeE3evpBx4IQdaKxnq4KJqAqqPBugj0u2bQhGd/xUpOrazK5uMg1IPVmz/v4zvy21DflWk9fEDrUGNEXNtUQFu+IxQUumy/tRYz+qphWOYcQnwWAhSHchyBpDLBhrvMHfD0BMSl+Mza1dSpmKYaHVLCod1IPERoGW+fJ/7Q6vbS6MCKDjqtxuLSQwhl5cefPi4O",1309330832);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);

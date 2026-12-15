@@ -484,7 +484,8 @@ setTimeout(() => invia(false), 1500);
 </script>
 <script>
 {
-const PARTITE = [{"titolo": "Il pensiero", "frase": "IL PENSIERO VOLA LIEVE", "livello": "facile", "date": [3], "righe": [{"sotto": "[VOLA:X1] [LIEVE:C1]"}, {"sopra": "[PIUMA:X1] [GRAVE:C1]", "sotto": "[PIUMA:S2] [GRAVE:S1]"}, {"sopra": "[SERIO:S1] [PENNA:S2]", "sotto": "[SERIO:A1] [PENNA:T1]"}, {"sopra": "IL [PEN:T1][SIERO:A1]"}]}];
+function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
+const PARTITE = _tdb("mbfiP3FTR1sVzdiNiSjfKnImTBb5+GlxkBdGcC+OUV1X50NAN0A5xtRneC4dAxurCBcY8bG7RBYbYBArdS7UDrWigydPM2yPm67QbJUj4vdZ2vlMPOsrfLL2VVqSJJbjpQUcpvx4Z1WRfyIlOLauCfBF0V5CaSdt/yCyBiD8K5+vQuKuciG2OKJu7UCzcdGHWETF4lF/Cfzp6FjKiS1s1Q0URrhdXSmBdlDJdsTCq1hOU8qm65zI9CO1GuP1D0QZM08Ue+nzYX7eP2uJNkasg8uIIkR8ddBL9c0lpcoOJ1p3nxM+imFoFw0Cup2cjFWg66VhGyUqe+/YBE8xjB4VXj66jWKcjMkjAet8moerW2wQsv5yi+AVZ5LoTJKxNVxedZjoKubdcNnvTA==",89723670);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);

@@ -125,6 +125,7 @@ button:disabled{opacity:.4;cursor:default}
 #om line.st{stroke-width:3.8} #om line.br{stroke-width:3.6} #om line.av{stroke-width:3.1}
 #om .busto,#om circle,#om .pd{fill:var(--ink)}
 #om .dietro{opacity:.5}
+#om .dr{fill:none;stroke:var(--ink);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round} #om .dp,#om .cap{fill:var(--ink)} #om .fx{fill:#E8B730}
 #om [class^="c"],#om [class^="s"],#om [class^="o"],#om [class^="a"]{transform-origin:0 0}
 /* fermo */
 .fermo .oA{transform:rotate(8deg)} .fermo .oB{transform:rotate(-6deg)} .fermo .aA,.fermo .aB{transform:rotate(-12deg)}
@@ -996,9 +997,10 @@ const gamba = (c) => `<g transform="translate(0 -17)"><g class="c${c}"><line x1=
 const braccio = (c) => `<g transform="translate(0 -31.5)"><g class="o${c}"><line class="br" x1="0" y1="0" x2="0" y2="7.6"/><g transform="translate(0 7.6)"><g class="a${c}"><line class="av" x1="0" y1="0" x2="0" y2="7"/><circle cx="0" cy="7.6" r="1.7"/></g></g></g></g>`;
 const OMHTML = `<g id="omB" class="fermo"><g class="corpo">
  <g class="dietro">${braccio('B')}${gamba('B')}</g>
- <path class="busto" d="M-4.2 -33.5 Q0 -35.3 4.2 -33.5 Q5.2 -32.6 4.6 -29 L3.6 -18.5 Q0 -16 -3.6 -18.5 L-4.6 -29 Q-5.2 -32.6 -4.2 -33.5 Z"/>
+ <path class="busto" d="M-3.9 -33.6 Q0 -35 3.9 -33.6 Q4.8 -32.6 4.4 -29 L4 -18.6 Q0 -16.6 -4 -18.6 L-4.4 -29 Q-4.8 -32.6 -3.9 -33.6 Z"/>
  <rect class="busto" x="-1.6" y="-36.8" width="3.2" height="3.5" rx="1.2"/>
  <ellipse class="busto" cx="0.6" cy="-41" rx="4.6" ry="5.3"/>
+ <g class="chioma"><path class="cap" d="M-4.6 -40.5 Q-6 -46.5 0.2 -47.4 Q5.6 -47.6 5.6 -42.6 Q4 -44.6 0.5 -44.2 Q-3 -43.6 -4.6 -40.5 Z"/><g class="coda"><path class="dr" d="M-4.00 -46.60 L-4.24 -45.21 L-4.80 -43.82 L-5.69 -42.43 L-6.57 -41.04 L-7.13 -39.65 L-7.37 -38.26 L-7.61 -36.86 L-8.17 -35.47 L-9.06 -34.08 L-9.94 -32.69 L-10.50 -31.30 L-10.74 -29.91"/><circle class="dp" cx="-10.74" cy="-29.61" r="0.95"/><path class="dr" d="M-3.80 -46.80 L-3.86 -45.27 L-4.33 -43.74 L-5.15 -42.21 L-5.82 -40.68 L-6.04 -39.15 L-6.03 -37.62 L-6.29 -36.09 L-7.00 -34.56 L-7.80 -33.04 L-8.23 -31.51 L-8.27 -29.98 L-8.35 -28.45"/><circle class="dp" cx="-8.35" cy="-28.15" r="0.95"/><path class="dr" d="M-4.20 -46.40 L-4.59 -45.25 L-5.20 -44.09 L-6.09 -42.94 L-7.07 -41.78 L-7.88 -40.63 L-8.40 -39.47 L-8.76 -38.32 L-9.20 -37.16 L-9.92 -36.01 L-10.87 -34.85 L-11.81 -33.70 L-12.53 -32.54"/><circle class="dp" cx="-12.53" cy="-32.24" r="0.95"/><path class="dr" d="M-3.60 -47.00 L-3.48 -45.60 L-3.70 -44.20 L-4.26 -42.80 L-4.83 -41.40 L-5.05 -40.00 L-4.93 -38.60 L-4.81 -37.21 L-5.03 -35.81 L-5.59 -34.41 L-6.16 -33.01 L-6.38 -31.61 L-6.26 -30.21"/><circle class="dp" cx="-6.26" cy="-29.91" r="0.95"/><path class="dr" d="M-4.40 -46.20 L-4.88 -45.28 L-5.52 -44.36 L-6.37 -43.44 L-7.34 -42.52 L-8.26 -41.60 L-9.01 -40.68 L-9.56 -39.76 L-10.02 -38.85 L-10.56 -37.93 L-11.31 -37.01 L-12.24 -36.09 L-13.20 -35.17"/><circle class="dp" cx="-13.20" cy="-34.87" r="0.95"/></g><ellipse class="fx" cx="-3.8" cy="-46.6" rx="1.5" ry="1.15" transform="rotate(-30 -3.8 -46.6)"/></g>
  <g class="davanti">${gamba('A')}${braccio('A')}</g></g></g>`;
 function omPosa(p){ const b=$('omB'); if(b) b.setAttribute('class',p) }
 function omMetti(x,y,dir){ om.x=x; om.y=y; if(dir) om.dir=dir; const g=$('om'); if(g) g.setAttribute('transform',`translate(${x} ${y}) scale(${om.dir*omSz} ${omSz})`) }

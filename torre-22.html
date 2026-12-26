@@ -316,6 +316,7 @@ html,body{touch-action:pan-x pan-y}
 #codOv .chs.una{flex-wrap:nowrap;gap:5px}#codOv .chs.una .ch{flex:1 1 auto;padding:8px 6px;white-space:nowrap}
 #codOv .chs.ia .ch{flex:1 1 0;white-space:normal;line-height:1.15;border-radius:16px;padding:5px 4px;min-height:0}
 #codOv .q{margin-top:20px!important}#codOv .riga .q{margin-top:0!important}#codOv .riga+.q{margin-top:12px!important}
+#menu .codtxt{display:block;margin:10px auto 0;background:none;border:0;box-shadow:none;padding:4px 8px;font-size:13px;font-weight:600;opacity:.6;color:inherit;min-height:0;width:auto}
 #codOv .q .sub{font-weight:600;font-size:13px;opacity:.75;white-space:nowrap}#codOv .q .sub.ia{font-size:12px;letter-spacing:-.1px}#codOv .cons.madre{font-size:15px;font-weight:800;margin-top:30px}
 #codOv .cons input{width:24px;height:24px;flex:none;margin:0;accent-color:#2b2620}
 #codOv details{font-size:13.5px;margin:4px 0 0 34px;text-align:left}#codOv summary{cursor:pointer;text-decoration:underline}
@@ -337,10 +338,14 @@ html,body{touch-action:pan-x pan-y}
   <p class="err" id="qErr"></p>
   <div class="az"><button id="qOk" type="button">Inizia a giocare</button></div></div>
  <div class="pp" id="pp1"><h2>Codice studio</h2>
-  <p>Il tuo codice anonimo. Se hai cambiato telefono, scrivi qui quello vecchio: 4 cifre e una lettera.</p>
+  <p id="codSpiega">Il tuo codice anonimo. Serve solo se vuoi chiedere la cancellazione dei tuoi dati.</p>
+  <p id="codV" style="font-size:30px;font-weight:900;letter-spacing:.15em;text-align:center;margin:10px 0 14px"></p>
+  <details id="codCambia" style="font-size:14px;margin:0 0 6px"><summary style="cursor:pointer;text-decoration:underline">Hai cambiato telefono?</summary>
+  <p style="margin:8px 0">Scrivi qui il codice del telefono vecchio: 4 cifre e una lettera.</p>
   <input id="codIn" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="0001A" style="font-size:28px;font-weight:900;letter-spacing:.15em;text-align:center;width:100%;padding:12px;border-radius:12px;border:2px solid var(--edge);text-transform:uppercase">
   <p class="err" id="codErr"></p>
-  <div class="az"><button id="codOk" type="button">Salva</button><button id="codNo" class="g" type="button">Chiudi</button></div></div>
+  <div class="az"><button id="codOk" type="button">Salva</button></div></details>
+  <div class="az"><button id="codNo" class="g" type="button">Chiudi</button></div></div>
 </div></div>
 <script src="config.js"></script>
 <script>window.TORRE_PROSSIMA="index.html";window.TORRE_PROSSIMA_TESTO="Torna alla pagina iniziale";</script>
@@ -453,6 +458,8 @@ const REG = {
     Object.assign(G.partita, extra, { stato: 'finita', fine: adesso(), punti_totali: totale() });
     salvaGiocata(); if (codice) { rigaPartita(); invia(false) } },
 
+  finita: () => !!(G && G.partita.stato === 'finita'),
+  ricomincia(){ if (G) REG.torre(G.numero, G.parte, G.titolo, { esito: 'nuova' }) },
   totale: () => totale(),
   torriFinite: () => Object.keys(J(K_PUNTI, {})).length,
   profilo: () => { const p = J(K_PROF, null); return p && typeof p === 'object' ? p : null },
@@ -505,7 +512,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("ipG9SjLpTqPMlt1bv5aYpaI9P3aSmXCm8MxQbZV87cPkFyyooYGKjumakAwAjswKwl46aiLpzwyHsXrZvR6SfPpNV/qs844V2KFXZlPVWsMoIcZc7h+3wm0g7/YQQBhQttWYWJb0AOoCpCZqDmkBBpSCqulqTjjT0QVxyR4pdJDw/qGukC3qvMA2ZcMvyScxmja/UKvxtOSN278i0cCkDjuYza1dsa7TDbRqHYPq+TNhzhNU3R9bmFRaD6crfVqXOHaIS8zHK3l5tLtQ6ICu35F5BZelrnTSTBwZup7txhZGdbpVlfm2nh+AsOYHHBhDFhzn/uWecdJenYNojHb576mIgxCT9l1ZSwBuXpX2SVFvBqyvYPUn7zEqSiKljyTKocjr89Q9fcd6qsuHG8p3SWnOdg0PM9Kxs7YbpnPQja/YOTECypA7jCQXEYmlXErAZUuoGIqCGkv9hXVwN5m8Uis59D5ANGQ2qbmTryVPBzeKkLDeNJ0x+WpdA2o5qva6259VJMhWY/TzejJ/IexvIibYS/61g8P6p3VBoALDi+FNGAYYfPfnMQj8In3vNJwsfeQi/MZ1c4sp6/PrZ0yemHsFlb5P70UQxhcgCULVCV8HzbaeviCDJY+bGszZvCpcyM3eBS1t/0JnRk2sC+b8UN/p7nSXhHZL5xPwphZ/N//PE/0wwK82D20iGB7aSzVCX5zBT0QrZI8o8Br0WIwRyZb8n9Lw1OtQ8eLqiY800A+8aJmH1dZR7qMDelHC8RZzN8uDQ7pgiSnTCYMZDsPWa1ePhSM89wPqjehaQeVrERT3gEaRlZ35Pi8SQjSKbDLFSXmzYClUF8GiQ+QDrZ9J9HdwG5jIJhiiOtjPWEB1uT6Q1o8l+g7vysA1f/eZmv3XDU9dcaMScQ6M92uz1FKp1B6uUmLtki1YZE6j8D2YQTMv+cUqxHXhde4+pTTHj66YcM5k4AzYcP8zwJfCo3gsqcYGPlPiSoESKvcj8nbpO6+mA2LGLs4AGUPSoRbdl9jvQEFDl6bMd+V7DbuVy3QLI457H5Izkun0/c8UOEuFkKDXhr4p9kyiwfocjL6gA7oESnRDAvHoKPVgCuyEn+zPB3quotbE5vczfyxsDsYl6HOTlCLX1T/h0dL3VEkRpSRFJ3o2zxS7R2CDXIQWuaSUzozdg9goCKEuhEpaKI72Pdiwg0Sc8BXFxim260lQ2wKWV9Unfcvfdq1kQYKTO949rtIheDyQ9uxoHz8KotW4q9zzHD3CZCp0H+ITKgZx48wkzuRUTYMHq3LF6UejVlZ4SjdBxV84WoVEvgDej8DsULMvh+ypP9wZsJdsv35kLgMj2qhTRj+XRpIZE4hz2/HE9LgNXjHFjQYm6unhuLhxoU2OxU3scrZi01FL4rMhlZI4bB9bIIQFQKM990Dz+DtnHj0Y72NkclUFx2/BHWMxNzRWEYkjw/EbrdiTKWBdbsA0SmuY3RyLV3vZRHQ37Vj7OTC4Wsg1MqBOywKvNaf2omcz6rr+VETXQwVTlujC/eJ4T0L0expi6TUMoWyDzwCf9m3gShs7/T8Xl2uaeH+nk+ADtCrtcQaHDlDm6N7r1c6jCqlMo/e6oSGb/0W81f8uMvseM3o/UPGrPjQZQI3BDatLZk2Ov9KeyB8qPgtXM9QUuM/Cfd96PmMw2ZVhXQnb6lo+PTW11Dmen1pV",74140397);
+const PARTITE = _tdb("szqnDZL90HuSL+igpEOB+UvEOHWYtm83rY36+fDZmBEhE2uJNyZ8mnMJSz8hRPpAm78BCp/izKSy6tlMkL7FtPciQHgL6WRKoyexvsOtJnp6A2YaNtb22ioDQrVQHVipRimO9CzxkkBoi/0GMbi4goGUmCIVndXg7dwlX1P43qayEdwPZfV46l+kPGqCjvfqyHBYhbx+9GVYMArIk8E4SX/9zAuANATlKGMXt5/wGxNhmI/pluBfsVCHtB8KYVMVGx6WLyE60NMwM4J1B40Fwe8ry+Q+chSY2euiSvrtXlavWcnyR9bY4RuLwr/lwVrmg3atoWL5ZbTFImDoYow+5ozRs4rom6Jl81mB41QhQgDy+HyVnSsH4soliosM7QH39g+m370bBr4+b7uvYqh8U6DI5RmnolY05hqSH9i7rPuH0ozLymFyqB0C4gxoH7hk5UkW9KciG0efdvuTqX3P/JX/bB+A8BeeTBoAFFH0+vko6rWUAoJKDfBkdnRhjFI70EbpMHO2czkc+9DdTrcp6wODjH7EeUDVHI8trzF56XDixQiKxbFvfm6ZLwftBU/4a1YIusoY9NgO/7d8ubnWZarsvE3dWH2yHAvwaPLCN3WeolcZHjUsil6x1Hjq9FTILevRaV4Fv0kmjGJAEv3o4fSi3igkck1R3pPqQbGYo2EZvWZC9ErRXhAaOZ5MpCOHkaqoGFO5xSGgkgO7Svq/Rk9+TQU87kK38hTcVDuO6eGZTrO+47laTTM36n8zHyfQQaUHrh9Z/siUrbTYE7lV/CWq2TMh770FjSo6SloX7FZjhkkLcxELGhCcmkaIbS7fGCxXzthXqflKG33KDzha4QyaNVCLDalSrmgqekAFRHufUSGI7sySgvm7RcZCCIz1bC1x9DIA35Ns/aAsvesoX8TbHRG8xjfJp8F9IMiN7uSrxyXtP26+mqLC79CJ1SajtMPsOre9lw8CNmM9pejIMJRghMPb9aNMqm0IAsl0oJJ8rkxfOIDpzjVDDN96Mj3JwKuA8LfjsbiudYNQ/vju6a7sEhOqCZY+A72hWow2qPT9wFbs2Nlc4LhCq0ECtwykW7mfHKQoozfvjVKDWSURsp7UbDazaYofvfu3E/YQ+P+uUP8TzYxil/fFLSI2mLBaqDi51Z9nygNhnoKkDgtaUEvS0a9l5n5ly+I6jHof/2Da6XwhjGc78p/V/Cb6Q6lGCPAeliWochg4liJI2fR8mH6DXaslXbsouHaKHoA5fZqL6XbaznaM8wYeIdIymavgFMrOVqGDZtkCMouLK5dRiURstmiSFKH5spk0LP0b427vJdykuVeVMlTHXjJC4XiaFbcuSVc2OSGq8t3BhYUdI0+jU9ic12n8W4Azs3hkkqeD6Tk/TvdGzgXEtqi6UtsY4Rz1coy6u4G5BO/Vb0/rajy0Xa3vGl4iMEL8OidzpLKFu/iX8/kPxhhf7jVnYGK91cSXRSFtCN0c5UdnxGNhIqs5TUsk1LStpi1oTJIEATSZVvJ23jZ+4aj43OhLbZI82xiKiGNv/U38cV53e2AV0YmlCxUVCfjkeU7BMVKETWk9VgFBq6eTEk2J0XelbSpNcB0SpxPfuJghZVWljP0aYtI5xk26RBLCeH/VtPxooNrruWkNzzzAoAXjf9TE0pYDiyyrxCK11T4q4j045S/TX7uaKYbQTSPprqiT",2127486157);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
@@ -1183,7 +1190,12 @@ document.addEventListener('click', e => { if(!$('menu').hidden && !e.target.clos
     err.textContent='Un momento…'; await REG.recupera(); err.textContent=''; location.reload() });
   on(inp,'keydown',e=>{ if(e.key==='Enter') $('codOk').click() });
   on($('codNo'),'click',()=>{ if(REG.profilo()) ov.classList.remove('on'); else passo(0) });
-  on($('codB'),'click',()=>{ $('menu').hidden=true; inp.value=REG.codice(); err.textContent=''; passo(1) });
+  on($('codB'),'click',()=>{ $('menu').hidden=true; inp.value=''; err.textContent=''; $('codV').textContent=REG.codice(); $('codV').hidden=$('codSpiega').hidden=!REG.codice(); $('codCambia').open=!REG.codice(); passo(1) });
+  // il codice è una scritta piccola in fondo al menu (Elias 26 dic), non un pulsante in evidenza
+  $('menu').appendChild($('codB')); $('codB').className='codtxt';
+  // «Ricomincia questa torre» solo a torre finita: niente ripartenze a metà che cancellano gli errori (Elias 26 dic)
+  $('menuB').addEventListener('click',()=>{ $('reset').hidden=!REG.finita() });   // addEventListener: on() sostituirebbe il gestore del gioco
+  $('reset').addEventListener('click',()=>REG.ricomincia());
   on($('vaiP'),'click',()=>{ location.href=window.TORRE_PROSSIMA });
   aggB(); if(!REG.profilo()) passo(0); }
 // una torre alla volta: quando la finisci passi alla successiva

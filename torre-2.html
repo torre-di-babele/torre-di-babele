@@ -300,6 +300,10 @@ html,body{touch-action:pan-x pan-y}
 #codOv .ch.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 #codOv select{font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid var(--edge);min-height:44px;background:var(--panel);color:var(--ink)}
 #codOv .cons{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:14px;line-height:1.4;text-align:left;cursor:pointer}
+#codOv .chs.una{flex-wrap:nowrap;gap:5px}#codOv .chs.una .ch{flex:1 1 auto;padding:8px 6px;white-space:nowrap}
+#codOv .chs.ia .ch{flex:1 1 0;white-space:normal;line-height:1.15;border-radius:16px;padding:5px 4px;min-height:0}
+#codOv .q{margin-top:20px!important}#codOv .riga .q{margin-top:0!important}#codOv .riga+.q{margin-top:12px!important}
+#codOv .q .sub{font-weight:600;font-size:13px;opacity:.75;white-space:nowrap}#codOv .q .sub.ia{font-size:12px;letter-spacing:-.1px}#codOv .cons.madre{font-size:15px;font-weight:800;margin-top:30px}
 #codOv .cons input{width:24px;height:24px;flex:none;margin:0;accent-color:#2b2620}
 #codOv details{font-size:13.5px;margin:4px 0 0 34px;text-align:left}#codOv summary{cursor:pointer;text-decoration:underline}
 #codOv .az{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#codOv .err{color:#D7263D;margin:6px 0 0}#codOv .err:empty{display:none}
@@ -310,12 +314,13 @@ html,body{touch-action:pan-x pan-y}
   <h1 class="tit">TORRE DI BABELE</h1>
   <p class="intro">Cinque domande veloci, una volta sola.</p>
   <div class="riga"><p class="q">Anno di nascita</p><select id="qAnno" aria-label="Anno di nascita"><option value="">Scegli</option></select></div>
-  <p class="q">Sesso</p><div class="chs" data-q="sesso"><button class="ch" data-v="F" type="button" aria-label="Femmina">F</button><button class="ch" data-v="M" type="button" aria-label="Maschio">M</button><button class="ch" data-v="altro" type="button">Altro</button><button class="ch" data-v="nd" type="button">Non rispondo</button></div>
-  <p class="q">Titolo di studio più alto</p><div class="chs" data-q="titolo_studio"><button class="ch" data-v="elementare" type="button">Primaria</button><button class="ch" data-v="media" type="button">Licenza media</button><button class="ch" data-v="diploma" type="button">Diploma</button><span class="br"></span><button class="ch" data-v="laurea_triennale" type="button" aria-label="Laurea triennale">Triennale</button><button class="ch" data-v="laurea_magistrale" type="button" aria-label="Laurea magistrale">Magistrale</button><button class="ch" data-v="post_laurea" type="button" aria-label="Dottorato o specializzazione">PhD</button></div>
-  <p class="q">Mano con cui scrivi</p><div class="chs" data-q="mano"><button class="ch" data-v="destra" type="button">Destra</button><button class="ch" data-v="sinistra" type="button">Sinistra</button><button class="ch" data-v="entrambe" type="button">Entrambe</button></div>
-  <p class="q">Fai cruciverba o altri giochi di parole?</p><div class="chs" data-q="giochi_parole"><button class="ch" data-v="mai" type="button">Mai</button><button class="ch" data-v="a_volte" type="button">A volte</button><button class="ch" data-v="spesso" type="button">Spesso</button></div>
-  <label class="cons"><input type="checkbox" id="consCk"><span>Acconsento a partecipare: risposte e tempi di gioco vengono registrati in forma anonima per uno studio sul linguaggio e la memoria.</span></label>
-  <details><summary>Leggi di più</summary><p id="consT">Il gioco registra solo le risposte, i tempi e le cinque informazioni qui sopra in modo completamente anonimo.<br>Non verranno chiesti altri dati personali.<br>Puoi chiedere la cancellazione dei tuoi dati anonimi in qualsiasi momento. <a id="consL" href="#" target="_blank" rel="noopener">Informativa completa</a></p></details>
+  <p class="q">Sesso</p><div class="chs" data-q="sesso"><button class="ch" data-v="F" type="button" aria-label="Femmina">F</button><button class="ch" data-v="M" type="button" aria-label="Maschio">M</button><button class="ch" data-v="nd" type="button">Preferisco non rispondere</button></div>
+  <p class="q">Titolo di studio più alto</p><div class="chs" data-q="titolo_studio"><button class="ch" data-v="post_laurea" type="button" aria-label="Dottorato, specializzazione o master">PhD/master</button><button class="ch" data-v="laurea_magistrale" type="button" aria-label="Laurea magistrale">Magistrale</button><button class="ch" data-v="laurea_triennale" type="button" aria-label="Laurea triennale">Triennale</button><span class="br"></span><button class="ch" data-v="diploma" type="button">Diploma</button><button class="ch" data-v="media" type="button">Licenza media</button><button class="ch" data-v="elementare" type="button">Primaria</button></div>
+  <p class="q">Ore al giorno sui social <span class="sub">(es. Facebook, Instagram)</span></p><div class="chs una" data-q="social_ore"><button class="ch" data-v=">6" type="button">Più di 6</button><button class="ch" data-v="4-6" type="button">4–6</button><button class="ch" data-v="2-4" type="button">2–4</button><button class="ch" data-v="1-2" type="button">1–2</button><button class="ch" data-v="<1" type="button">Meno di 1</button></div>
+  <p class="q">Usi l’intelligenza artificiale? <span class="sub ia">(es. ChatGPT, Claude)</span></p><div class="chs una ia" data-q="uso_ia"><button class="ch" data-v="giorno" type="button">Ogni giorno</button><button class="ch" data-v="settimana" type="button">Ogni settimana</button><button class="ch" data-v="mese" type="button">Ogni mese</button><button class="ch" data-v="mai" type="button">Mai</button></div>
+  <label class="cons madre"><input type="checkbox" id="madreCk"><span>L’italiano è la mia lingua madre</span></label>
+  <label class="cons"><input type="checkbox" id="consCk"><span>Ho almeno 18 anni, ho letto l’informativa e accetto di partecipare.</span></label>
+  <details><summary>Leggi di più</summary><p id="consT">Il test registra solo le risposte, i tempi e le informazioni anagrafiche qui sopra, in modo anonimo, per uno studio scientifico sulle funzioni cognitive. Non verranno chiesti altri dati personali.<br>Puoi smettere quando vuoi e chiedere la cancellazione dei tuoi dati scrivendo a <a href="mailto:info@torredibabele.org">info@torredibabele.org</a> e indicando il tuo codice (lo trovi nel menu ···).<br>Il codice resta salvato solo su questo telefono: se lo perdi, nemmeno noi possiamo sapere quali sono i tuoi dati.<br><a id="consL" href="#" target="_blank" rel="noopener">Informativa completa</a></p></details>
   <p class="err" id="qErr"></p>
   <div class="az"><button id="qOk" type="button">Inizia a giocare</button></div></div>
  <div class="pp" id="pp1"><h2>Codice studio</h2>
@@ -431,7 +436,7 @@ const REG = {
   automatica(info){ if (!G) return; const it = item(info.wi, info); if (it.stato === 'non_risolta') { it.stato = 'automatica'; G.partita.automatiche++ }
     salvaGiocata(); if (codice) rigaItem(info.wi) },
   fine(extra){ if (!G) return; ep = null; extra = extra || {};
-    const pt = J(K_PUNTI, {}); if (extra.punti != null && (pt[G.key] == null || extra.punti > pt[G.key])) { pt[G.key] = extra.punti; ls.set(K_PUNTI, JSON.stringify(pt)) }
+    const pt = J(K_PUNTI, {}); if (extra.punti != null && pt[G.key] == null) { pt[G.key] = extra.punti; ls.set(K_PUNTI, JSON.stringify(pt)) }   // conta solo la PRIMA partita finita di ogni torre (Elias 17 dic): le rigiocate non cambiano il totale
     Object.assign(G.partita, extra, { stato: 'finita', fine: adesso(), punti_totali: totale() });
     salvaGiocata(); if (codice) { rigaPartita(); invia(false) } },
 
@@ -439,6 +444,7 @@ const REG = {
   torriFinite: () => Object.keys(J(K_PUNTI, {})).length,
   profilo: () => { const p = J(K_PROF, null); return p && typeof p === 'object' ? p : null },
   salvaProfilo(p){ p = Object.assign({ consenso: CONSENSO_VERSIONE }, p); ls.set(K_PROF, JSON.stringify(p));
+    if (p.minorenne || !codice) return;   // minorenni: nessun codice e nessun dato inviato
     const d = adesso(); metti('Partecipanti', codice, Object.assign({ codice, data: d.slice(0,10), ora: d.slice(11), dispositivo }, p)); invia(false) },
   consensoVersione: CONSENSO_VERSIONE,
   async chiediCodice(){
@@ -448,7 +454,7 @@ const REG = {
   async recupera(){ if (!ENDPOINT || !codice) return null;
     try { const r = await fetch(ENDPOINT + '?codice=' + encodeURIComponent(codice)); const j = await r.json(); if (!j || !j.ok) return null;
       if (j.profilo && !REG.profilo()) ls.set(K_PROF, JSON.stringify(j.profilo));
-      if (j.punti) { const pt = J(K_PUNTI, {}); Object.keys(j.punti).forEach(k => { if (pt[k] == null || j.punti[k] > pt[k]) pt[k] = j.punti[k] }); ls.set(K_PUNTI, JSON.stringify(pt)) }
+      if (j.punti) { const pt = J(K_PUNTI, {}); Object.keys(j.punti).forEach(k => { if (pt[k] == null) pt[k] = j.punti[k] }); ls.set(K_PUNTI, JSON.stringify(pt)) }
       return j } catch(e) { return null } },
   inCoda: () => Object.keys(coda).length,
   invia: () => invia(true)
@@ -486,7 +492,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("mbfiP3FTR1sVzdiNiSjfKnImTBb5+GlxkBdGcC+OUV1X50NAN0A5xtRneC4dAxurCBcY8bG7RBYbYBArdS7UDrWigydPM2yPm67QbJUj4vdZ2vlMPOsrfLL2VVqSJJbjpQUcpvx4Z1WRfyIlOLauCfBF0V5CaSdt/yCyBiD8K5+vQuKuciG2OKJu7UCzcdGHWETF4lF/Cfzp6FjKiS1s1Q0URrhdXSmBdlDJdsTCq1hOU8qm65zI9CO1GuP1D0QZM08Ue+nzYX7eP2uJNkasg8uIIkR8ddBL9c0lpcoOJ1p3nxM+imFoFw0Cup2cjFWg66VhGyUqe+/YBE8xjB4VXj66jWKcjMkjAet8moerW2wQsv5yi+AVZ5LoTJKxNVxedZjoKubdcNnvTA==",89723670);
+const PARTITE = _tdb("6oW0YrWUK8uRNNHz89sG7SFK6Gnis2beO1J1B7yhq/ZGHkURpSsjHzMBTpG6qh11UQ/DQIXDUDDYqRIWP0DP7MZP+ZEufDSbo6H+Oz/M0HIRXVOg4R8gBFD6QLiX7NceCJv/hGYAHXt351aQ+9P74Q5ELP/LMYnF0uWTpzOwWhXzmZEYYCyLbHiSVvABHecN73CFRcSqFkLHblH9Be17Ayn19EmwUhb5QlxnBO/nueaL7xVRQ9AJEwIP71RNebO9QFz9rso+hbXbDX+fa7GOef+eDwXNscXMIBfY3C4wGYfz0+ZaWbR8E9yf6LDzu+5n1paSoyTuwDfnGSYtkXC2BEILPWbbSX3JTJUA6NSj0mglgOa7L+g5dOdJDTNNdVDV2PoG7oAdTP37vg==",1789347283);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
@@ -1114,11 +1120,13 @@ document.addEventListener('click', e => { if(!$('menu').hidden && !e.target.clos
   ov.querySelectorAll('.chs').forEach(g=>g.addEventListener('click',e=>{ const b=e.target.closest('.ch'); if(!b) return; g.querySelectorAll('.ch').forEach(x=>x.classList.toggle('on',x===b)); risposte[g.dataset.q]=b.dataset.v; qErr.textContent='' }));
   on($('qAnno'),'change',()=>{ qErr.textContent='' }); on($('consCk'),'change',()=>{ qErr.textContent='' });
   on($('qOk'),'click',async()=>{ const anno=$('qAnno').value;
-    if(!anno || ['sesso','titolo_studio','mano','giochi_parole'].some(k=>!risposte[k])){ qErr.textContent='Manca ancora qualche risposta.'; return }
+    if(!anno || ['sesso','titolo_studio','social_ore','uso_ia'].some(k=>!risposte[k])){ qErr.textContent='Manca ancora qualche risposta.'; return }
     if(!$('consCk').checked){ qErr.textContent='Per iniziare serve la spunta sul consenso.'; return }
+    const prof={anno_nascita:+anno, sesso:risposte.sesso, titolo_studio:risposte.titolo_studio, anni_scolarita:ANNI[risposte.titolo_studio], social_ore:risposte.social_ore, uso_ia:risposte.uso_ia, lingua_madre_it:$('madreCk').checked?1:0};
+    if(new Date().getFullYear()-(+anno)<18){ REG.salvaProfilo(Object.assign(prof,{minorenne:1})); ov.classList.remove('on'); setTimeout(()=>location.reload(),300); return }   // sotto i 18 anni si gioca ma non si invia nulla (protocollo CE)
     if(!REG.attivo()){ $('qOk').disabled=true; qErr.textContent='Un momento…'; const c=await REG.chiediCodice(); $('qOk').disabled=false;
       if(!c){ qErr.textContent='Serve la connessione a internet: controlla e riprova.'; return } }
-    REG.salvaProfilo({anno_nascita:+anno, sesso:risposte.sesso, titolo_studio:risposte.titolo_studio, anni_scolarita:ANNI[risposte.titolo_studio], mano:risposte.mano, giochi_parole:risposte.giochi_parole});
+    REG.salvaProfilo(prof);
     ov.classList.remove('on'); setTimeout(()=>location.reload(), 300) });
   on($('codOk'),'click',async()=>{ if(!REG.nuovoCodice(inp.value)){ err.textContent='Il codice è fatto di 4 cifre e una lettera, per esempio 0001A.'; return }
     err.textContent='Un momento…'; await REG.recupera(); err.textContent=''; location.reload() });

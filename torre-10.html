@@ -182,6 +182,7 @@ button:disabled{opacity:.4;cursor:default}
 .cfx{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
 .cfx i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:cade linear forwards}
 @keyframes cade{to{transform:translateY(110vh) rotate(720deg)}}
+html.leggero .lit{animation:none}
 @media (prefers-reduced-motion:reduce){.lad.sel,.tile.hl .b,.flip,.lit,.pulse,.shake,.over.on{animation:none}.scaf,.lad{transition:none}}
 /*riquadro-compatto*/
 #over{padding:10px}
@@ -194,6 +195,8 @@ button:disabled{opacity:.4;cursor:default}
 #over .card .row{position:sticky;bottom:0;z-index:2;background:var(--panel);margin:8px -16px 0;padding:10px 16px 12px;flex-wrap:wrap;box-shadow:0 -10px 12px -12px rgb(0 0 0 / .35)}
 #over .note{margin:0 0 12px;font-size:12.5px}
 @media (max-height:740px){ #over .omfin{font-size:24px} #over .bw{font-size:24px} #over .card h2{font-size:13px} }
+html,body{touch-action:pan-x pan-y}
+/* tastiera_centrata */.kb{width:100%;max-width:540px;margin-left:auto;margin-right:auto;box-sizing:border-box}.kr:not(.az) button.w{max-width:72px}
 
 /* rifiniture: caratteri più grandi, avanzamento sempre visibile */
 .toast{font-size:19px;min-height:50px}
@@ -300,6 +303,10 @@ html,body{touch-action:pan-x pan-y}
 #codOv .ch.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 #codOv select{font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid var(--edge);min-height:44px;background:var(--panel);color:var(--ink)}
 #codOv .cons{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:14px;line-height:1.4;text-align:left;cursor:pointer}
+#codOv .chs.una{flex-wrap:nowrap;gap:5px}#codOv .chs.una .ch{flex:1 1 auto;padding:8px 6px;white-space:nowrap}
+#codOv .chs.ia .ch{flex:1 1 0;white-space:normal;line-height:1.15;border-radius:16px;padding:5px 4px;min-height:0}
+#codOv .q{margin-top:20px!important}#codOv .riga .q{margin-top:0!important}#codOv .riga+.q{margin-top:12px!important}
+#codOv .q .sub{font-weight:600;font-size:13px;opacity:.75;white-space:nowrap}#codOv .q .sub.ia{font-size:12px;letter-spacing:-.1px}#codOv .cons.madre{font-size:15px;font-weight:800;margin-top:30px}
 #codOv .cons input{width:24px;height:24px;flex:none;margin:0;accent-color:#2b2620}
 #codOv details{font-size:13.5px;margin:4px 0 0 34px;text-align:left}#codOv summary{cursor:pointer;text-decoration:underline}
 #codOv .az{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#codOv .err{color:#D7263D;margin:6px 0 0}#codOv .err:empty{display:none}
@@ -310,12 +317,13 @@ html,body{touch-action:pan-x pan-y}
   <h1 class="tit">TORRE DI BABELE</h1>
   <p class="intro">Cinque domande veloci, una volta sola.</p>
   <div class="riga"><p class="q">Anno di nascita</p><select id="qAnno" aria-label="Anno di nascita"><option value="">Scegli</option></select></div>
-  <p class="q">Sesso</p><div class="chs" data-q="sesso"><button class="ch" data-v="F" type="button" aria-label="Femmina">F</button><button class="ch" data-v="M" type="button" aria-label="Maschio">M</button><button class="ch" data-v="altro" type="button">Altro</button><button class="ch" data-v="nd" type="button">Non rispondo</button></div>
-  <p class="q">Titolo di studio più alto</p><div class="chs" data-q="titolo_studio"><button class="ch" data-v="elementare" type="button">Primaria</button><button class="ch" data-v="media" type="button">Licenza media</button><button class="ch" data-v="diploma" type="button">Diploma</button><span class="br"></span><button class="ch" data-v="laurea_triennale" type="button" aria-label="Laurea triennale">Triennale</button><button class="ch" data-v="laurea_magistrale" type="button" aria-label="Laurea magistrale">Magistrale</button><button class="ch" data-v="post_laurea" type="button" aria-label="Dottorato o specializzazione">PhD</button></div>
-  <p class="q">Mano con cui scrivi</p><div class="chs" data-q="mano"><button class="ch" data-v="destra" type="button">Destra</button><button class="ch" data-v="sinistra" type="button">Sinistra</button><button class="ch" data-v="entrambe" type="button">Entrambe</button></div>
-  <p class="q">Fai cruciverba o altri giochi di parole?</p><div class="chs" data-q="giochi_parole"><button class="ch" data-v="mai" type="button">Mai</button><button class="ch" data-v="a_volte" type="button">A volte</button><button class="ch" data-v="spesso" type="button">Spesso</button></div>
-  <label class="cons"><input type="checkbox" id="consCk"><span>Acconsento a partecipare: risposte e tempi di gioco vengono registrati in forma anonima per uno studio sul linguaggio e la memoria.</span></label>
-  <details><summary>Leggi di più</summary><p id="consT">Il gioco registra solo le risposte, i tempi e le cinque informazioni qui sopra in modo completamente anonimo.<br>Non verranno chiesti altri dati personali.<br>Puoi chiedere la cancellazione dei tuoi dati anonimi in qualsiasi momento. <a id="consL" href="#" target="_blank" rel="noopener">Informativa completa</a></p></details>
+  <p class="q">Sesso</p><div class="chs" data-q="sesso"><button class="ch" data-v="F" type="button" aria-label="Femmina">F</button><button class="ch" data-v="M" type="button" aria-label="Maschio">M</button><button class="ch" data-v="nd" type="button">Preferisco non rispondere</button></div>
+  <p class="q">Titolo di studio più alto</p><div class="chs" data-q="titolo_studio"><button class="ch" data-v="post_laurea" type="button" aria-label="Dottorato, specializzazione o master">PhD/master</button><button class="ch" data-v="laurea_magistrale" type="button" aria-label="Laurea magistrale">Magistrale</button><button class="ch" data-v="laurea_triennale" type="button" aria-label="Laurea triennale">Triennale</button><span class="br"></span><button class="ch" data-v="diploma" type="button">Diploma</button><button class="ch" data-v="media" type="button">Licenza media</button><button class="ch" data-v="elementare" type="button">Primaria</button></div>
+  <p class="q">Ore al giorno sui social <span class="sub">(es. Facebook, Instagram)</span></p><div class="chs una" data-q="social_ore"><button class="ch" data-v=">6" type="button">Più di 6</button><button class="ch" data-v="4-6" type="button">4–6</button><button class="ch" data-v="2-4" type="button">2–4</button><button class="ch" data-v="1-2" type="button">1–2</button><button class="ch" data-v="<1" type="button">Meno di 1</button></div>
+  <p class="q">Usi l’intelligenza artificiale? <span class="sub ia">(es. ChatGPT, Claude)</span></p><div class="chs una ia" data-q="uso_ia"><button class="ch" data-v="giorno" type="button">Ogni giorno</button><button class="ch" data-v="settimana" type="button">Ogni settimana</button><button class="ch" data-v="mese" type="button">Ogni mese</button><button class="ch" data-v="mai" type="button">Mai</button></div>
+  <label class="cons madre"><input type="checkbox" id="madreCk"><span>L’italiano è la mia lingua madre</span></label>
+  <label class="cons"><input type="checkbox" id="consCk"><span>Ho almeno 18 anni, ho letto l’informativa e accetto di partecipare.</span></label>
+  <details><summary>Leggi di più</summary><p id="consT">Il test registra solo le risposte, i tempi e le informazioni anagrafiche qui sopra, in modo anonimo, per uno studio scientifico sulle funzioni cognitive. Non verranno chiesti altri dati personali.<br>Puoi smettere quando vuoi e chiedere la cancellazione dei tuoi dati scrivendo a <a href="mailto:info@torredibabele.org">info@torredibabele.org</a> e indicando il tuo codice (lo trovi nel menu ···).<br>Il codice resta salvato solo su questo telefono: se lo perdi, nemmeno noi possiamo sapere quali sono i tuoi dati.<br><a id="consL" href="#" target="_blank" rel="noopener">Informativa completa</a></p></details>
   <p class="err" id="qErr"></p>
   <div class="az"><button id="qOk" type="button">Inizia a giocare</button></div></div>
  <div class="pp" id="pp1"><h2>Codice studio</h2>
@@ -431,7 +439,7 @@ const REG = {
   automatica(info){ if (!G) return; const it = item(info.wi, info); if (it.stato === 'non_risolta') { it.stato = 'automatica'; G.partita.automatiche++ }
     salvaGiocata(); if (codice) rigaItem(info.wi) },
   fine(extra){ if (!G) return; ep = null; extra = extra || {};
-    const pt = J(K_PUNTI, {}); if (extra.punti != null && (pt[G.key] == null || extra.punti > pt[G.key])) { pt[G.key] = extra.punti; ls.set(K_PUNTI, JSON.stringify(pt)) }
+    const pt = J(K_PUNTI, {}); if (extra.punti != null && pt[G.key] == null) { pt[G.key] = extra.punti; ls.set(K_PUNTI, JSON.stringify(pt)) }   // conta solo la PRIMA partita finita di ogni torre (Elias 17 dic): le rigiocate non cambiano il totale
     Object.assign(G.partita, extra, { stato: 'finita', fine: adesso(), punti_totali: totale() });
     salvaGiocata(); if (codice) { rigaPartita(); invia(false) } },
 
@@ -439,6 +447,7 @@ const REG = {
   torriFinite: () => Object.keys(J(K_PUNTI, {})).length,
   profilo: () => { const p = J(K_PROF, null); return p && typeof p === 'object' ? p : null },
   salvaProfilo(p){ p = Object.assign({ consenso: CONSENSO_VERSIONE }, p); ls.set(K_PROF, JSON.stringify(p));
+    if (p.minorenne || !codice) return;   // minorenni: nessun codice e nessun dato inviato
     const d = adesso(); metti('Partecipanti', codice, Object.assign({ codice, data: d.slice(0,10), ora: d.slice(11), dispositivo }, p)); invia(false) },
   consensoVersione: CONSENSO_VERSIONE,
   async chiediCodice(){
@@ -448,7 +457,7 @@ const REG = {
   async recupera(){ if (!ENDPOINT || !codice) return null;
     try { const r = await fetch(ENDPOINT + '?codice=' + encodeURIComponent(codice)); const j = await r.json(); if (!j || !j.ok) return null;
       if (j.profilo && !REG.profilo()) ls.set(K_PROF, JSON.stringify(j.profilo));
-      if (j.punti) { const pt = J(K_PUNTI, {}); Object.keys(j.punti).forEach(k => { if (pt[k] == null || j.punti[k] > pt[k]) pt[k] = j.punti[k] }); ls.set(K_PUNTI, JSON.stringify(pt)) }
+      if (j.punti) { const pt = J(K_PUNTI, {}); Object.keys(j.punti).forEach(k => { if (pt[k] == null) pt[k] = j.punti[k] }); ls.set(K_PUNTI, JSON.stringify(pt)) }
       return j } catch(e) { return null } },
   inCoda: () => Object.keys(coda).length,
   invia: () => invia(true)
@@ -486,13 +495,19 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("MLlXvCKaalAsYGwGZo2gg7XTRA9iwEuEBVcUBQAlGq0uOYyL6LOkSExxIX4RpobkZDrSe0OpGRXtpqt/v+oGNbLtOqMq2yw4htwsMfAlquJHXaXqLpyDNRAvqzgbKtFeBsLgXVNWHFgMjyKSjAq7NZxTXZstwkeKoKHXl1wHEQXN06mySxaFU+XGdzYZKknGJqUaZEOAB9fLBjfzGEfv913REMLmtgBHWKUPThp0eXaWsjYZ3uBQXANOs5S5RyOiuM3l9yeYVL0rBHmPE7XAhqFMU2bSm7JEUd+xZft/jjGHRiQMPrmlePRKpShnzP/ApaBKUGcbowGoJUOrImgbb5WaGIN+IQyDFaGD8rvkGxJZnUscCqdtLsPMW/B51gh3nNcpppNc8cucCONrAaKseMXu+WUqIEjiaE8fwp8jj+VWzYrTGMRBNSbURQ78B5VF5FypCEuFn7jmdc7eSbAHKGK/hGWGRmOr55QJxlbo6AR8HCl/zXK5wAFO69nOCArYeY/iU6JJir2dBmy7KQpaKDAZ0PGVG/QzIFUztO+AhEoxTJNMnkNCT5HFDKNyHrQSpXf+pfE5YpI5KVMmgO7Naww7RfwZbYNM1BQ=",1270505566);
+const PARTITE = _tdb("oIr3UGry7FqWlJcSBcG6Befwi1RVawnE/wVYj1KKukCbj0X4JMx8xoP9e3KhO/lt48ip6BGenaaBi2DdjUpJ5mAvBQQIn6usgN2wFcN8/y6n0So7yh+zOAXX6x1G85RJ1dn4OGq8cpkp80dtJ2VFd9I7pzd35AnD6uOOWIBbOgumGsr/2Wx3r0E7VRXEuj5ZRrcWq8/swMucj8ImwVlo8Ncv6sWLboo9cyJpwObXi/GLO+tOq6+OedItHiQ8JeqYUzQBZ6s/Hr+vyFh2m4Vu8xMpm49EPUJw1i5TuRhqLN7P1bdJmNJV8741G5L3pzOJD+AYeBY4AFsKdM2pQeVPsXBXcUFCbyypUo5mXrVY0JGT/AjvmfGv/Fqpy6nF6+koC1EeRFSQBM3x4cTjQiX3ywDpsrwxwBezqgRh5I9+T2dqF3tuWpW3hedkvjNWt6cQ6fWSc8Kl98WmMFLBEu5++F5WhnYoa+t6JT2zMpHvRyCubQvTKj027Pbcyi7jCwC34RHkOrBlVrqsaxAYuRXZSdscX3JEOwe9TiNWaFa0Vt9REvvv/CqaLZnYc3phFBHu+Y8DfKLe08GMzynjtk7/PpZmSL5Qiawbp1g=",1730394628);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fermo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MQ_FERMO = matchMedia('(prefers-reduced-motion: reduce)'); let _fermo = MQ_FERMO.matches;
+try{ MQ_FERMO.addEventListener('change', e => { _fermo = e.matches }) }catch(e){}
+const fermo = () => _fermo;
+// telefoni lenti: nei primi secondi si misurano i fotogrammi; se sono lenti si tolgono gli effetti più pesanti (bagliori, polvere, applauso)
+let leggero = false;
+(function(){ const f=[]; let t0=0; const L=t=>{ if(t0) f.push(t-t0); t0=t; if(f.length<90) requestAnimationFrame(L); else { f.sort((a,b)=>a-b); leggero = f[Math.floor(f.length*.5)] > 22 || f[Math.floor(f.length*.9)] > 40;
+  if(leggero) document.documentElement.classList.add('leggero') } }; setTimeout(()=>requestAnimationFrame(L), 1500) })();
 const NS='http://www.w3.org/2000/svg';
 function parse(m){ const t=[], sp=[]; let k=0, st=0;
  for(let i=0;i<m.length;i++){ const c=m[i];
@@ -515,6 +530,12 @@ function applauso(t0,dur){ // applauso: tanti battiti di mani (rumore filtrato),
  const sr=AC.sampleRate, n=Math.floor(sr*.03), buf=AC.createBuffer(1,n,sr), d=buf.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);
  const tot=Math.floor(dur*38); for(let i=0;i<tot;i++){ const x=Math.random(), t=AC.currentTime+t0+dur*(x<.8?x*.75:x); const src=AC.createBufferSource(); src.buffer=buf; src.playbackRate.value=.7+Math.random()*.7;
   const b=AC.createBiquadFilter(); b.type='bandpass'; b.frequency.value=900+Math.random()*1800; b.Q.value=1.2; const g=AC.createGain(); g.gain.value=.05+Math.random()*.1; src.connect(b).connect(g).connect(AC.destination); src.start(t) } }
+function approvaDalVivo(){ [[523,659,784],[587,740,880]].forEach((acc,j)=>acc.forEach(f=>{ voce(f,j*.32,j?.9:.45,.045); voce(f*1.004,j*.32+.02,j?.9:.45,.025) })); if(!leggero) applauso(.2,1.4) }
+// il coro con l'applauso si registra una volta sola (OfflineAudioContext lavora fuori dal filo principale), poi si riascolta: niente scatti quando trovi una parola
+let APPROVA=null, approvaInCorso=false;
+function preparaApprova(){ if(APPROVA||approvaInCorso||!AC||!window.OfflineAudioContext) return; approvaInCorso=true;
+ try{ const sr=AC.sampleRate, oc=new OfflineAudioContext(1, Math.ceil(sr*1.9), sr), vero=AC; AC=oc; try{ approvaDalVivo() } finally { AC=vero }
+  oc.startRendering().then(b=>{ APPROVA=b }).catch(()=>{ approvaInCorso=false }) }catch(e){ approvaInCorso=false } }
 // mattoni che si posano: tonfo sordo di laterizio, piccolo colpo secco, poi un filo di polvere/ghiaia; i mattoni di un corso arrivano quasi insieme (2-3 tocchi sfasati)
 let PB=null;
 function posa(forte, vol=1){ const sr=AC.sampleRate, t=AC.currentTime;
@@ -546,7 +567,7 @@ let TOC=null; function legnetto(){ if(!TOC){ const sr=AC.sampleRate, n=Math.floo
   if(i<sr*.003) s+=.05*(Math.random()*2-1)*(1-i/(sr*.003)); s*=Math.min(1,i/(sr*.0004)); d[i]=s; m=Math.max(m,Math.abs(s)) }
  for(let i=0;i<n;i++) d[i]/=m; TOC=b }
  const s=AC.createBufferSource(), g=AC.createGain(); s.buffer=TOC; s.playbackRate.value=.96+Math.random()*.08; g.gain.value=.6; s.connect(g).connect(AC.destination); s.start() }
-function suona(tipo){ if(!suonoOn) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume();
+function suona(tipo){ if(!suonoOn) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); if(tipo!=='approva') setTimeout(preparaApprova, 400);
  if(tipo==='parola'){ nota(660,0,.2,.08); nota(990,.09,.3,.06) }
  else if(tipo==='posa'||tipo==='posaF') posa(tipo==='posaF')
  else if(tipo==='posaL') posa(false,.45)
@@ -555,7 +576,7 @@ function suona(tipo){ if(!suonoOn) return; try{ AC=AC||new (window.AudioContext|
  else if(tipo==='tasto'){ legnetto() }
  else if(tipo==='vola'){ nota(1320,0,.1,.03); nota(1760,.08,.12,.02) }
  else if(tipo==='cade'){ [700,520,380,260].forEach((f,i)=>nota(f,i*.12,.18,.06,'triangle')); nota(90,.55,.3,.12) }
- else if(tipo==='approva'){ [[523,659,784],[587,740,880]].forEach((acc,j)=>acc.forEach(f=>{ voce(f,j*.32,j?.9:.45,.045); voce(f*1.004,j*.32+.02,j?.9:.45,.025) })); applauso(.2,1.4) }
+ else if(tipo==='approva'){ if(APPROVA){ const src=AC.createBufferSource(); src.buffer=APPROVA; src.connect(AC.destination); src.start() } else { approvaDalVivo(); preparaApprova() } }
  else if(tipo==='bravo'){ [784,988,1175].forEach((f,i)=>nota(f,.25+i*.08,.35,.05,'triangle')) }
  else if(tipo==='gioia'){ const fan=[[523,0],[659,.12],[784,.24],[1047,.36],[784,.6],[1047,.72]]; fan.forEach(([f,t])=>{ nota(f,t,.3,.09,'triangle'); nota(f*2,t,.18,.02) });
    [523,659,784,1047,1319].forEach(f=>nota(f,.95,1.8,.06,'triangle')); [262,392].forEach(f=>nota(f,.95,1.8,.07));
@@ -715,7 +736,7 @@ function cadono(ri, anim){ const g=$('sf'+ri); if(!g) return; if(ri===N-1 && N>1
  arrivi.forEach((t,i)=>{ const fine=i===arrivi.length-1; if(!fine && t-ult<gap) return; ult=t; gap=60+Math.random()*110; setTimeout(()=>fine?tinFine():tin(.5+Math.random()*.4), t) });
  setTimeout(()=>{ words.forEach(w=>{ if(w.ri!==ri) return; for(let k=w.s;k<w.e;k++){ const e=$(`t${ri}_${k}`); e && e.animate && e.animate([{transform:'none'},{transform:'translateY(2px)'},{transform:'none'}],{duration:220,easing:'ease-out'}) } }) }, arrivi[arrivi.length-1]+40) }
 // sbuffo di polvere dove si posa un corso di mattoni
-function polvere(r){ const fx=$('fx'); if(!fx||!r) return; const y=+r.getAttribute('y')+(+r.getAttribute('height')), x0=+r.getAttribute('x'), x1=x0+(+r.getAttribute('width'));
+function polvere(r){ const fx=$('fx'); if(!fx||!r||leggero) return; const y=+r.getAttribute('y')+(+r.getAttribute('height')), x0=+r.getAttribute('x'), x1=x0+(+r.getAttribute('width'));
  for(let i=0;i<3;i++){ const e=document.createElementNS(NS,'ellipse'), x=x0+(x1-x0)*(i+.5)/3+(Math.random()-.5)*8;
   e.setAttribute('cx',x); e.setAttribute('cy',y); e.setAttribute('rx',8); e.setAttribute('ry',3.5); e.setAttribute('fill','var(--stoneE)'); e.setAttribute('pointer-events','none'); fx.appendChild(e);
   e.style.transformBox='fill-box'; e.style.transformOrigin='center';
@@ -763,12 +784,6 @@ function draw(){
 const FRASI=new Set([0,N-1,PARTITA.mezzo].filter(x=>x!=null));
 // un piano si costruisce solo se tutti i piani sotto sono completi (la torre non sta in piedi senza base)
 const sostenuto = (ri) => { for(let j=ri+1;j<N;j++) if(!rowBuilt(j)) return false; return true };
-function progr(){ const e=document.getElementById('progr'); if(!e) return;
- const tot=words.filter((_,j)=>!isGiven(j)).length, ok=words.filter((_,j)=>!isGiven(j)&&isSolved(j)).length;
- const t=`Parole trovate <b>${ok}</b> su ${tot}`; if(e.dataset.t===t) return; e.dataset.t=t;
- const old=e.querySelector('.bar i'); const w0=old?old.style.width:'0%';
- e.innerHTML=t+`<span class="bar"><i style="width:${w0}"></i></span>`;
- requestAnimationFrame(()=>requestAnimationFrame(()=>{ e.querySelector('.bar i').style.width=Math.round(ok/tot*100)+'%' })) }
 (function(){ window._zoomOn=()=>zoom;
  const no=e=>e.preventDefault();
  document.addEventListener('gesturestart',no,{passive:false});
@@ -784,6 +799,14 @@ function progr(){ const e=document.getElementById('progr'); if(!e) return;
    else if(r<0.83 && zoom){ fatto=true; zoomA(0,0,null) } },{passive:true});
  svg.addEventListener('touchend',e=>{ if(e.touches.length<2) d0=0 },{passive:true});
 })();
+// cambia un attributo solo se il valore è davvero diverso (meno lavoro per il telefono)
+const sa=(el,k,v)=>{ v=String(v); if(el.getAttribute(k)!==v) el.setAttribute(k,v) };
+function progr(){ const e=document.getElementById('progr'); if(!e) return;
+ const tot=words.filter((_,j)=>!isGiven(j)).length, ok=words.filter((_,j)=>!isGiven(j)&&isSolved(j)).length;
+ const t=`Parole trovate <b>${ok}</b> su ${tot}`; if(e.dataset.t===t) return; e.dataset.t=t;
+ const old=e.querySelector('.bar i'); const w0=old?old.style.width:'0%';
+ e.innerHTML=t+`<span class="bar"><i style="width:${w0}"></i></span>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{ e.querySelector('.bar i').style.width=Math.round(ok/tot*100)+'%' })) }
 function paint(anim){ progr();
  const nuoviR=[...new Set(words.filter((w,wi)=>isSolved(wi)&&sostenuto(w.ri,w.g)&&$('wf'+wi).dataset.b!=='1').map(w=>w.ri))].sort((a,b)=>b-a);
  words.forEach((w,wi) => { const f=$('wf'+wi), b=isSolved(wi)&&sostenuto(w.ri,w.g), was=f.dataset.b==='1'; f.dataset.b=b?'1':'0';
@@ -803,11 +826,11 @@ function paint(anim){ progr();
    else if(isSel && tp(wi,i)){ ch=tp(wi,i); col='var(--soft)' }
    else if(sh.has(i) && !inVolo.has(w.ri+'_'+k)){ ch=r.chars[k]; col=(PRE[wi]?.includes(i)||bonusFree(wi).includes(i))?'var(--ink)':'var(--frase)' }
    else if(w.ri===0){ ch='?'; veil=true; col='var(--bg)' }
-   tx.textContent=ch; tx.setAttribute('fill',col); const inSeg=!isSel || !seg || seg.includes(i); tx.setAttribute('fill-opacity', isSel && inSeg && !tp(wi,i) && sh.has(i) && !fisse(wi).has(i) ? .3 : 1);
-   b.setAttribute('fill', solved?'var(--tile)':veil?'var(--veil)':'var(--tileE)');
-   const hc=HL[w.ri+'_'+k]; t.classList.toggle('hl', !!hc);
-   const fr=FRASI.has(w.ri)||!!w.cima, grande=fr&&(solved||(sh&&sh.has(i))); tx.setAttribute('font-size', hc?FS+5:grande?Math.round(FS*1.25):FS); const io=isSel||vis===wi; tx.setAttribute('font-weight', grande?900:(foc===null||hc||io?700:500)); t.style.opacity = foc===null||hc||io ? 1 : .62;
-   const sl=isSel&&inSeg; b.setAttribute('stroke', sl?'var(--sel)':hc||(fr?'#E8B730':'var(--edge)')); b.setAttribute('stroke-width', sl?2.8:hc?4:fr?3.2:1.2) } });
+   if(tx.textContent!==ch) tx.textContent=ch; sa(tx,'fill',col); const inSeg=!isSel || !seg || seg.includes(i); sa(tx,'fill-opacity', isSel && inSeg && !tp(wi,i) && sh.has(i) && !fisse(wi).has(i) ? .3 : 1);
+   sa(b,'fill', solved?'var(--tile)':veil?'var(--veil)':'var(--tileE)');
+   const hc=HL[w.ri+'_'+k]; if(t._hl!==!!hc){ t._hl=!!hc; t.classList.toggle('hl', !!hc) }
+   const fr=FRASI.has(w.ri)||!!w.cima, grande=fr&&(solved||(sh&&sh.has(i))); sa(tx,'font-size', hc?FS+5:grande?Math.round(FS*1.25):FS); const io=isSel||vis===wi; sa(tx,'font-weight', grande?900:(foc===null||hc||io?700:500)); { const op=foc===null||hc||io ? '1' : '.62'; if(t._op!==op){ t._op=op; t.style.opacity=op } }
+   const sl=isSel&&inSeg; sa(b,'stroke', sl?'var(--sel)':hc||(fr?'#E8B730':'var(--edge)')); sa(b,'stroke-width', sl?2.8:hc?4:fr?3.2:1.2) } });
  const tot=words.filter((_,i)=>!isGiven(i)).length, ok=words.filter((_,i)=>!isGiven(i)&&isSolved(i)).length;
  
  $('prog').textContent = `${ok} di ${tot} parole · ${punti()} punti`; mostraPunti(); sfondi(anim);
@@ -870,23 +893,43 @@ function select(wi, ti){ $('bravo').innerHTML='';
  paint(false) }
 
 // dopo una parola giusta: le lettere che passano identiche (scaletta bonus) arrivano da sole; se completano una parola, quella è trovata
-let voli=0; const inVolo=new Set();   // tessere in cui una lettera bonus sta ancora volando
-function voloBonus(r1,k1,r2,k2){ if(fermo()) return 350; const fx=$('fx'); if(!fx) return 350; const x1=R[r1].x[k1], y1=R[r1].y, x2=R[r2].x[k2], y2=R[r2].y, d=600+(voli++)*140, D=1100;
+let voli=0, fineVoli=0; const inVolo=new Set();   // tessere in cui una lettera bonus sta ancora volando
+// bonus: ogni lettera esce dalla sua tessera, sale (o scende) la scala piolo dopo piolo ed entra nella tessera d'arrivo,
+// con una nota che sale a ogni piolo; base = quando parte (dopo l'arrivo del salto prima), n = posto nella fila delle lettere
+function voloBonus(r1,k1,r2,k2,l,base=0,n=0){ if(fermo()) return 350; const fx=$('fx'); if(!fx) return 350; const x1=R[r1].x[k1], y1=R[r1].y, x2=R[r2].x[k2], y2=R[r2].y;
+ let a=[x1,y1], b=[x2,y2]; if(l){ const su=anchor(l.up,'sotto'), giu=anchor(l.dn,'sopra'); [a,b]= r1===l.dn.ri ? [giu,su] : [su,giu] }
+ const pioli=Math.max(4,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/20)), PASSO=130, TS=380, TE=380, TC=pioli*PASSO, D=TS+TC+TE, d=base+400+n*480;
  const g=document.createElementNS(NS,'g'); g.setAttribute('pointer-events','none');
  g.innerHTML=`<rect x="${x1-P/2+2}" y="${y1-T/2}" width="${P-4}" height="${T}" rx="6" fill="#FF53CA" stroke="#fff" stroke-width="2"/><text x="${x1}" y="${y1+FS*.36}" text-anchor="middle" font-size="${FS}" font-weight="900" fill="#fff">${R[r1].chars[k1]}</text>`;
- fx.appendChild(g); setTimeout(()=>suona('vola'), d);
- g.animate([{transform:'translate(0,0) scale(1)',opacity:0},{transform:'translate(0,-6px) scale(1.15)',opacity:1,offset:.15},{transform:`translate(${x2-x1}px,${y2-y1}px) scale(1.1)`,opacity:1,offset:.85},{transform:`translate(${x2-x1}px,${y2-y1}px) scale(1)`,opacity:0}],{duration:D,delay:d,easing:'ease-in-out',fill:'both'}).onfinish=()=>g.remove();
+ fx.appendChild(g); fineVoli=Math.max(fineVoli, performance.now()+d+D);
+ const sale = b[1] < a[1], tr=(x,y,sc)=>`translate(${(x-x1).toFixed(1)}px,${(y-y1).toFixed(1)}px) scale(${sc})`, K=[], liscio=t=>t*t*(3-2*t);
+ // uscita morbida dalla tessera fino al piede della scala
+ for(let q=0;q<=8;q++){ const t=q/8, e=liscio(t); K.push({transform:tr(x1+(a[0]-x1)*e, y1+(a[1]-y1)*e - Math.sin(Math.PI*t)*10, 1+(.85-1)*e), opacity:Math.min(1,t*4), offset:TS*t/D}) }
+ // salita: avanza a velocità costante e fa un piccolo saltello a ogni piolo
+ const NQ=pioli*6; for(let q=1;q<=NQ;q++){ const t=q/NQ, x=a[0]+(b[0]-a[0])*t, y=a[1]+(b[1]-a[1])*t, hop=Math.abs(Math.sin(Math.PI*t*pioli))*5;
+  K.push({transform:tr(x, y-hop, .85), opacity:1, offset:(TS+TC*t)/D}) }
+ // entrata nella tessera d'arrivo
+ for(let q=1;q<=8;q++){ const t=q/8, e=liscio(t); K.push({transform:tr(b[0]+(x2-b[0])*e, b[1]+(y2-b[1])*e - Math.sin(Math.PI*t)*8, .85+(1.05-.85)*e), opacity:q===8?0:1, offset:q===8?1:(TS+TC+TE*t)/D}) }
  g.style.transformOrigin=`${x1}px ${y1}px`; g.style.transformBox='view-box';
- setTimeout(()=>{ voli=Math.max(0,voli-1) }, d+D); return d+D-150 }
-function trasferisci(wi){ const auto=[], fatte=new Set([wi]); let coda=[wi];
- while(coda.length){ const x=coda.shift(), nuove=[];
+ g.animate(K,{duration:D,delay:d,easing:'linear',fill:'both'}).onfinish=()=>g.remove();
+ // suono: una nota per piolo, che sale (o scende) di scala; un "ding" all'arrivo
+ const SC=[523,587,659,698,784,880,988,1047,1175,1319,1397,1568], off=n*2;
+ for(let q=0;q<pioli;q++){ const f=SC[Math.min(SC.length-1, off+Math.round(q*(SC.length-1-off)/Math.max(1,pioli-1)))]; const fr= sale ? f : SC[SC.length-1]+SC[0]-f;
+  setTimeout(()=>suonaNota(fr,.07,.035,'triangle'), d+TS+q*PASSO) }
+ setTimeout(()=>{ suonaNota(sale?1568:523,.18,.05,'triangle'); suonaNota(sale?2093:784,.22,.03,'triangle',.06) }, d+TS+TC+TE*.7);
+ return d+D-150 }
+function suonaNota(f,dur,vol,tipo,dopo=0){ if(!suonoOn) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); nota(f,dopo,dur,vol,tipo) }catch(e){} }
+function trasferisci(wi){ const auto=[], fatte=new Set([wi]), arrivo={}; let coda=[wi];
+ while(coda.length){ const x=coda.shift(), nuove=[], base=arrivo[x]||0;
   ladders.forEach(l => { if(l.t!=='B') return; for(const [me,ot] of [[l.up,l.dn],[l.dn,l.up]]){ const r=R[me.ri];
    let tocca=false; for(let k=me.s;k<me.e;k++) if(r.wOf[k]===x) tocca=true; if(!tocca) continue;
    const lg=$('l'+ladders.indexOf(l)); if(lg && !fermo()){ lg.classList.remove('pulse'); void lg.getBBox(); lg.classList.add('pulse') }
-   for(let k=ot.s;k<ot.e;k++){ const t=R[ot.ri].wOf[k]; if(R[me.ri].wOf[me.s+k-ot.s]!==x || isSolved(t)) continue;
-    const dl=voloBonus(me.ri, me.s+k-ot.s, ot.ri, k); if(!fermo()){ const kk=ot.ri+'_'+k; inVolo.add(kk); setTimeout(()=>{ inVolo.delete(kk); paint(false) }, dl+150) }
-    const tile=$(`t${ot.ri}_${k}`); if(tile && !fermo()){ tile.style.animationDelay=dl+'ms'; tile.classList.remove('flip'); void tile.getBBox(); tile.classList.add('flip') }
-    if(!fatte.has(t) && !buchi(t).length){ fatte.add(t); st.solved.push(t); auto.push(t); nuove.push(t) } } } });
+   let n=0; const daRisolvere=new Set();
+   for(let k=ot.s;k<ot.e;k++){ const t=R[ot.ri].wOf[k]; if(R[me.ri].wOf[me.s+k-ot.s]!==x || (isSolved(t) && !daRisolvere.has(t))) continue; daRisolvere.add(t);
+    const dl=voloBonus(me.ri, me.s+k-ot.s, ot.ri, k, l, base, n++); arrivo[t]=Math.max(arrivo[t]||0, dl);
+    if(!fermo()){ const kk=ot.ri+'_'+k; inVolo.add(kk); setTimeout(()=>{ inVolo.delete(kk); paint(false) }, dl+150) }
+    const tile=$(`t${ot.ri}_${k}`); if(tile && !fermo()){ tile.style.animationDelay=dl+'ms'; tile.classList.remove('flip'); void tile.getBBox(); tile.classList.add('flip') } }
+   daRisolvere.forEach(t=>{ if(!fatte.has(t) && !buchi(t).length){ fatte.add(t); st.solved.push(t); auto.push(t); nuove.push(t) } }) } });
   coda.push(...nuove) }
  return auto }
 // tentativo sbagliato: le lettere azzeccate al posto giusto restano scritte; se non ce n'è nessuna, arriva una lettera d'aiuto
@@ -918,11 +961,11 @@ function check(){ if(sel===null) return; const wi=sel, w=words[wi], want=norm(w.
  st.scritte++;
  if(w.ri===0 && words.some((x,i)=>x.ri!==0 && !isSolved(i))) st.blind += len(wi) - shown(wi).size;
  st.solved.push(wi); const auto=trasferisci(wi); auto.forEach(t=>REG.automatica({wi:t,piano:words[t].ri,parola:words[t].txt,lunghezza:len(t)})); save(); chiudiBar(true);
- suona('parola'); paint(true); omSalta(); setTimeout(()=>omSali(wi), 700); if(auto.length) setTimeout(()=>{ omSali(auto[auto.length-1]) }, 1400);
+ suona('parola'); paint(true); omSalta(); setTimeout(()=>omSali(wi), 700); if(auto.length) setTimeout(()=>{ omSali(auto[auto.length-1]) }, Math.max(1400, fineVoli-performance.now()));
  const fine = words.every((_,i)=>isSolved(i));
  if(fine) setTimeout(finale, 2600);
  else $('msg').classList.add('off');
- if(!fine) bravo() }
+ if(!fine) requestAnimationFrame(()=>setTimeout(bravo, 0)) }   // la lode arriva un fotogramma dopo: l'Invio resta leggero
 const LODI=['Bravo!','Ottimo!','Grande intuito!','Che occhio!','Perfetto!','Fantastico!','Ben fatto!','Geniale!','Continua così!','Impeccabile!','Mente brillante!','Eccellente!'];
 let ultimaLode=-1;
 function bravo(){ let i; do{ i=Math.floor(Math.random()*LODI.length) }while(i===ultimaLode && LODI.length>1); ultimaLode=i;
@@ -965,8 +1008,9 @@ const quotaVuoti = () => st.scritte ? st.vuoti/st.scritte : 0;
 const punti = () => Math.max(0, st.scritte - st.vuoti);   // +1 per parola scritta, -1 per tentativo a vuoto, mai sotto 0
 let ptPrima=null;
 function mostraPunti(){ const p=punti(), el=$('pt'); if(!el) return; $('ptN').textContent=p; el.setAttribute('aria-label',`Punti: ${p}`);
- if(ptPrima!==null && p!==ptPrima && !fermo()){ const su=p>ptPrima; el.classList.remove('su','giu'); void el.offsetWidth; el.classList.add(su?'su':'giu');
-  const d=document.createElement('div'); d.className='ptd'; d.textContent=(su?'+':'−')+Math.abs(p-ptPrima); d.style.color=su?'#008000':'#D7263D'; d.style.left=(el.getBoundingClientRect().right+6)+'px'; document.body.appendChild(d); setTimeout(()=>d.remove(),1200) }
+ if(ptPrima!==null && p!==ptPrima && !fermo()){ const su=p>ptPrima, dp=Math.abs(p-ptPrima); el.classList.remove('su','giu');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ el.classList.add(su?'su':'giu');
+  const d=document.createElement('div'); d.className='ptd'; d.textContent=(su?'+':'−')+dp; d.style.color=su?'#008000':'#D7263D'; d.style.left=(el.getBoundingClientRect().right+6)+'px'; document.body.appendChild(d); setTimeout(()=>d.remove(),1200) })) }
  ptPrima=p }
 const stelle = () => { const q=quotaVuoti(); return q<=.2?3:q<=.45?2:1 };
 // ---- l'omino e i 5 aiuti (cuori): ogni aiuto spegne un cuore
@@ -1124,11 +1168,13 @@ document.addEventListener('click', e => { if(!$('menu').hidden && !e.target.clos
   ov.querySelectorAll('.chs').forEach(g=>g.addEventListener('click',e=>{ const b=e.target.closest('.ch'); if(!b) return; g.querySelectorAll('.ch').forEach(x=>x.classList.toggle('on',x===b)); risposte[g.dataset.q]=b.dataset.v; qErr.textContent='' }));
   on($('qAnno'),'change',()=>{ qErr.textContent='' }); on($('consCk'),'change',()=>{ qErr.textContent='' });
   on($('qOk'),'click',async()=>{ const anno=$('qAnno').value;
-    if(!anno || ['sesso','titolo_studio','mano','giochi_parole'].some(k=>!risposte[k])){ qErr.textContent='Manca ancora qualche risposta.'; return }
+    if(!anno || ['sesso','titolo_studio','social_ore','uso_ia'].some(k=>!risposte[k])){ qErr.textContent='Manca ancora qualche risposta.'; return }
     if(!$('consCk').checked){ qErr.textContent='Per iniziare serve la spunta sul consenso.'; return }
+    const prof={anno_nascita:+anno, sesso:risposte.sesso, titolo_studio:risposte.titolo_studio, anni_scolarita:ANNI[risposte.titolo_studio], social_ore:risposte.social_ore, uso_ia:risposte.uso_ia, lingua_madre_it:$('madreCk').checked?1:0};
+    if(new Date().getFullYear()-(+anno)<18){ REG.salvaProfilo(Object.assign(prof,{minorenne:1})); ov.classList.remove('on'); setTimeout(()=>location.reload(),300); return }   // sotto i 18 anni si gioca ma non si invia nulla (protocollo CE)
     if(!REG.attivo()){ $('qOk').disabled=true; qErr.textContent='Un momento…'; const c=await REG.chiediCodice(); $('qOk').disabled=false;
       if(!c){ qErr.textContent='Serve la connessione a internet: controlla e riprova.'; return } }
-    REG.salvaProfilo({anno_nascita:+anno, sesso:risposte.sesso, titolo_studio:risposte.titolo_studio, anni_scolarita:ANNI[risposte.titolo_studio], mano:risposte.mano, giochi_parole:risposte.giochi_parole});
+    REG.salvaProfilo(prof);
     ov.classList.remove('on'); setTimeout(()=>location.reload(), 300) });
   on($('codOk'),'click',async()=>{ if(!REG.nuovoCodice(inp.value)){ err.textContent='Il codice è fatto di 4 cifre e una lettera, per esempio 0001A.'; return }
     err.textContent='Un momento…'; await REG.recupera(); err.textContent=''; location.reload() });

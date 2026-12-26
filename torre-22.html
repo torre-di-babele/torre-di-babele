@@ -245,7 +245,6 @@ html,body{touch-action:pan-x pan-y}
  <div class="menu" id="menu" hidden>
   <p id="prog"></p>
   <button id="suono" class="g" type="button">Suono sì</button>
-  <button id="codB" class="g" type="button">Codice studio</button>
   <button id="reset" class="g" type="button">Ricomincia questa torre</button>
   <p>Tocca una parola e scrivila con la tastiera qui sotto. La cima resta tutta coperta: prova a indovinarla quando vuoi. Se la indovini prima di finire la torre, vinci la stella d'oro. Tocca due volte la torre per ingrandire i due piani vicini.</p>
  </div>
@@ -259,9 +258,8 @@ html,body{touch-action:pan-x pan-y}
   <div class="stars" id="fs"></div>
   <p class="bonus" id="fb"></p>
   <div class="grid" id="fg"></div>
-  <div class="row"><button id="copia" type="button">Copia risultato</button><button id="chiudi" type="button" class="g">Chiudi</button><button id="prossima" type="button" hidden>Prossima torre</button><button id="vaiP" type="button" hidden>Prossima torre</button></div>
+  <div class="row"><button id="copia" type="button">Copia risultato</button><button id="chiudi" type="button" class="g">Chiudi</button><button id="prossima" type="button" hidden>Prossima torre</button></div>
   <p class="note" id="fn"></p>
-  <p class="note" id="ftot" style="font-weight:700"></p>
  </div>
 </div>
 <div class="pt" id="pt" aria-live="polite"><small>PUNTI</small><b id="ptN">0</b></div>
@@ -303,216 +301,10 @@ html,body{touch-action:pan-x pan-y}
  </div>
 </div>
 
-<style>
-#codOv{overflow-y:auto;align-items:start;padding:12px 8px}#codOv .card{text-align:left;max-height:none;overflow:visible;margin:0 auto;padding:16px 14px 18px}#codOv .pp{display:none}#codOv .pp.on{display:block}
-#codOv .tit{font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:22px;line-height:1.1;letter-spacing:.04em;text-align:center;margin:0 0 4px;color:var(--ink)}
-#codOv .intro{text-align:center;margin:0 0 6px;font-size:15px}
-#codOv h2{font-size:24px;margin:0 0 8px;color:var(--ink)}
-#codOv .riga{display:flex;align-items:center;gap:12px;margin-top:10px}#codOv .riga .q{margin:0}#codOv .br{flex-basis:100%;height:0;margin-top:-6px}#codOv .q{margin:10px 0 5px;font-weight:800;color:var(--ink)}#codOv .chs{display:flex;flex-wrap:wrap;gap:6px}
-#codOv .ch{background:transparent;color:var(--ink);border:2px solid var(--edge);border-radius:999px;padding:8px 11px;font:inherit;font-size:15px;min-height:44px}
-#codOv .ch.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
-#codOv select{font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid var(--edge);min-height:44px;background:var(--panel);color:var(--ink)}
-#codOv .cons{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:14px;line-height:1.4;text-align:left;cursor:pointer}
-#codOv .chs.una{flex-wrap:nowrap;gap:5px}#codOv .chs.una .ch{flex:1 1 auto;padding:8px 6px;white-space:nowrap}
-#codOv .chs.ia .ch{flex:1 1 0;white-space:normal;line-height:1.15;border-radius:16px;padding:5px 4px;min-height:0}
-#codOv .q{margin-top:20px!important}#codOv .riga .q{margin-top:0!important}#codOv .riga+.q{margin-top:12px!important}
-#menu .codtxt{display:block;margin:10px auto 0;background:none;border:0;box-shadow:none;padding:4px 8px;font-size:13px;font-weight:600;opacity:.6;color:inherit;min-height:0;width:auto}
-#codOv .q .sub{font-weight:600;font-size:13px;opacity:.75;white-space:nowrap}#codOv .q .sub.ia{font-size:12px;letter-spacing:-.1px}#codOv .cons.madre{font-size:15px;font-weight:800;margin-top:30px}
-#codOv .cons input{width:24px;height:24px;flex:none;margin:0;accent-color:#2b2620}
-#codOv details{font-size:13.5px;margin:4px 0 0 34px;text-align:left}#codOv summary{cursor:pointer;text-decoration:underline}
-#codOv .az{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#codOv .err{color:#D7263D;margin:6px 0 0}#codOv .err:empty{display:none}
-#codOv #qOk{width:100%;min-height:52px;font-size:18px}
-</style>
-<div class="over" id="codOv" style="z-index:30" role="dialog" aria-modal="true" aria-label="Prima di giocare"><div class="card">
- <div class="pp" id="pp0">
-  <h1 class="tit">TORRE DI BABELE</h1>
-  <p class="intro">Cinque domande veloci, una volta sola.</p>
-  <div class="riga"><p class="q">Anno di nascita</p><select id="qAnno" aria-label="Anno di nascita"><option value="">Scegli</option></select></div>
-  <p class="q">Sesso</p><div class="chs" data-q="sesso"><button class="ch" data-v="F" type="button" aria-label="Femmina">F</button><button class="ch" data-v="M" type="button" aria-label="Maschio">M</button><button class="ch" data-v="nd" type="button">Preferisco non rispondere</button></div>
-  <p class="q">Titolo di studio più alto</p><div class="chs" data-q="titolo_studio"><button class="ch" data-v="post_laurea" type="button" aria-label="Dottorato, specializzazione o master">PhD/master</button><button class="ch" data-v="laurea_magistrale" type="button" aria-label="Laurea magistrale">Magistrale</button><button class="ch" data-v="laurea_triennale" type="button" aria-label="Laurea triennale">Triennale</button><span class="br"></span><button class="ch" data-v="diploma" type="button">Diploma</button><button class="ch" data-v="media" type="button">Licenza media</button><button class="ch" data-v="elementare" type="button">Primaria</button></div>
-  <p class="q">Ore al giorno sui social <span class="sub">(es. Facebook, Instagram)</span></p><div class="chs una" data-q="social_ore"><button class="ch" data-v=">6" type="button">Più di 6</button><button class="ch" data-v="4-6" type="button">4–6</button><button class="ch" data-v="2-4" type="button">2–4</button><button class="ch" data-v="1-2" type="button">1–2</button><button class="ch" data-v="<1" type="button">Meno di 1</button></div>
-  <p class="q">Usi l’intelligenza artificiale? <span class="sub ia">(es. ChatGPT, Claude)</span></p><div class="chs una ia" data-q="uso_ia"><button class="ch" data-v="giorno" type="button">Ogni giorno</button><button class="ch" data-v="settimana" type="button">Ogni settimana</button><button class="ch" data-v="mese" type="button">Ogni mese</button><button class="ch" data-v="mai" type="button">Mai</button></div>
-  <label class="cons madre"><input type="checkbox" id="madreCk"><span>L’italiano è la mia lingua madre</span></label>
-  <label class="cons"><input type="checkbox" id="consCk"><span>Ho almeno 18 anni, ho letto l’informativa e accetto di partecipare.</span></label>
-  <details><summary>Leggi di più</summary><p id="consT">Il test registra solo le risposte, i tempi e le informazioni anagrafiche qui sopra, in modo anonimo, per uno studio scientifico sulle funzioni cognitive. Non verranno chiesti altri dati personali.<br>Puoi smettere quando vuoi e chiedere la cancellazione dei tuoi dati scrivendo a <a href="mailto:info@torredibabele.org">info@torredibabele.org</a> e indicando il tuo codice (lo trovi nel menu ···).<br>Il codice resta salvato solo su questo telefono: se lo perdi, nemmeno noi possiamo sapere quali sono i tuoi dati.<br><a id="consL" href="#" target="_blank" rel="noopener">Informativa completa</a></p></details>
-  <p class="err" id="qErr"></p>
-  <div class="az"><button id="qOk" type="button">Inizia a giocare</button></div></div>
- <div class="pp" id="pp1"><h2>Codice studio</h2>
-  <p id="codSpiega">Il tuo codice anonimo. Serve solo se vuoi chiedere la cancellazione dei tuoi dati.</p>
-  <p id="codV" style="font-size:30px;font-weight:900;letter-spacing:.15em;text-align:center;margin:10px 0 14px"></p>
-  <details id="codCambia" style="font-size:14px;margin:0 0 6px"><summary style="cursor:pointer;text-decoration:underline">Hai cambiato telefono?</summary>
-  <p style="margin:8px 0">Scrivi qui il codice del telefono vecchio: 4 cifre e una lettera.</p>
-  <input id="codIn" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="0001A" style="font-size:28px;font-weight:900;letter-spacing:.15em;text-align:center;width:100%;padding:12px;border-radius:12px;border:2px solid var(--edge);text-transform:uppercase">
-  <p class="err" id="codErr"></p>
-  <div class="az"><button id="codOk" type="button">Salva</button></div></details>
-  <div class="az"><button id="codNo" class="g" type="button">Chiudi</button></div></div>
-</div></div>
-<script src="config.js"></script>
-<script>window.TORRE_PROSSIMA="index.html";window.TORRE_PROSSIMA_TESTO="Torna alla pagina iniziale";</script>
-<script>window.TORRE_ENDPOINT=window.TORRE_ENDPOINT||"";window.TORRE_N=22;</script>
-<script>
-/* Torre di Babele - registrazione dati per lo studio (v2: una riga per item).
-   Il telefono tiene, per ogni torre giocata, una riga riassuntiva per ogni parola (item)
-   e una per la partita, e le manda al foglio Google (Codice.gs) ogni volta che cambiano:
-   il foglio sostituisce la riga con lo stesso id, quindi resta sempre una riga per item.
-   Se manca la rete, le righe aspettano nel telefono. Nessun dato personale: solo il codice. */
-(function(){
-'use strict';
-const ENDPOINT = window.TORRE_ENDPOINT || '';
-const K_COD = 'torre-studio-codice', K_PROF = 'torre-studio-profilo', K_PUNTI = 'torre-studio-punti',
-      K_CODA = 'torre-studio-coda2', K_GIOC = 'torre-studio-giocate';
-const CONSENSO_VERSIONE = window.TORRE_CONSENSO || 'bozza-1';
-const RE_COD = /^\d{4}[A-Z]$/;
-const ls = { get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} } };
-const J = (k, d) => { try { return JSON.parse(ls.get(k) || 'null') ?? d } catch(e) { return d } };
-const now = () => performance.now();
-const dispositivo = (/iPhone|iPad/.test(navigator.userAgent)?'iOS':/Android/.test(navigator.userAgent)?'Android':/Mac/.test(navigator.userAgent)?'Mac':/Win/.test(navigator.userAgent)?'Windows':'altro')
-  + ' ' + Math.round(screen.width) + 'x' + Math.round(screen.height);
-const adesso = () => { const d = new Date(), z = n => String(n).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}` };
-
-// fase dello studio (config.js): se cambia (es. da «prova» allo studio vero) il telefono dimentica codice, profilo e punteggi della fase precedente
-const STUDIO = window.TORRE_STUDIO || '';
-if ((ls.get('torre-studio-fase') || '') !== STUDIO) { [K_COD, K_PROF, K_PUNTI, K_CODA, K_GIOC].forEach(k => ls.set(k, '')); ls.set('torre-studio-fase', STUDIO) }
-function codiceDaLink(){ const m = location.search.match(/[?&](?:p|codice)=(\d{4}[A-Za-z])/); return m ? m[1].toUpperCase() : null }
-let codice = codiceDaLink() || ls.get(K_COD) || '';
-if (!RE_COD.test(codice)) codice = '';
-if (codice) ls.set(K_COD, codice);
-
-// ---- tempo attivo: il tempo con l'app in secondo piano non conta
-let pausaTot = 0, pausaDa = null;
-const orologio = () => now() - pausaTot - (pausaDa !== null ? now() - pausaDa : 0);
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { tick(); salvaGiocata(); pausaDa = now(); invia(true) }
-  else if (pausaDa !== null) { pausaTot += now() - pausaDa; pausaDa = null; segno = orologio() }
-});
-
-// ---- la giocata corrente: riga della partita + righe degli item, salvate nel telefono
-let G = null;          // {gid, key, partita:{…}, item:{wi:{…}}, ordine}
-let segno = 0;         // ultimo istante in cui è stato sommato il tempo attivo della partita
-let ep = null;         // parola aperta: {wi, tTent, tasti, canc, tempi:[]}
-const giocate = () => J(K_GIOC, {});
-function salvaGiocata(){ if (!G) return; const g = giocate(); g[G.key] = G; ls.set(K_GIOC, JSON.stringify(g)) }
-function tick(){ if (!G) return; const t = orologio(); G.partita.tempo_attivo_ms = Math.round((G.partita.tempo_attivo_ms || 0) + (t - segno)); segno = t }
-const nuovoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,5);
-
-function item(wi, info){
-  let it = G.item[wi];
-  if (!it) {
-    it = G.item[wi] = { parola_n: wi, piano: info.piano, parola: info.parola, lunghezza: info.lunghezza, cima: info.cima ? 1 : 0,
-      scalette: info.scalette || '', lettere_note_iniziali: info.note ?? '', ordine: ++G.ordine, stato: 'non_risolta',
-      prima_visita: adesso(), visite: 0, attesa_ms: '', latenza_ms: '', tempo_primo_tentativo_ms: '', tempo_soluzione_ms: '',
-      tempo_attivo_ms: 0, tentativi: 0, vuoti: 0, parziali: 0, pezzi: 0, aiuti: 0, cancellazioni: 0, collegamenti: '',
-      risposte: [], esiti: [], visibili: [], latenze: [], durate: [], tempi_tasti: [] };
-  }
-  return it;
-}
-const base = () => ({ codice, tornata: codice.slice(4), torre: G.numero, torre_parte: G.parte, titolo: G.titolo, giocata: G.gid, dispositivo });
-function rigaItem(wi){ const it = G.item[wi];
-  const r = Object.assign({}, it, { risposte: it.risposte.join('|'), esiti: it.esiti.join('|'), visibili: it.visibili.join('|'),
-    latenze: it.latenze.join('|'), durate: it.durate.join('|'), tempi_tasti: it.tempi_tasti.join('|') });
-  metti('Item', `${codice}|${G.key}|${G.gid}|${wi}`, Object.assign(base(), r)) }
-function rigaPartita(){ tick(); metti('Partite', `${codice}|${G.key}|${G.gid}`, Object.assign(base(), G.partita)) }
-
-const REG = {
-  attivo: () => !!codice,
-  codice: () => codice,
-  impostaCodice(c){ c = String(c||'').trim().toUpperCase(); if (!RE_COD.test(c)) return false; codice = c; ls.set(K_COD, c); return true },
-  nuovoCodice(c){ const vecchio = codice; if (!REG.impostaCodice(c)) return false; if (vecchio && vecchio !== codice) { ls.set(K_PROF, ''); ls.set(K_PUNTI, '{}'); ls.set(K_GIOC, '{}') } return true },
-  esci(){ codice = ''; ls.set(K_COD, '') },
-
-  // apertura di una torre. stato.esito: nuova | ripresa | gia_finita
-  torre(numero, parte, titolo, stato){
-    const key = String(numero) + (parte ? '.' + parte : ''), vecchia = giocate()[key];
-    const ricominciata = vecchia && stato && stato.esito === 'nuova' && (vecchia.partita.stato === 'finita' || Object.values(vecchia.item).some(it => it.stato !== 'non_risolta'));
-    if (vecchia && !ricominciata) { G = vecchia; if (codice) G.partita.sessioni = (G.partita.sessioni || 0) + 1 }
-    else G = { gid: nuovoId(), key, ordine: 0, item: {},
-      partita: { stato: 'in_corso', inizio: adesso(), fine: '', sessioni: codice ? 1 : 0, tempo_attivo_ms: 0, parole_scritte: 0, automatiche: 0, tentativi: 0, tentativi_vuoti: 0, aiuti_usati: 0, punti: 0, stelle: '', punti_totali: '' } };
-    G.numero = numero; G.parte = parte; G.titolo = titolo; segno = orologio(); ep = null; G.tFine = orologio();
-    salvaGiocata(); if (codice) rigaPartita() },
-
-  scegli(wi, info){ if (!G) return; const t = orologio(), it = item(wi, info);
-    if (it.visite === 0) it.attesa_ms = Math.max(0, Math.round(t - G.tFine));
-    it.visite++; ep = { wi, tTent: t, tasti: 0, canc: 0, tempi: [] }; salvaGiocata() },
-  tasto(k){ if (!ep) return; const t = Math.round(orologio() - ep.tTent); ep.tasti++; if (k === '⌫') { ep.canc++; ep.tempi.push('-' + t) } else ep.tempi.push(String(t)) },
-
-  // Invio: esito = giusta | pezzo | parziale | vuoto
-  invio(risposta, esito, giuste, extra){ if (!ep || !G) return; const t = orologio(), it = G.item[ep.wi]; extra = extra || {};
-    const primo = ep.tempi.find(x => x[0] !== '-'), dur = Math.round(t - ep.tTent);
-    it.tentativi++; if (esito === 'vuoto') it.vuoti++; if (esito === 'parziale') it.parziali++; if (esito === 'pezzo') it.pezzi++;
-    if (it.tentativi === 1) { it.latenza_ms = primo != null ? +primo : ''; it.tempo_primo_tentativo_ms = dur; it.collegamenti = extra.collegamenti || '' }
-    it.risposte.push(risposta); it.esiti.push(esito); it.visibili.push(extra.visibili || ''); it.latenze.push(primo != null ? primo : '');
-    it.durate.push(dur); it.tempi_tasti.push(ep.tempi.join(' ')); it.cancellazioni += ep.canc; it.tempo_attivo_ms += dur;
-    G.partita.tentativi++; if (esito === 'vuoto') G.partita.tentativi_vuoti++;
-    if (esito === 'giusta') { it.stato = 'risolta'; it.tempo_soluzione_ms = it.tempo_attivo_ms; G.partita.parole_scritte++; G.tFine = t; ep = null }
-    else { ep.tTent = t; ep.tasti = 0; ep.canc = 0; ep.tempi = [] }
-    salvaGiocata(); if (codice) { rigaItem(it.parola_n); rigaPartita() } },
-  aiuto(){ if (!ep || !G) return; const t = orologio(), it = G.item[ep.wi]; it.aiuti++; G.partita.aiuti_usati++;
-    it.tempo_attivo_ms += Math.round(t - ep.tTent); ep.tTent = t; ep.tasti = 0; ep.canc = 0; ep.tempi = [];
-    salvaGiocata(); if (codice) rigaItem(it.parola_n) },
-  chiudi(){ if (!ep || !G) return; const t = orologio(), it = G.item[ep.wi]; it.tempo_attivo_ms += Math.round(t - ep.tTent);
-    G.tFine = t; ep = null; salvaGiocata(); if (codice) rigaItem(it.parola_n) },
-  automatica(info){ if (!G) return; const it = item(info.wi, info); if (it.stato === 'non_risolta') { it.stato = 'automatica'; G.partita.automatiche++ }
-    salvaGiocata(); if (codice) rigaItem(info.wi) },
-  fine(extra){ if (!G) return; ep = null; extra = extra || {};
-    const pt = J(K_PUNTI, {}); if (extra.punti != null && pt[G.key] == null) { pt[G.key] = extra.punti; ls.set(K_PUNTI, JSON.stringify(pt)) }   // conta solo la PRIMA partita finita di ogni torre (Elias 17 dic): le rigiocate non cambiano il totale
-    Object.assign(G.partita, extra, { stato: 'finita', fine: adesso(), punti_totali: totale() });
-    salvaGiocata(); if (codice) { rigaPartita(); invia(false) } },
-
-  finita: () => !!(G && G.partita.stato === 'finita'),
-  ricomincia(){ if (G) REG.torre(G.numero, G.parte, G.titolo, { esito: 'nuova' }) },
-  totale: () => totale(),
-  torriFinite: () => Object.keys(J(K_PUNTI, {})).length,
-  profilo: () => { const p = J(K_PROF, null); return p && typeof p === 'object' ? p : null },
-  salvaProfilo(p){ p = Object.assign({ consenso: CONSENSO_VERSIONE }, p); ls.set(K_PROF, JSON.stringify(p));
-    if (p.minorenne || !codice) return;   // minorenni: nessun codice e nessun dato inviato
-    const d = adesso(); metti('Partecipanti', codice, Object.assign({ codice, data: d.slice(0,10), ora: d.slice(11), dispositivo }, p)); invia(false) },
-  consensoVersione: CONSENSO_VERSIONE,
-  async chiediCodice(){
-    if (!ENDPOINT) { const c = String(Math.floor(Math.random() * 9000) + 1000) + 'Z'; REG.nuovoCodice(c); return c }
-    try { const r = await fetch(ENDPOINT + '?nuovo=1'); const j = await r.json(); if (j && j.ok && REG.nuovoCodice(j.codice)) return j.codice } catch(e) {}
-    return null },
-  async recupera(){ if (!ENDPOINT || !codice) return null;
-    try { const r = await fetch(ENDPOINT + '?codice=' + encodeURIComponent(codice)); const j = await r.json(); if (!j || !j.ok) return null;
-      if (j.profilo && !REG.profilo()) ls.set(K_PROF, JSON.stringify(j.profilo));
-      if (j.punti) { const pt = J(K_PUNTI, {}); Object.keys(j.punti).forEach(k => { if (pt[k] == null) pt[k] = j.punti[k] }); ls.set(K_PUNTI, JSON.stringify(pt)) }
-      return j } catch(e) { return null } },
-  inCoda: () => Object.keys(coda).length,
-  invia: () => invia(true)
-};
-window.REG = REG;
-function totale(){ return Object.values(J(K_PUNTI, {})).reduce((a, b) => a + (+b || 0), 0) }
-
-// ---- coda: per ogni riga solo l'ultima versione
-let coda = J(K_CODA, {}); if (typeof coda !== 'object' || Array.isArray(coda)) coda = {};
-let versione = 0;
-function metti(scheda, id, dati){ coda[scheda + '§' + id] = { scheda, id, v: ++versione + '-' + Date.now(), dati: Object.assign(dati, { aggiornato: adesso() }) }; salvaCoda(); programma() }
-const salvaCoda = () => ls.set(K_CODA, JSON.stringify(coda));
-let timer = null, inViaggio = false;
-const programma = () => { if (!timer) timer = setTimeout(() => { timer = null; invia(false) }, 4000) };
-async function invia(subito){
-  const chiavi = Object.keys(coda);
-  if (!ENDPOINT || inViaggio || !chiavi.length || !navigator.onLine) return;
-  const pacco = chiavi.slice(0, 100).map(k => coda[k]);
-  const corpo = JSON.stringify({ righe: pacco.map(r => ({ scheda: r.scheda, id: r.id, dati: r.dati })) });
-  if (subito && document.hidden && navigator.sendBeacon) { try { navigator.sendBeacon(ENDPOINT, new Blob([corpo], { type: 'text/plain' })) } catch(e) {} return }
-  inViaggio = true;
-  try {
-    const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: corpo });
-    const j = await r.json();
-    if (j && j.ok) { pacco.forEach(p => { const k = p.scheda + '§' + p.id; if (coda[k] && coda[k].v === p.v) delete coda[k] }); salvaCoda(); if (Object.keys(coda).length) programma() }
-    else setTimeout(programma, 30000);
-  } catch(e) { setTimeout(programma, 30000) }
-  finally { inViaggio = false }
-}
-window.addEventListener('online', () => invia(false));
-setTimeout(() => invia(false), 1500);
-})();
-
-</script>
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("szqnDZL90HuSL+igpEOB+UvEOHWYtm83rY36+fDZmBEhE2uJNyZ8mnMJSz8hRPpAm78BCp/izKSy6tlMkL7FtPciQHgL6WRKoyexvsOtJnp6A2YaNtb22ioDQrVQHVipRimO9CzxkkBoi/0GMbi4goGUmCIVndXg7dwlX1P43qayEdwPZfV46l+kPGqCjvfqyHBYhbx+9GVYMArIk8E4SX/9zAuANATlKGMXt5/wGxNhmI/pluBfsVCHtB8KYVMVGx6WLyE60NMwM4J1B40Fwe8ry+Q+chSY2euiSvrtXlavWcnyR9bY4RuLwr/lwVrmg3atoWL5ZbTFImDoYow+5ozRs4rom6Jl81mB41QhQgDy+HyVnSsH4soliosM7QH39g+m370bBr4+b7uvYqh8U6DI5RmnolY05hqSH9i7rPuH0ozLymFyqB0C4gxoH7hk5UkW9KciG0efdvuTqX3P/JX/bB+A8BeeTBoAFFH0+vko6rWUAoJKDfBkdnRhjFI70EbpMHO2czkc+9DdTrcp6wODjH7EeUDVHI8trzF56XDixQiKxbFvfm6ZLwftBU/4a1YIusoY9NgO/7d8ubnWZarsvE3dWH2yHAvwaPLCN3WeolcZHjUsil6x1Hjq9FTILevRaV4Fv0kmjGJAEv3o4fSi3igkck1R3pPqQbGYo2EZvWZC9ErRXhAaOZ5MpCOHkaqoGFO5xSGgkgO7Svq/Rk9+TQU87kK38hTcVDuO6eGZTrO+47laTTM36n8zHyfQQaUHrh9Z/siUrbTYE7lV/CWq2TMh770FjSo6SloX7FZjhkkLcxELGhCcmkaIbS7fGCxXzthXqflKG33KDzha4QyaNVCLDalSrmgqekAFRHufUSGI7sySgvm7RcZCCIz1bC1x9DIA35Ns/aAsvesoX8TbHRG8xjfJp8F9IMiN7uSrxyXtP26+mqLC79CJ1SajtMPsOre9lw8CNmM9pejIMJRghMPb9aNMqm0IAsl0oJJ8rkxfOIDpzjVDDN96Mj3JwKuA8LfjsbiudYNQ/vju6a7sEhOqCZY+A72hWow2qPT9wFbs2Nlc4LhCq0ECtwykW7mfHKQoozfvjVKDWSURsp7UbDazaYofvfu3E/YQ+P+uUP8TzYxil/fFLSI2mLBaqDi51Z9nygNhnoKkDgtaUEvS0a9l5n5ly+I6jHof/2Da6XwhjGc78p/V/Cb6Q6lGCPAeliWochg4liJI2fR8mH6DXaslXbsouHaKHoA5fZqL6XbaznaM8wYeIdIymavgFMrOVqGDZtkCMouLK5dRiURstmiSFKH5spk0LP0b427vJdykuVeVMlTHXjJC4XiaFbcuSVc2OSGq8t3BhYUdI0+jU9ic12n8W4Azs3hkkqeD6Tk/TvdGzgXEtqi6UtsY4Rz1coy6u4G5BO/Vb0/rajy0Xa3vGl4iMEL8OidzpLKFu/iX8/kPxhhf7jVnYGK91cSXRSFtCN0c5UdnxGNhIqs5TUsk1LStpi1oTJIEATSZVvJ23jZ+4aj43OhLbZI82xiKiGNv/U38cV53e2AV0YmlCxUVCfjkeU7BMVKETWk9VgFBq6eTEk2J0XelbSpNcB0SpxPfuJghZVWljP0aYtI5xk26RBLCeH/VtPxooNrruWkNzzzAoAXjf9TE0pYDiyyrxCK11T4q4j045S/TX7uaKYbQTSPprqiT",2127486157);
+const PARTITE = _tdb("MyJ/1oyXbA28e+MLJQ7YBbd8bP+VHkcyvKsk/ZAoljq+sg+DdJZn0UvSHy7T64SGR5c6wbavhUg4uvGF9upvDxgV6RIzhwBrpubF1weZodQLodWA+uxI0wtRH4bVl8CQzgNG4Iz7OnHmvdl2NzmahPfI66fmMW18tv70/kmjdcCVgn0w/ga1bjz5mhCtzif3u7OzmT7k/1l9vko5Gw70rzGVUNm/nyYjVYHY6gH9q3m4P5qVG3LYUSIxi5xYSEzOfaPWmz0QgUYBYAOUMrJrY86q5e4HGGhaxZv+Wofyt4T9gYPz7W6FUuAE6l/cs0QB0Pq/z8SEpiKv4FnFghh/9PKnOYTIy/YQRIyn8AYgpkeVXtJAiWvNEz9/2/Ujy/yQqauBzMsnrIpkCP5+yWo5ddZXICXlT3pPk5N1K8bcyrE/H9hdzr0dW4e3fA/4jl939XFUwvXo0pbRFVqd++lq230MU5gSUv1pWdZomF0PpAaVq4bZYgDKmKfpSb+CPFdt5Q2wltnxSr9MiVc1v6SaL72St1pVPpP8nOYmvUBITwgzqTNKqXqZNK+5S6TIuGxC3awTw8sE+CIWTwwjbyapOraKf5nNawslBHch22Pg9BjYR0O2KFIjuAJpLhBfDyIsC6BqyeWNmx7nhI1FyCwm4j4KMKDG9KslAkMJnZL5gF+96NykjP5Sg6dWDMW5TB12h72gnmGWgvLoa0B6Vg7kXZj38yGYwePCYEep9ROAjMDPVq0QpZAKZjIlRd8d4kxtRN+Wwz8LzF1s1UXdKZuLY2WInOzwjp4dO0ktKVElGgt7EnN17ApNhVy+/c+D7+EzfKh3BzkPhsLrA2Qoaly0yzXglGL9NiE5uwYmYCuTAYX1vpsLWYWH8Q3foUNGS7TbMZzf0Stxi4g1T7RnLVJXAyGZlwY+Uy+FFYISy7PzeZCNUOxSy3ZwZ9T7vX3viDm7N1bfS/peN5xOJwNrRUf/LsLK33F5TNeAvK8JWQ70o5Wq077pwyAbZWh2fJTLXjfnsX5Lmxep+vWA8fhKovtXGSFRPQhTaNRgn/mCOeY0VzPa7juGSqszCrr1TX6PS5BwZEBk1B/Qp1vRaS1Mf/GlhOqcgtPG1jawNMd+VPwLtIwvl7EMgDnex4IRMtIFICOxYExEPUQnQW+FzgCAPFUvJcX5sUbWoVlcSE++cfXXVdZtwNXKigCycoWr72MsBxFHYbxSs6Nzhwoz9X+wAnCf/Lee2H7/G9AwXeWXffb9D0tzpife5YdQ0lscuUykaL2txTdQKDZ1duom/ieMdvgbAoHVTyXa5HP7h9Nbof/gurZ0g1aRgEEaQ3ITPNamASlZkSQAFZK7j1A9WOnvmi3b1XeVH/0kZ+rthu3FA9S+ccSzemIHfh22oMXXI+FxajN7b5J981uHvXcytvcmEQZnU1O8hP7IdLaw5PaLfPGcEPSXlsIbarnHTwbA+At0eZdThlx/PQgkTdrf0OkViHFnAsKqOTg6jMAMQWKxz9tIcRHH1cKjyCPZF/ZVXMRmKfkNVyHkgSl0E9fEK4xmXwSPaQWOWTC2UYYCrluabBOyF58QIBk5ACCla2wCc6JebPT+Mj+N5ahnaMHIaSWwLhdV1jjTUxoV4Xn7LR/xTtQ9qGnERByleRA0Qh68BLnYzacoGvseowTfW0BBp1aJcF0nd8b1P5r8BgGG3hCr",877475656);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
@@ -861,7 +653,7 @@ function etichette(){ const lb=$('lb'); if(!lb) return; lb.innerHTML=''; if(sel=
   lb.appendChild(g);
   if(!fermo() && g.animate) g.animate([{transform:'scale(0)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:500,delay:900+n*250,easing:'ease-out',fill:'backwards'});
   g.style.transformOrigin=`${x}px ${y}px` }) }
-function chiudiBar(np){ if(sel!==null && !isSolved(sel)) REG.chiudi(); sel=null; seg=null; vis=null; typed=''; etichette(); $('kb').hidden=true; $('idle').hidden=false; if(np!==true) paint(false) }
+function chiudiBar(np){ sel=null; seg=null; vis=null; typed=''; etichette(); $('kb').hidden=true; $('idle').hidden=false; if(np!==true) paint(false) }
 // si scrive sempre la parola intera: le lettere già note restano in trasparenza come guida finché non le riscrivi
 function scriviSel(){ const wi=sel, w=words[wi], r=R[w.ri], sh=shown(wi);
  const P=pos(wi); for(const i of P){ const tx=$(`t${w.ri}_${w.s+i}`).querySelector('text'), ch=typed[P.indexOf(i)]||'', nota=!ch && sh.has(i);
@@ -870,14 +662,13 @@ function scriviSel(){ const wi=sel, w=words[wi], r=R[w.ri], sh=shown(wi);
 function vibra(){ try{ if(navigator.vibrate) navigator.vibrate(8) }catch(e){} }
 function tasto(k){ if(sel===null) return; const n=pos(sel).length;
  if(k!=='ok' && k!=='aiuto') suona('tasto');
- if(k==='⌫'){ if(typed) REG.tasto('⌫'); typed=typed.slice(0,-1); scriviSel() } else if(k==='ok') check(); else if(k==='esc'){ chiudiBar(); msg('') } else if(k==='aiuto') aiuto();
- else if(/^[A-Z]$/.test(k) && typed.length<n){ REG.tasto(k); typed+=k; scriviSel(); if(typed.length===n) msg('Parola completa', 'Premi Invio per provarla, o Cancella per correggere.') } }
+ if(k==='⌫'){ typed=typed.slice(0,-1); scriviSel() } else if(k==='ok') check(); else if(k==='esc'){ chiudiBar(); msg('') } else if(k==='aiuto') aiuto();
+ else if(/^[A-Z]$/.test(k) && typed.length<n){ typed+=k; scriviSel(); if(typed.length===n) msg('Parola completa', 'Premi Invio per provarla, o Cancella per correggere.') } }
 function select(wi, ti){ { const g=guidaT(); if(g!==null && wi!==g && !isSolved(wi)){ wi=g; ti=null; scuotiGuida() } } $('bravo').innerHTML='';
  if(isSolved(wi)){ chiudiBar(true); vis=wi; paint(false); etichette(); partnerOf(wi).forEach(({l},n)=>costruisciScala(l, n*250)); suona('scegli');
   msg(isGiven(wi)?'Parola data':'Parola già trovata', 'Ecco le sue scalette.'); return }
  vis=null; sel=wi; typed=''; seg=null;
  if(PEZZI[wi]){ const aperti=PEZZI[wi].filter(p=>!pezzoFatto(wi,p)); seg=(ti!=null && aperti.find(p=>p.includes(ti))) || aperti[0] || null }
- REG.scegli(wi,{piano:words[wi].ri,parola:words[wi].txt,lunghezza:len(wi),note:shown(wi).size,scalette:[...new Set(utili(wi).map(x=>x.l.t))].join(''),cima:words[wi].cima});
  const n=seg?seg.length:len(wi); if(!buchi(wi).length){ const W=norm(words[wi].txt); typed=pos(wi).map(i=>W[i]).join(''); check(); return } suona('scegli'); setTimeout(()=>{ etichette(); utili(wi).forEach(({l},n)=>costruisciScala(l, n*250)) },0); $('kb').hidden=false; $('idle').hidden=true; $('menu').hidden=true;
  const sh=shown(wi), P=pos(wi); if(seg) msg(`Scrivi questo pezzo di parola, ${P.length} letter${P.length===1?'a':'e'}`, `${schemaSel(wi)} · l’altro pezzo lo scrivi a parte (tocca le sue lettere), poi premi Invio.`); else if(P.length<n) msg(`Scrivi solo le ${P.length} lettere che mancano`, `${schemaSel(wi)} · il pezzo già scritto resta, poi premi Invio.`); else if(sh.size) msg(`Scrivi tutta la parola, ${n} lettere`, `Già note: ${schemaSel(wi)} · poi premi Invio.`);
  else if(words[wi].ri===0) msg(`Parola della cima, ${n} lettere`, 'Indovinala presto per la stella d’oro.');
@@ -943,8 +734,6 @@ function check(){ if(sel===null) return; const wi=sel, w=words[wi], want=norm(w.
  const P=pos(wi); if(typed.length<P.length){ msg(`Servono ${P.length} lettere.`, P.length<len(wi)?'Scrivi solo la parte che manca, anche le lettere già note in trasparenza. Il tentativo conta solo quando premi Invio.':'Scrivi tutta la parola, anche le lettere già note. Il tentativo conta solo quando premi Invio.'); return }
  const ch=[...want]; P.forEach((i,j)=>ch[i]=typed[j]); const got=ch.join('');
  st.tent++; st.tw[wi]=(st.tw[wi]||0)+1;
- { const sh0=shown(wi), gi=P.filter((i,j)=>!sh0.has(i) && typed[j]===want[i]).length, altri=seg?bu.filter(i=>!seg.includes(i)).length:0;
-   REG.invio(got, got!==want?(gi?'parziale':'vuoto'):(altri?'pezzo':'giusta'), gi, {aiuti_rimasti:MAXA-hintsTot(), visibili:[...want].map((c,i)=>sh0.has(i)?c:'_').join(''), collegamenti:partnerOf(wi).map(({l,ot})=>l.t+':'+spanTxt(ot).replace(/ /g,'_')+':'+(spanOn(ot)?1:0)).join(' ')}) }
  if(got!==want){ sbagliata(wi, want); return }
  if(seg){ const nuove=seg.filter(i=>!shown(wi).has(i)); st.rev[wi]=(st.rev[wi]||[]).concat(nuove);
   if(buchi(wi).length){ save(); const g=seg; chiudiBar(true); paint(false); suona('quasi');
@@ -952,7 +741,7 @@ function check(){ if(sel===null) return; const wi=sel, w=words[wi], want=norm(w.
    msg('Pezzo giusto!', `${schema(wi)} · ora scrivi l’altro pezzo di questa parola.`); return } }
  st.scritte++;
  if(w.ri===0 && words.some((x,i)=>x.ri!==0 && !isSolved(i))) st.blind += len(wi) - shown(wi).size;
- st.solved.push(wi); const auto=trasferisci(wi); auto.forEach(t=>REG.automatica({wi:t,piano:words[t].ri,parola:words[t].txt,lunghezza:len(t)})); save(); chiudiBar(true);
+ st.solved.push(wi); const auto=trasferisci(wi); save(); chiudiBar(true);
  suona('parola'); paint(true); omSalta(); setTimeout(()=>omSali(wi), 700); if(auto.length) setTimeout(()=>{ omSali(auto[auto.length-1]) }, Math.max(1400, fineVoli-performance.now()));
  const fine = words.every((_,i)=>isSolved(i));
  if(fine) setTimeout(finale, 2600);
@@ -990,7 +779,7 @@ function aiuto(){ if(sel===null) return; const wi=sel, n=len(wi), sh=shown(wi);
  if(hintsTot()>=MAXA){ msg('Aiuti finiti', 'Hai usato tutti e 5 gli aiuti: ora l’omino deve arrivare in cima da solo.'); return }
  const libere=Array.from({length:n},(_,i)=>i).filter(i=>!sh.has(i)); if(!libere.length) return;
  const nx=libere[Math.floor(Math.random()*libere.length)]; // una lettera a caso tra quelle non ancora scoperte
- st.rev[wi]=(st.rev[wi]||[]).concat(nx); st.hints[wi]=(st.hints[wi]||0)+1; save(); REG.aiuto({aiuti_rimasti:MAXA-hintsTot()}); perdiVita(); tastoAiuto();
+ st.rev[wi]=(st.rev[wi]||[]).concat(nx); st.hints[wi]=(st.hints[wi]||0)+1; save(); perdiVita(); tastoAiuto();
  if(shown(wi).size>=n){ typed=''; check(); return }
  msg('Hai usato un aiuto', `Lettera svelata: ${schemaSel(wi)} · aiuti rimasti ${vivi()} su 5`); typed=''; paint(false) }
 
@@ -1086,7 +875,7 @@ function fraseIntera(){ const ff=$('ff'), fb=$('fbase'); if(!ff) return; const u
  if(unita){ ff.insertBefore(document.createTextNode(R[N-1].txt+' '), ff.firstChild); fb.hidden=true; document.querySelectorAll('.sol-freccia').forEach(e=>e.hidden=true) }
  else { fb.hidden=false; fb.className='frase'; fb.style.fontSize=fs; fb.style.margin='4px 0 0'; document.querySelectorAll('.sol-freccia').forEach(e=>e.hidden=false) }
  ff.style.fontSize=fs }
-function finale(){ st.done=true; save(); REG.fine({punti:punti(),parole_scritte:st.scritte,tentativi_vuoti:st.vuoti,aiuti_usati:hintsTot(),stelle:stelle()}); const arrivo=omVai(words.findIndex(w=>w.ri===0), false); if(zoom){ zoom=false; attenua(null); vaiVB([0,0,W,H]) }
+function finale(){ st.done=true; save(); const arrivo=omVai(words.findIndex(w=>w.ri===0), false); if(zoom){ zoom=false; attenua(null); vaiVB([0,0,W,H]) }
  // la frase in evidenza: cima e base restano accese, il resto della torre si attenua
  setTimeout(()=>{ words.forEach((w,wi)=>{ const fr=w.ri===0||w.ri===N-1; $('w'+wi).style.transition='opacity 1s'; $('w'+wi).style.opacity=fr?'':'.25';
    if(fr) for(let k=w.s;k<w.e;k++){ const b=$(`t${w.ri}_${k}`).querySelector('.b'); b.setAttribute('stroke','#E8B730'); b.setAttribute('stroke-width','4') } });
@@ -1098,7 +887,7 @@ function finale(){ st.done=true; save(); REG.fine({punti:punti(),parole_scritte:
  Promise.all([arrivo, new Promise(r=>setTimeout(r, N*260+900))]).then(()=>{ omPosa('festa'); suona('coro'); coriandoli(); $('info').textContent='Hai costruito tutta la torre!';
   setTimeout(() => { $('ff').textContent=R[0].txt; $('fbase').textContent=R[N-1].txt; fraseIntera(); $('bravo').innerHTML='<span class="bw">Complimenti!</span><span class="bs">★ ★ ★</span><span class="bp">Tutte le parole trovate</span><span class="bar"><i style="width:100%"></i></span>'; const s=stelle(); $('fs').innerHTML=`<span class="omfin">${punti()} ${punti()===1?'punto':'punti'}</span><small>${st.scritte} parole indovinate · ${st.vuoti===0?'nessun tentativo a vuoto':st.vuoti===1?'1 tentativo a vuoto':st.vuoti+' tentativi a vuoto'}</small>`;
   $('fb').textContent=oro()?'✦ Stella d’oro: cima indovinata in anticipo':''; $('fg').textContent=risultato();
-  $('prossima').hidden = corrente>=PARTITE.length-1; $('fn').textContent='1 punto per ogni parola indovinata, meno 1 per ogni tentativo a vuoto.'; { const n=REG.torriFinite(); $('ftot').textContent=n?`Punteggio complessivo: ${REG.totale()} punti in ${n} torr${n===1?'e':'i'}`:''; if(window.TORRE_PROSSIMA){ $('vaiP').hidden=false; $('vaiP').textContent=window.TORRE_PROSSIMA_TESTO||'Prossima torre' } } $('over').classList.add('on'); requestAnimationFrame(adattaFrase) }, 3400) }) }
+  $('prossima').hidden = corrente>=PARTITE.length-1; $('fn').textContent='1 punto per ogni parola indovinata, meno 1 per ogni tentativo a vuoto.'; $('over').classList.add('on'); requestAnimationFrame(adattaFrase) }, 3400) }) }
 
 // ---- eventi
 let ultimo={t:0,x:0,y:0};
@@ -1161,43 +950,12 @@ function mostraGuida(){ const g=$('guida'); if(!GUIDA.length){ g.hidden=true; re
 function guidaDopo(fine){ if(!GUIDA.length) return; setTimeout(()=>{ mostraGuida(); const t=guidaT(); if(t!==null && !fine) setTimeout(()=>{ if(sel===null) select(t) }, 900) }, Math.max(1300, fineVoli-performance.now()+200)) }
 if(GUIDA.length){ intro=function(){ guidaVia = GUIDA.some(p=>isSolved(p.wi)); mostraGuida(); if(guidaVia && guidaT()!==null) setTimeout(()=>select(guidaT()),600) } }
 else $('guida').hidden=true;
-REG.torre(window.TORRE_N, typeof corrente!=='undefined'&&PARTITE.length>1?corrente+1:'', PARTITA.titolo, {punti:punti(),parole_scritte:st.scritte,tentativi_vuoti:st.vuoti,aiuti_usati:hintsTot(),esito:st.done?'gia_finita':(st.solved.length?'ripresa':'nuova')});
 if(st.done && words.every((_,i)=>isSolved(i))) msg('Torre già completata.', 'Ricomincia dal menu ··· per rigiocarla.'); else intro();
 }
 
 on($('suono'),'click', () => { suonoOn=!suonoOn; try{localStorage.setItem('torre-suono',suonoOn?'si':'no')}catch(e){} $('suono').textContent=suonoOn?'Suono sì':'Suono no'; suona('parola') });
 on($('menuB'),'click', () => { const m=$('menu'); m.hidden=!m.hidden; $('menuB').setAttribute('aria-expanded', !m.hidden) });
 document.addEventListener('click', e => { if(!$('menu').hidden && !e.target.closest('#menu,#menuB')){ $('menu').hidden=true; $('menuB').setAttribute('aria-expanded','false') } });
-
-{ const ov=$('codOv'), inp=$('codIn'), err=$('codErr'), ANNI={elementare:5,media:8,qualifica:11,diploma:13,laurea_triennale:16,laurea_magistrale:18,post_laurea:21};
-  const passo=n=>{ ['pp0','pp1'].forEach((id,i)=>$(id).classList.toggle('on',i===n)); ov.classList.add('on'); if(n===1) setTimeout(()=>inp.focus(),50) };
-  const aggB=()=>{ $('codB').textContent = REG.attivo() ? 'Codice studio: '+REG.codice() : 'Codice studio' };
-  const y=new Date().getFullYear(); $('qAnno').innerHTML+=Array.from({length:y-10-1920+1},(_,i)=>`<option>${y-10-i}</option>`).join('');
-  if(window.TORRE_INFORMATIVA) $('consL').href=window.TORRE_INFORMATIVA; else $('consL').hidden=true;
-  const risposte={}, qErr=$('qErr');
-  ov.querySelectorAll('.chs').forEach(g=>g.addEventListener('click',e=>{ const b=e.target.closest('.ch'); if(!b) return; g.querySelectorAll('.ch').forEach(x=>x.classList.toggle('on',x===b)); risposte[g.dataset.q]=b.dataset.v; qErr.textContent='' }));
-  on($('qAnno'),'change',()=>{ qErr.textContent='' }); on($('consCk'),'change',()=>{ qErr.textContent='' });
-  on($('qOk'),'click',async()=>{ const anno=$('qAnno').value;
-    if(!anno || ['sesso','titolo_studio','social_ore','uso_ia'].some(k=>!risposte[k])){ qErr.textContent='Manca ancora qualche risposta.'; return }
-    if(!$('consCk').checked){ qErr.textContent='Per iniziare serve la spunta sul consenso.'; return }
-    const prof={anno_nascita:+anno, sesso:risposte.sesso, titolo_studio:risposte.titolo_studio, anni_scolarita:ANNI[risposte.titolo_studio], social_ore:risposte.social_ore, uso_ia:risposte.uso_ia, lingua_madre_it:$('madreCk').checked?1:0};
-    if(new Date().getFullYear()-(+anno)<18){ REG.salvaProfilo(Object.assign(prof,{minorenne:1})); ov.classList.remove('on'); setTimeout(()=>location.reload(),300); return }   // sotto i 18 anni si gioca ma non si invia nulla (protocollo CE)
-    if(!REG.attivo()){ $('qOk').disabled=true; qErr.textContent='Un momento…'; const c=await REG.chiediCodice(); $('qOk').disabled=false;
-      if(!c){ qErr.textContent='Serve la connessione a internet: controlla e riprova.'; return } }
-    REG.salvaProfilo(prof);
-    ov.classList.remove('on'); setTimeout(()=>location.reload(), 300) });
-  on($('codOk'),'click',async()=>{ if(!REG.nuovoCodice(inp.value)){ err.textContent='Il codice è fatto di 4 cifre e una lettera, per esempio 0001A.'; return }
-    err.textContent='Un momento…'; await REG.recupera(); err.textContent=''; location.reload() });
-  on(inp,'keydown',e=>{ if(e.key==='Enter') $('codOk').click() });
-  on($('codNo'),'click',()=>{ if(REG.profilo()) ov.classList.remove('on'); else passo(0) });
-  on($('codB'),'click',()=>{ $('menu').hidden=true; inp.value=''; err.textContent=''; $('codV').textContent=REG.codice(); $('codV').hidden=$('codSpiega').hidden=!REG.codice(); $('codCambia').open=!REG.codice(); passo(1) });
-  // il codice è una scritta piccola in fondo al menu (Elias 26 dic), non un pulsante in evidenza
-  $('menu').appendChild($('codB')); $('codB').className='codtxt';
-  // «Ricomincia questa torre» solo a torre finita: niente ripartenze a metà che cancellano gli errori (Elias 26 dic)
-  $('menuB').addEventListener('click',()=>{ $('reset').hidden=!REG.finita() });   // addEventListener: on() sostituirebbe il gestore del gioco
-  $('reset').addEventListener('click',()=>REG.ricomincia());
-  on($('vaiP'),'click',()=>{ location.href=window.TORRE_PROSSIMA });
-  aggB(); if(!REG.profilo()) passo(0); }
 // una torre alla volta: quando la finisci passi alla successiva
 let corrente=0;
 function apri(n){ corrente=Math.max(0,Math.min(PARTITE.length-1,n)); try{ localStorage.setItem('torre-gradino-corrente',corrente) }catch(e){}

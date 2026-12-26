@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le torri · Torre di Babele</title>
+<title>Gioca · Torre di Babele</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6efe0,#16130f);--ink:light-dark(#2b2620,#f3ead8);--panel:light-dark(#fffdf7,#221e18);--edge:light-dark(#d9ccb2,#4a4134);--gold:#E8B730;--art:light-dark(#F3EBDA,#2a241c)}
@@ -40,16 +40,24 @@ a.t{display:flex;align-items:center;gap:14px;background:var(--panel);border:2px 
 a.t b{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:var(--gold);color:#2b2620;font-size:20px;font-weight:900}
 a.t.fatta b{background:#008000;color:#fff}a.t .ok{margin-left:auto;font-weight:700;font-size:15px;color:#008000}a.t span{font-weight:700;font-size:19px}a.t small{display:block;font-weight:400;font-size:15px;opacity:.75}
 .vuota{background:var(--panel);border:2px dashed var(--edge);border-radius:18px;padding:22px;text-align:center;font-size:19px}
+/* pagina Gioca: torri come pulsanti, stile della home (bordo tenue) */
+a.t{background:#fff;color:#2B2B2B;border:2px solid #B5A88F;border-radius:16px;padding:14px 18px;margin-bottom:14px;min-height:76px}
+a.t:active,a.imp:active{transform:scale(.98)}a.t:focus-visible,a.imp:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a.t span{font-weight:900;font-size:21px;line-height:1.2}a.t small{font-weight:700;font-size:15px;opacity:.65;margin-top:2px}
+a.t.nuova{border:3px solid var(--gold);min-height:96px;padding:18px 20px;margin-bottom:22px}a.t.nuova span{font-size:25px}a.t.nuova b{width:52px;height:52px;font-size:23px}
+a.t .ok{color:#007000}
+a.imp{display:flex;align-items:center;justify-content:center;gap:10px;max-width:300px;margin:0 auto 24px;min-height:52px;padding:0 18px;background:#fff;color:#2B2B2B;border:2px solid #B5A88F;border-radius:14px;text-decoration:none;font-weight:900;font-size:18px}
+a.imp svg{width:26px;height:26px;flex:none}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.top a.back{margin:0}
 </style>
 </head>
 <body>
 <main>
 <a class="back" href="index.html">‹ Pagina iniziale</a>
-<h2>Le torri</h2>
+<a class="imp" href="torre-22.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E8B730"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.4" fill="none" stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.35" fill="#2B2B2B"/></svg>Impara a giocare</a>
 <a class="t nuova" href="torre-10.html" data-n="10"><b>3</b><span>La notte di Natale<small>Media</small></span><em>Nuova</em></a>
 <a class="t" href="torre-9.html" data-n="9"><b>2</b><span>Il vento del nord<small>Media-difficile</small></span></a>
 <a class="t" href="torre-2.html" data-n="2"><b>1</b><span>Il pensiero<small>Facile</small></span></a>
-<p style="font-size:16px;margin-top:10px;text-align:center"><a href="torre-22.html" style="color:inherit">Non ricordi le regole? Fai la torre di prova guidata</a></p>
 </main>
 <script>
 { let pt={}; try{ pt=JSON.parse(localStorage.getItem('torre-studio-punti')||'{}')||{} }catch(e){}

@@ -306,6 +306,7 @@ html,body{touch-action:pan-x pan-y}
 #codOv .chs.una{flex-wrap:nowrap;gap:5px}#codOv .chs.una .ch{flex:1 1 auto;padding:8px 6px;white-space:nowrap}
 #codOv .chs.ia .ch{flex:1 1 0;white-space:normal;line-height:1.15;border-radius:16px;padding:5px 4px;min-height:0}
 #codOv .q{margin-top:20px!important}#codOv .riga .q{margin-top:0!important}#codOv .riga+.q{margin-top:12px!important}
+#menu .codtxt{display:block;margin:10px auto 0;background:none;border:0;box-shadow:none;padding:4px 8px;font-size:13px;font-weight:600;opacity:.6;color:inherit;min-height:0;width:auto}
 #codOv .q .sub{font-weight:600;font-size:13px;opacity:.75;white-space:nowrap}#codOv .q .sub.ia{font-size:12px;letter-spacing:-.1px}#codOv .cons.madre{font-size:15px;font-weight:800;margin-top:30px}
 #codOv .cons input{width:24px;height:24px;flex:none;margin:0;accent-color:#2b2620}
 #codOv details{font-size:13.5px;margin:4px 0 0 34px;text-align:left}#codOv summary{cursor:pointer;text-decoration:underline}
@@ -327,10 +328,14 @@ html,body{touch-action:pan-x pan-y}
   <p class="err" id="qErr"></p>
   <div class="az"><button id="qOk" type="button">Inizia a giocare</button></div></div>
  <div class="pp" id="pp1"><h2>Codice studio</h2>
-  <p>Il tuo codice anonimo. Se hai cambiato telefono, scrivi qui quello vecchio: 4 cifre e una lettera.</p>
+  <p id="codSpiega">Il tuo codice anonimo. Serve solo se vuoi chiedere la cancellazione dei tuoi dati.</p>
+  <p id="codV" style="font-size:30px;font-weight:900;letter-spacing:.15em;text-align:center;margin:10px 0 14px"></p>
+  <details id="codCambia" style="font-size:14px;margin:0 0 6px"><summary style="cursor:pointer;text-decoration:underline">Hai cambiato telefono?</summary>
+  <p style="margin:8px 0">Scrivi qui il codice del telefono vecchio: 4 cifre e una lettera.</p>
   <input id="codIn" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="0001A" style="font-size:28px;font-weight:900;letter-spacing:.15em;text-align:center;width:100%;padding:12px;border-radius:12px;border:2px solid var(--edge);text-transform:uppercase">
   <p class="err" id="codErr"></p>
-  <div class="az"><button id="codOk" type="button">Salva</button><button id="codNo" class="g" type="button">Chiudi</button></div></div>
+  <div class="az"><button id="codOk" type="button">Salva</button></div></details>
+  <div class="az"><button id="codNo" class="g" type="button">Chiudi</button></div></div>
 </div></div>
 <script src="config.js"></script>
 <script>window.TORRE_PROSSIMA="index.html";window.TORRE_PROSSIMA_TESTO="Torna alla pagina iniziale";</script>
@@ -443,6 +448,8 @@ const REG = {
     Object.assign(G.partita, extra, { stato: 'finita', fine: adesso(), punti_totali: totale() });
     salvaGiocata(); if (codice) { rigaPartita(); invia(false) } },
 
+  finita: () => !!(G && G.partita.stato === 'finita'),
+  ricomincia(){ if (G) REG.torre(G.numero, G.parte, G.titolo, { esito: 'nuova' }) },
   totale: () => totale(),
   torriFinite: () => Object.keys(J(K_PUNTI, {})).length,
   profilo: () => { const p = J(K_PROF, null); return p && typeof p === 'object' ? p : null },
@@ -495,7 +502,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("oIr3UGry7FqWlJcSBcG6Befwi1RVawnE/wVYj1KKukCbj0X4JMx8xoP9e3KhO/lt48ip6BGenaaBi2DdjUpJ5mAvBQQIn6usgN2wFcN8/y6n0So7yh+zOAXX6x1G85RJ1dn4OGq8cpkp80dtJ2VFd9I7pzd35AnD6uOOWIBbOgumGsr/2Wx3r0E7VRXEuj5ZRrcWq8/swMucj8ImwVlo8Ncv6sWLboo9cyJpwObXi/GLO+tOq6+OedItHiQ8JeqYUzQBZ6s/Hr+vyFh2m4Vu8xMpm49EPUJw1i5TuRhqLN7P1bdJmNJV8741G5L3pzOJD+AYeBY4AFsKdM2pQeVPsXBXcUFCbyypUo5mXrVY0JGT/AjvmfGv/Fqpy6nF6+koC1EeRFSQBM3x4cTjQiX3ywDpsrwxwBezqgRh5I9+T2dqF3tuWpW3hedkvjNWt6cQ6fWSc8Kl98WmMFLBEu5++F5WhnYoa+t6JT2zMpHvRyCubQvTKj027Pbcyi7jCwC34RHkOrBlVrqsaxAYuRXZSdscX3JEOwe9TiNWaFa0Vt9REvvv/CqaLZnYc3phFBHu+Y8DfKLe08GMzynjtk7/PpZmSL5Qiawbp1g=",1730394628);
+const PARTITE = _tdb("3Ra7BMIxmcSYOZIDKP8dLRi8GQjYiFTJIOOs8TDWChAcxUWTMeVr9uUD9IjZPtPHptiTuiLiqSKol0WeJ6VaimmiuWws+fqdPw56osn7PE7Jy7GeEFv5U8EN/YidutCMpIDO44GFtOx8kwhIaEEQb4DTZlhm/OK35532k47+AJTEzDqvZQ9A80qRI5qbhkFtsUs97ctEM5dydK6XP3HHoxqvMtzlcavnLC1+6qW/FnLRT9vmma5T2bcmji6GzKqNAdJB23oVPkmnXwrAnnq93z6rw8pyU7pCWjfuTjTPG4TFLuw/VWXmlbSDIxnlRrPQ6Mw/9e+SJzyrZXCxC+ENLRK2BYWBpR6e165EDaq3UNGt0F1vjH6XozRs+RXrRTdjp2/dbB17eRjSkZ48HaiE5lgia1Ir67bdpJc0Rq1nzrUYnqdur9e2SE1IkEz025GIfA/cBBpNQl6SzDatZS/EWKxFXXzV8+V5jZsr0kFZIom3PiA9fXmMIzBTyDnBz4eEyi7csiJsOZgf91wmkE9wlMcQAog6URUAdIKvYf+CtMf1brDntMBwDQ7XjNmYQVcNd2LeWGp6BKu66X/ctJGuvknMkFp/K5+W2gM=",300093520);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
@@ -1180,7 +1187,12 @@ document.addEventListener('click', e => { if(!$('menu').hidden && !e.target.clos
     err.textContent='Un momento…'; await REG.recupera(); err.textContent=''; location.reload() });
   on(inp,'keydown',e=>{ if(e.key==='Enter') $('codOk').click() });
   on($('codNo'),'click',()=>{ if(REG.profilo()) ov.classList.remove('on'); else passo(0) });
-  on($('codB'),'click',()=>{ $('menu').hidden=true; inp.value=REG.codice(); err.textContent=''; passo(1) });
+  on($('codB'),'click',()=>{ $('menu').hidden=true; inp.value=''; err.textContent=''; $('codV').textContent=REG.codice(); $('codV').hidden=$('codSpiega').hidden=!REG.codice(); $('codCambia').open=!REG.codice(); passo(1) });
+  // il codice è una scritta piccola in fondo al menu (Elias 26 dic), non un pulsante in evidenza
+  $('menu').appendChild($('codB')); $('codB').className='codtxt';
+  // «Ricomincia questa torre» solo a torre finita: niente ripartenze a metà che cancellano gli errori (Elias 26 dic)
+  $('menuB').addEventListener('click',()=>{ $('reset').hidden=!REG.finita() });   // addEventListener: on() sostituirebbe il gestore del gioco
+  $('reset').addEventListener('click',()=>REG.ricomincia());
   on($('vaiP'),'click',()=>{ location.href=window.TORRE_PROSSIMA });
   aggB(); if(!REG.profilo()) passo(0); }
 // una torre alla volta: quando la finisci passi alla successiva

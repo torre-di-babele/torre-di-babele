@@ -349,13 +349,19 @@ function scroscio(dur){ if(!suonoOn) return; try{ AC=AC||new (window.AudioContex
   s2.connect(b).connect(g2).connect(AC.destination); s2.start(t+dl,Math.random()*.3); s2.stop(t+dl+.1) } }catch(e){} }
 // tonfi di mattone fitti e sovrapposti, volume e tono che cambiano: scorrono senza pause
 function suonaPosa(v){ if(!suonoOn) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); posa(false,v) }catch(e){} }
+// tasto: toc di legnetto (D1, Elias 26 dic), risonanze smorzate calcolate una volta sola
+let TOC=null; function legnetto(){ if(!TOC){ const sr=AC.sampleRate, n=Math.floor(sr*.06), b=AC.createBuffer(1,n,sr), d=b.getChannelData(0); let m=0;
+ for(let i=0;i<n;i++){ const t=i/sr; let s=Math.sin(6.2832*780*t)*Math.exp(-t/.0055)+.08*Math.sin(6.2832*1550*t)*Math.exp(-t/.0055)+Math.sin(6.2832*175*t)*Math.exp(-t/.008);
+  if(i<sr*.003) s+=.05*(Math.random()*2-1)*(1-i/(sr*.003)); s*=Math.min(1,i/(sr*.0004)); d[i]=s; m=Math.max(m,Math.abs(s)) }
+ for(let i=0;i<n;i++) d[i]/=m; TOC=b }
+ const s=AC.createBufferSource(), g=AC.createGain(); s.buffer=TOC; s.playbackRate.value=.96+Math.random()*.08; g.gain.value=.6; s.connect(g).connect(AC.destination); s.start() }
 function suona(tipo){ if(!suonoOn) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); if(tipo!=='approva') setTimeout(preparaApprova, 400);
  if(tipo==='parola'){ nota(660,0,.2,.08); nota(990,.09,.3,.06) }
  else if(tipo==='posa'||tipo==='posaF') posa(tipo==='posaF')
  else if(tipo==='posaL') posa(false,.45)
  else if(tipo==='blocco'){ nota(110,0,.25,.18,'triangle'); nota(82,0,.3,.12) }
  else if(tipo==='scegli'){ nota(523,0,.12,.07,'triangle'); nota(784,.06,.16,.05,'triangle') }
- else if(tipo==='tasto'){ nota(1046,0,.04,.025,'square') }
+ else if(tipo==='tasto'){ legnetto() }
  else if(tipo==='vola'){ nota(1320,0,.1,.03); nota(1760,.08,.12,.02) }
  else if(tipo==='cade'){ [700,520,380,260].forEach((f,i)=>nota(f,i*.12,.18,.06,'triangle')); nota(90,.55,.3,.12) }
  else if(tipo==='approva'){ if(APPROVA){ const src=AC.createBufferSource(); src.buffer=APPROVA; src.connect(AC.destination); src.start() } else { approvaDalVivo(); preparaApprova() } }

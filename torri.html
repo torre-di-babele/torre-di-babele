@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gioca · Torre di Babele</title>
-<script src="apri-browser.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6efe0,#16130f);--ink:light-dark(#2b2620,#f3ead8);--panel:light-dark(#fffdf7,#221e18);--edge:light-dark(#d9ccb2,#4a4134);--gold:#E8B730;--art:light-dark(#F3EBDA,#2a241c)}
@@ -59,7 +58,11 @@ a.imp svg{width:26px;height:26px;flex:none}
 <main>
 <div class="top"><a class="back" href="index.html">‹ Pagina iniziale</a><span class="tot" id="tot"></span></div>
 <a class="imp" href="torre-22.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E8B730"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.4" fill="none" stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.35" fill="#2B2B2B"/></svg>Impara a giocare</a>
-<a class="t nuova" href="torre-12.html" data-n="12" data-max="16"><b>6</b><span><i class="tit" style="font-style:normal">Un contrabbasso in soffitta</i><small>16 punti</small></span><em>Nuova</em></a>
+<a class="t nuova" href="torre-12.html" data-n="12" data-max="16"><b>10</b><span><i class="tit" style="font-style:normal">Un contrabbasso in soffitta</i><small>16 punti</small></span><em>Nuova</em></a>
+<a class="t" href="torre-15.html" data-n="15" data-max="31"><b>9</b><span>Il vecchio marinaio<small>31 punti</small></span></a>
+<a class="t" href="torre-13.html" data-n="13" data-max="18"><b>8</b><span>Una matita spezzata<small>18 punti</small></span></a>
+<a class="t" href="torre-11.html" data-n="11" data-max="17"><b>7</b><span>Dentro ogni parola<small>17 punti</small></span></a>
+<a class="t" href="torre-5.html" data-n="5" data-max="12"><b>6</b><span>Amor senza onesto cuore<small>12 punti</small></span></a>
 <a class="t" href="torre-20.html" data-n="20" data-max="14"><b>5</b><span>Cena leggera<small>14 punti</small></span></a>
 <a class="t" href="torre-18.html" data-n="18" data-max="19"><b>4</b><span>Dopotutto<small>19 punti</small></span></a>
 <a class="t" href="torre-10.html" data-n="10" data-max="12"><b>3</b><span>La notte di Natale<small>12 punti</small></span></a>
@@ -74,7 +77,5 @@ a.imp svg{width:26px;height:26px;flex:none}
   const fit=()=>document.querySelectorAll('a.t.nuova .tit').forEach(e=>{ let f=25; e.style.fontSize=''; while(e.scrollWidth>e.clientWidth && f>16){ f--; e.style.fontSize=f+'px' } }); fit(); addEventListener('load',fit); addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(fit);
   const t=document.getElementById('tot'); if(t){ let tot=0,k=0; document.querySelectorAll('a.t[data-n]').forEach(a=>{ const v=pt[a.dataset.n]; if(v!=null){tot+=+v||0;k++} }); t.innerHTML='I tuoi punti: '+tot+' <small>· '+k+(k==1?' torre':' torri')+'</small>' } }
 </script>
-<script src="config.js"></script>
-<script src="progressi.js"></script>
 </body>
 </html>

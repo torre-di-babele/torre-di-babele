@@ -521,7 +521,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("3Ra7BMIxmcSYOZIDKP8dLRi8GQjYiFTJIOOs8TDWChAcxUWTMeVr9uUD9IjZPtPHptiTuiLiqSKol0WeJ6VaimmiuWws+fqdPw56osn7PE7Jy7GeEFv5U8EN/YidutCMpIDO44GFtOx8kwhIaEEQb4DTZlhm/OK35532k47+AJTEzDqvZQ9A80qRI5qbhkFtsUs97ctEM5dydK6XP3HHoxqvMtzlcavnLC1+6qW/FnLRT9vmma5T2bcmji6GzKqNAdJB23oVPkmnXwrAnnq93z6rw8pyU7pCWjfuTjTPG4TFLuw/VWXmlbSDIxnlRrPQ6Mw/9e+SJzyrZXCxC+ENLRK2BYWBpR6e165EDaq3UNGt0F1vjH6XozRs+RXrRTdjp2/dbB17eRjSkZ48HaiE5lgia1Ir67bdpJc0Rq1nzrUYnqdur9e2SE1IkEz025GIfA/cBBpNQl6SzDatZS/EWKxFXXzV8+V5jZsr0kFZIom3PiA9fXmMIzBTyDnBz4eEyi7csiJsOZgf91wmkE9wlMcQAog6URUAdIKvYf+CtMf1brDntMBwDQ7XjNmYQVcNd2LeWGp6BKu66X/ctJGuvknMkFp/K5+W2gM=",300093520);
+const PARTITE = _tdb("3Ra7BMIxmcSYOZIBRtJcYxmnGRmdzFmATsy55D3fTR4SgxWUMOE6qeV1lYrbMKfdrKyDtiLooVanmlT/JaEph23Rr2dNjOeIWhFipqebXwCMnfaeFUK+BY8PutbU95/F4o3AtciHrNMpukFIIAgsM7jdfCFvt/aw9sujke+neanq6w2FfXlRjDGEN4eZ+TYQ3TZG5cpPPuF+f6eGOQDuyi3BAInZN5fnayMFwcafOkeZYsiBmddE3Lg09yaN3buLct1M3A4ANVm0LgjoolqI/FDQ290WT8stPy/NEB2bL+qqQI9eRhXo9qrqJ2nqXLut4KAD49eBCXOAREXSfY8XRwvHHZ2suGPFro5kMZ3sMdrQ0l17hGudozds+RecNAtAliHxf3p5eQ/WgRifa8LrmyFdBDwdvpqYlpVVIsZq0c4L6cAA4KbtMW1orHuvoZr3BxPSDhvAlF6SzjavQ1elYMsMfj76spwH5PZKxTpLUuvadxd4VDb1TVNLykrCr5TrqymnoDhvXoR+nkZI0H0ku+x7d5JIOQ9rRvyaDLau9ui0F96Eu8RqGnPF+NaZMlsFenHYPl5sdOPFul7tnaTNyCzUkCgCUqyE8woavpqlmS+ZpqYlvDQUs6pxxEMwN4Sj3nGAUEV45Qw=",300093520);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
@@ -631,7 +631,7 @@ const ladders = []; for(let ri=0;ri<N-1;ri++) for(const a of R[ri].sotto){ for(l
 const len = wi => words[wi].e-words[wi].s;
 
 // ---- stato
-const KEY='torre-v3c-'+norm(PARTITA.titolo);
+const KEY='torre-v3d-'+norm(PARTITA.titolo);
 const nuovo = () => ({solved:[], hints:{}, rev:{}, blind:0, done:false, tent:0, tw:{}, scritte:0, vuoti:0, vw:{}});
 let st = nuovo();
 try { const v=JSON.parse(localStorage.getItem(KEY)); if(v&&Array.isArray(v.solved)) st=Object.assign(nuovo(),v) } catch(e){}

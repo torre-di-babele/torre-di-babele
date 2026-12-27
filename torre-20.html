@@ -360,10 +360,10 @@ html,body{touch-action:pan-x pan-y}
   <div class="az"><button id="qOk" type="button">Inizia a giocare</button></div></div>
  <div class="pp" id="pp1"><h2>Codice studio</h2>
   <p id="codSpiega">Il tuo codice anonimo. Serve solo se vuoi chiedere la cancellazione dei tuoi dati.</p>
-  <p id="codV" style="font-size:30px;font-weight:900;letter-spacing:.15em;text-align:center;margin:10px 0 14px"></p>
+  <p id="codV" style="font-size:24px;font-weight:900;letter-spacing:.15em;text-align:center;margin:10px 0 14px"></p>
   <details id="codCambia" style="font-size:14px;margin:0 0 6px"><summary style="cursor:pointer;text-decoration:underline">Hai cambiato telefono?</summary>
-  <p style="margin:8px 0">Scrivi qui il codice del telefono vecchio: 4 cifre e una lettera.</p>
-  <input id="codIn" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="0001A" style="font-size:28px;font-weight:900;letter-spacing:.15em;text-align:center;width:100%;padding:12px;border-radius:12px;border:2px solid var(--edge);text-transform:uppercase">
+  <p style="margin:8px 0">Scrivi qui il codice del telefono vecchio (lo trovi nel suo menu ···).</p>
+  <input id="codIn" maxlength="13" autocomplete="off" autocapitalize="characters" placeholder="0001A-K7M4PX" style="font-size:22px;font-weight:900;letter-spacing:.15em;text-align:center;width:100%;padding:12px;border-radius:12px;border:2px solid var(--edge);text-transform:uppercase">
   <p class="err" id="codErr"></p>
   <div class="az"><button id="codOk" type="button">Salva</button></div></details>
   <div class="az"><button id="codNo" class="g" type="button">Chiudi</button></div></div>
@@ -383,7 +383,9 @@ const ENDPOINT = window.TORRE_ENDPOINT || '';
 const K_COD = 'torre-studio-codice', K_PROF = 'torre-studio-profilo', K_PUNTI = 'torre-studio-punti',
       K_CODA = 'torre-studio-coda2', K_GIOC = 'torre-studio-giocate';
 const CONSENSO_VERSIONE = window.TORRE_CONSENSO || 'bozza-1';
-const RE_COD = /^\d{4}[A-Z]$/;
+// codice = numero progressivo + lettera della tornata + parte casuale (0001A-K7M4PX, Elias 27 dic); i vecchi codici corti valgono ancora
+const RE_COD = /^\d{4}[A-Z](?:-[2-9A-HJKMNP-Z]{6})?$/;
+const normCod = c => { c = String(c || '').toUpperCase().replace(/[\s-]/g, ''); return /^\d{4}[A-Z][2-9A-Z]{6}$/.test(c) ? c.slice(0, 5) + '-' + c.slice(5) : c };
 const ls = { get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} } };
 const J = (k, d) => { try { return JSON.parse(ls.get(k) || 'null') ?? d } catch(e) { return d } };
 const now = () => performance.now();
@@ -394,7 +396,7 @@ const adesso = () => { const d = new Date(), z = n => String(n).padStart(2,'0');
 // fase dello studio (config.js): se cambia (es. da «prova» allo studio vero) il telefono dimentica codice, profilo e punteggi della fase precedente
 const STUDIO = window.TORRE_STUDIO || '';
 if ((ls.get('torre-studio-fase') || '') !== STUDIO) { [K_COD, K_PROF, K_PUNTI, K_CODA, K_GIOC].forEach(k => ls.set(k, '')); ls.set('torre-studio-fase', STUDIO) }
-function codiceDaLink(){ const m = location.search.match(/[?&](?:p|codice)=(\d{4}[A-Za-z])/); return m ? m[1].toUpperCase() : null }
+function codiceDaLink(){ const m = location.search.match(/[?&](?:p|codice)=(\d{4}[A-Za-z](?:-?[2-9A-Za-z]{6})?)(?![\w-])/); return m ? normCod(m[1]) : null }
 let codice = codiceDaLink() || ls.get(K_COD) || '';
 if (!RE_COD.test(codice)) codice = '';
 if (codice) ls.set(K_COD, codice);
@@ -427,7 +429,7 @@ function item(wi, info){
   }
   return it;
 }
-const base = () => ({ codice, tornata: codice.slice(4), torre: G.numero, torre_parte: G.parte, titolo: G.titolo, giocata: G.gid, dispositivo });
+const base = () => ({ codice, tornata: codice.charAt(4), torre: G.numero, torre_parte: G.parte, titolo: G.titolo, giocata: G.gid, dispositivo });
 function rigaItem(wi){ const it = G.item[wi];
   const r = Object.assign({}, it, { risposte: it.risposte.join('|'), esiti: it.esiti.join('|'), visibili: it.visibili.join('|'),
     latenze: it.latenze.join('|'), durate: it.durate.join('|'), tempi_tasti: it.tempi_tasti.join('|') });
@@ -437,7 +439,7 @@ function rigaPartita(){ tick(); metti('Partite', `${codice}|${G.key}|${G.gid}`, 
 const REG = {
   attivo: () => !!codice,
   codice: () => codice,
-  impostaCodice(c){ c = String(c||'').trim().toUpperCase(); if (!RE_COD.test(c)) return false; codice = c; ls.set(K_COD, c); return true },
+  impostaCodice(c){ c = normCod(c); if (!RE_COD.test(c)) return false; codice = c; ls.set(K_COD, c); return true },
   nuovoCodice(c){ const vecchio = codice; if (!REG.impostaCodice(c)) return false; if (vecchio && vecchio !== codice) { ls.set(K_PROF, ''); ls.set(K_PUNTI, '{}'); ls.set(K_GIOC, '{}') } return true },
   esci(){ codice = ''; ls.set(K_COD, '') },
 
@@ -489,7 +491,7 @@ const REG = {
     const d = adesso(); metti('Partecipanti', codice, Object.assign({ codice, data: d.slice(0,10), ora: d.slice(11), dispositivo }, p)); invia(false) },
   consensoVersione: CONSENSO_VERSIONE,
   async chiediCodice(){
-    if (!ENDPOINT) { const c = String(Math.floor(Math.random() * 9000) + 1000) + 'Z'; REG.nuovoCodice(c); return c }
+    if (!ENDPOINT) { const c = String(Math.floor(Math.random() * 9000) + 1000) + 'Z-' + Array.from({length: 6}, () => '23456789ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random() * 31)]).join(''); REG.nuovoCodice(c); return c }
     try { const r = await fetch(ENDPOINT + '?nuovo=1'); const j = await r.json(); if (j && j.ok && REG.nuovoCodice(j.codice)) return j.codice } catch(e) {}
     return null },
   async recupera(){ if (!ENDPOINT || !codice) return null;
@@ -533,7 +535,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("zC+o8vVKTch9RGCtATJUtrl3gEXFFwjHfWzcnPgtlULBDOiK4p+JPGTnCbH6tHvs/gQTcmIEN2OPmEbt+4RWWaam5lttTF6kD+ktx1hawXwRnqB0lnGRPjsk/3YfCICc7yOY4ICEI25xXFpNJg4//XAOrm+y614mlmSUzjm0SGPDWpBH+PPL7/uerBCVUdaLM4gnFl5OgFktB/0x+zUwuOncsMhI6DoyBdMDgLqEB4mMK3wr9RIaZzQYNLa9HbQL4z5QVoPaFhuNccC6m6Ez1wxmeWlq3yG7XZqom1/DRMmn+SDx4C621h/4rSJB9vvlJjlQvI2ivRYEVFzQrlDZTsZq4ptLt6K85l9utROEPaYrou/Tn9weaA341clhGHR/t9N+S44r7T70DcDVAtlhkTUeGDYwpCvjNsbQIUGVargfJWMEFhrgAkYLWWVv+C1h/L2tfleobAYK1PHlyUB8VsaKfdzy4DpHce1EQe1/mjKuaK4n3W8X8YFRTHT9AnP7cS6aP8zsJF/14RwQbk4Y3MNDHoaC6sFR+G6VUAjAZ77ca2hAs7nBGD2DpDW8B6WEedHToFlWGuWM/MEsw2GZR/qfjRViLe0AYoNGcyyl8u6vjdgcLz9HM+HPsm6RmJrZgc37VaCYkJHpqbmPOKZPLPFuVbj7ZdkEhcSqnGBUrEGTl9A0dQ9ocxaYKXK/19rs5jkQCEGls4qLI00FXSE4j/X27bCOD6noj2DxVtqoD8p8rjQt6ZFwi2Uo/G767hpO/aslg0bIujrAZMDYiDd998Kec8AVvz8XkoyXeqP8vpOgty0cJvA09g4AKLjvlIjDxv3JFypJwiR6iHxrhbR8T2NtAux1IHRGVzGbfDTk/lEOwXy//wNlOmFms/hCzHO0il5y0EwEisDI6o6uU/R9YmQa9JYum7wVjUGiqT6un+nwB9c7/f4OXVb6uz1jYaNrsOTxzeTofoNnHhn41m1ketigt+l42y5FixoiXFLEfBxxh/m9PiNktQpQocBu9I/8GI87JsAYhecC1XIoosAvPsH6DKtJuGjbcuYiiyGoZWoBswpognS0UYJCu68D8mA4FAwFYNPr24piD3zqzWW1ttIJA8cE6il5JohFc0cYpBLckt9EEB5VSKqSdKTgFm/u3dRQVgAlvy/rtUUvkBpW1Lm10dEQBwQv7IB5AlOdzl4dzd05TY5bUMhsAPs1SnZaP9AhbnoifPE/WFdQH9gQikdz+nPYwEE+i7HUHSeM8echLQZmlm9rmzHjFA==",449175312);
+const PARTITE = _tdb("8q2xn+RuJ5tFMAyaaxmJzExvR7kM4vagnZDg/idf0ipaLnOVNsHTkntSX9zWj879hdTAoQxTDtTY5/gowCCRnm9Iz0lcmE7MEOvTPe9k8TOAdrYO0+MoFFoWaNBPR4xH5XlRnH1f+3IHVVuChW+d5NUvcj0gl/8iW2Kf61at/cXyLtxLrsuJuniQrnLeR2zQe8YYpGVNryTZSgR9HG30OGVTsjwSicUXonE69IIPbFWSX4tWR0da30zNyZ8W+7xMz36ZxK1glPFTjPldljqU4dOmgu5gIf1NFpPBfCqLaW332RaARIXHMXPJu6Z3En8590234n8U1kmoEk9Ypans677aT3W7fm2h0KqjN6WO4Y9DazdIVxAV8sEWz5jkYwcLW+Inx90XdO5RrD1ERDXpS+cgQ7FbfgkTdny/I0pypQBKhrgqw+aQFcJfEpPCqtD6rOnuWY2zkXV1bVwOf+DeAa+NxDaTTnHt42KN/K11WXcTLS/RpZAwXCdW1esXAKTT85Hya1pAv0DoqXEqhT+wEpjwkR3cqY0SMxr8dan5JIpfpvN/f8tLKlVqIOMmOwhQY/TTbcWA+zjjiLblu9XaOLzhfU4nH6tGayR6tIvG9BaFucI4Em+Bs7AY3fdDXBX0GvtA/QqCzjP9KVNYt9nty89zE/KkwAh9OHbm7bXSgQsAghAv1rK7rUqmEvdVN5AD0XJVKPo3w9GCIs26hxRpz1WCoxlPWAASH7wJ+KsIut3y+mYu0ej+5giSzWe6sXpo61cTO+ksW23xzSCjs+uXayFeR7q2N+NTY3sMfkao9jjfDPE20Hmrdy9qKVQ9KiSFkqYzmRUPuKr55vVy/vDHlh9Qnl+nMFBYP0531S/AEZ7rDErFp9AXQNrgzo1yF7ucBpYoLhKwRtD0DjwHR8WT5S6YNPN3dC3qP12JXWpr+KdZKb9TZ4DptIRcuzMXmkLUHQwoQBv8v+cwLBT13n41x6ne4FpBB3lxn9qrjX6ImtrHd9sPP2e6lSAhtA/JoHB/lSh/rkBpWfzIBbjn1mRuEI3jYs0yFhZDQG+oKMYXYAccS+7p7VNrgnV54cN/Oc4tW67+V9nvmIB44NlHYZWwIzLijQgOhm8XNye+NCvCawDBLgbAlaHDg4nPXUUoD63eFcDC8WQ2nlKlqJNhZdE9R3QuFEKeBgbIfA1zGH50uzGjvoxAezE7wS8ntKyeTP/OP8eUB3px85YcOGpvTPZyF95QC0Zg2yZDKLJ+MLH6Izmm+hSzU4MZeXgPHQ==",176336171);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
@@ -1300,7 +1302,7 @@ document.addEventListener('click', e => { if(!$('menu').hidden && !e.target.clos
       if(!c){ qErr.textContent='Serve la connessione a internet: controlla e riprova.'; return } }
     REG.salvaProfilo(prof);
     ov.classList.remove('on'); setTimeout(()=>location.reload(), 300) });
-  on($('codOk'),'click',async()=>{ if(!REG.nuovoCodice(inp.value)){ err.textContent='Il codice è fatto di 4 cifre e una lettera, per esempio 0001A.'; return }
+  on($('codOk'),'click',async()=>{ if(!REG.nuovoCodice(inp.value)){ err.textContent='Codice non valido: controlla di averlo scritto tutto, per esempio 0001A-K7M4PX.'; return }
     err.textContent='Un momento…'; await REG.recupera(); err.textContent=''; location.reload() });
   on(inp,'keydown',e=>{ if(e.key==='Enter') $('codOk').click() });
   on($('codNo'),'click',()=>{ if(REG.profilo()) ov.classList.remove('on'); else passo(0) });

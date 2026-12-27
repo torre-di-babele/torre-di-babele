@@ -1,7 +1,7 @@
 /* «Salva i miei progressi»: link personale (torri.html?codice=0007A) che riporta torri finite e punti su un altro telefono o browser.
    Nelle torri aggiunge il pulsante; nell'elenco delle torri legge il link e chiede conferma. */
 (function(){
-const $ = id => document.getElementById(id), RE = /^\d{4}[A-Z]$/;
+const $ = id => document.getElementById(id), RE = /^\d{4}[A-Z](?:-[2-9A-HJKMNP-Z]{6})?$/;
 const ls = { get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} } };
 const leggi = k => { try{ return JSON.parse(ls.get(k)||'{}')||{} }catch(e){ return {} } };
 const plur = (n,a,b) => n+' '+(n===1?a:b);
@@ -38,8 +38,8 @@ if (window.REG && $('over')) {
   return }
 
 // ---- nell'elenco: il link personale
-const m = location.search.match(/[?&]codice=(\d{4}[A-Za-z])(?:&|$)/); if (!m) return;
-const cod = m[1].toUpperCase(), pulisci = () => history.replaceState(null,'',location.pathname);
+const m = location.search.match(/[?&]codice=(\d{4}[A-Za-z](?:-?[2-9A-Za-z]{6})?)(?:&|$)/); if (!m) return;
+const cod = (c => /^\d{4}[A-Z][2-9A-Z]{6}$/.test(c) ? c.slice(0,5)+'-'+c.slice(5) : c)(m[1].toUpperCase().replace(/-/g,'')), pulisci = () => history.replaceState(null,'',location.pathname);
 // stesso codice già su questo telefono: nessuna domanda; se nel foglio ci sono torri finite altrove, si aggiungono da sole
 if ((ls.get('torre-studio-fase')||'')===(window.TORRE_STUDIO||'') && ls.get('torre-studio-codice')===cod) {
   pulisci();

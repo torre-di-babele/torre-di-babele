@@ -345,10 +345,10 @@ html,body{touch-action:pan-x pan-y}
   <div class="az"><button id="qOk" type="button">Inizia a giocare</button></div></div>
  <div class="pp" id="pp1"><h2>Codice studio</h2>
   <p id="codSpiega">Il tuo codice anonimo. Serve solo se vuoi chiedere la cancellazione dei tuoi dati.</p>
-  <p id="codV" style="font-size:30px;font-weight:900;letter-spacing:.15em;text-align:center;margin:10px 0 14px"></p>
+  <p id="codV" style="font-size:24px;font-weight:900;letter-spacing:.15em;text-align:center;margin:10px 0 14px"></p>
   <details id="codCambia" style="font-size:14px;margin:0 0 6px"><summary style="cursor:pointer;text-decoration:underline">Hai cambiato telefono?</summary>
-  <p style="margin:8px 0">Scrivi qui il codice del telefono vecchio: 4 cifre e una lettera.</p>
-  <input id="codIn" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="0001A" style="font-size:28px;font-weight:900;letter-spacing:.15em;text-align:center;width:100%;padding:12px;border-radius:12px;border:2px solid var(--edge);text-transform:uppercase">
+  <p style="margin:8px 0">Scrivi qui il codice del telefono vecchio (lo trovi nel suo menu ···).</p>
+  <input id="codIn" maxlength="13" autocomplete="off" autocapitalize="characters" placeholder="0001A-K7M4PX" style="font-size:22px;font-weight:900;letter-spacing:.15em;text-align:center;width:100%;padding:12px;border-radius:12px;border:2px solid var(--edge);text-transform:uppercase">
   <p class="err" id="codErr"></p>
   <div class="az"><button id="codOk" type="button">Salva</button></div></details>
   <div class="az"><button id="codNo" class="g" type="button">Chiudi</button></div></div>
@@ -368,7 +368,9 @@ const ENDPOINT = window.TORRE_ENDPOINT || '';
 const K_COD = 'torre-studio-codice', K_PROF = 'torre-studio-profilo', K_PUNTI = 'torre-studio-punti',
       K_CODA = 'torre-studio-coda2', K_GIOC = 'torre-studio-giocate';
 const CONSENSO_VERSIONE = window.TORRE_CONSENSO || 'bozza-1';
-const RE_COD = /^\d{4}[A-Z]$/;
+// codice = numero progressivo + lettera della tornata + parte casuale (0001A-K7M4PX, Elias 27 dic); i vecchi codici corti valgono ancora
+const RE_COD = /^\d{4}[A-Z](?:-[2-9A-HJKMNP-Z]{6})?$/;
+const normCod = c => { c = String(c || '').toUpperCase().replace(/[\s-]/g, ''); return /^\d{4}[A-Z][2-9A-Z]{6}$/.test(c) ? c.slice(0, 5) + '-' + c.slice(5) : c };
 const ls = { get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} } };
 const J = (k, d) => { try { return JSON.parse(ls.get(k) || 'null') ?? d } catch(e) { return d } };
 const now = () => performance.now();
@@ -379,7 +381,7 @@ const adesso = () => { const d = new Date(), z = n => String(n).padStart(2,'0');
 // fase dello studio (config.js): se cambia (es. da «prova» allo studio vero) il telefono dimentica codice, profilo e punteggi della fase precedente
 const STUDIO = window.TORRE_STUDIO || '';
 if ((ls.get('torre-studio-fase') || '') !== STUDIO) { [K_COD, K_PROF, K_PUNTI, K_CODA, K_GIOC].forEach(k => ls.set(k, '')); ls.set('torre-studio-fase', STUDIO) }
-function codiceDaLink(){ const m = location.search.match(/[?&](?:p|codice)=(\d{4}[A-Za-z])/); return m ? m[1].toUpperCase() : null }
+function codiceDaLink(){ const m = location.search.match(/[?&](?:p|codice)=(\d{4}[A-Za-z](?:-?[2-9A-Za-z]{6})?)(?![\w-])/); return m ? normCod(m[1]) : null }
 let codice = codiceDaLink() || ls.get(K_COD) || '';
 if (!RE_COD.test(codice)) codice = '';
 if (codice) ls.set(K_COD, codice);
@@ -412,7 +414,7 @@ function item(wi, info){
   }
   return it;
 }
-const base = () => ({ codice, tornata: codice.slice(4), torre: G.numero, torre_parte: G.parte, titolo: G.titolo, giocata: G.gid, dispositivo });
+const base = () => ({ codice, tornata: codice.charAt(4), torre: G.numero, torre_parte: G.parte, titolo: G.titolo, giocata: G.gid, dispositivo });
 function rigaItem(wi){ const it = G.item[wi];
   const r = Object.assign({}, it, { risposte: it.risposte.join('|'), esiti: it.esiti.join('|'), visibili: it.visibili.join('|'),
     latenze: it.latenze.join('|'), durate: it.durate.join('|'), tempi_tasti: it.tempi_tasti.join('|') });
@@ -422,7 +424,7 @@ function rigaPartita(){ tick(); metti('Partite', `${codice}|${G.key}|${G.gid}`, 
 const REG = {
   attivo: () => !!codice,
   codice: () => codice,
-  impostaCodice(c){ c = String(c||'').trim().toUpperCase(); if (!RE_COD.test(c)) return false; codice = c; ls.set(K_COD, c); return true },
+  impostaCodice(c){ c = normCod(c); if (!RE_COD.test(c)) return false; codice = c; ls.set(K_COD, c); return true },
   nuovoCodice(c){ const vecchio = codice; if (!REG.impostaCodice(c)) return false; if (vecchio && vecchio !== codice) { ls.set(K_PROF, ''); ls.set(K_PUNTI, '{}'); ls.set(K_GIOC, '{}') } return true },
   esci(){ codice = ''; ls.set(K_COD, '') },
 
@@ -474,7 +476,7 @@ const REG = {
     const d = adesso(); metti('Partecipanti', codice, Object.assign({ codice, data: d.slice(0,10), ora: d.slice(11), dispositivo }, p)); invia(false) },
   consensoVersione: CONSENSO_VERSIONE,
   async chiediCodice(){
-    if (!ENDPOINT) { const c = String(Math.floor(Math.random() * 9000) + 1000) + 'Z'; REG.nuovoCodice(c); return c }
+    if (!ENDPOINT) { const c = String(Math.floor(Math.random() * 9000) + 1000) + 'Z-' + Array.from({length: 6}, () => '23456789ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random() * 31)]).join(''); REG.nuovoCodice(c); return c }
     try { const r = await fetch(ENDPOINT + '?nuovo=1'); const j = await r.json(); if (j && j.ok && REG.nuovoCodice(j.codice)) return j.codice } catch(e) {}
     return null },
   async recupera(){ if (!ENDPOINT || !codice) return null;
@@ -518,7 +520,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("d2ylFoTA54nqGMdNrkUQ7uoe0hO24mlbVyePbfu7zObQxlLb1XJinds28vNAf8TuvIVbEsWvwTF1rHQYccuF17VySpaC5LOnBoiOIao7nXZtGMWbZToncgVrmSkSX7685cTwu2f/LCuRnOVE+SimoAv3rDpfedMxfpigqMj5B5Yzikf2MXekEsjvaq69t8sQaZNSA2VQEvli+Pvhrcqy58XpYfq0XeACEu7wEBEzOWLP4TvnZdkueLmPjyfvk4YVCeY9mSTqIx2yXOmAOwxM4lsHxRdo9T+gG8Xmuujury6XcChpz9g56yw+aSoZRD7rM4ij/vv1h2AmdmzuEIsaGUgy3IgHWp/dprcAltXpPeNCg5m9KRVxDGnL2p2OwXIAViIaBjLwVFZFNbP+j/PF1HKxR+XvjpYvImQ1TXBe0MPLtBZO48MOvIayNodCz9zBuHl7FTaxTeivBGS0BZSiDXRrd7/rCkgUMiKJjbn2YOpJruBSZGCIgbulyxT/EgWZa6dM0Qdz0AZYpS80Qe7K5tH6X+vQJfW7fV6eibD96JwfbP2hsk2SRqYSFDhOrezxBMXVvkK1O1S/AM9l6O+AD3hY39nn0hHZGeiayP++NL1FIubwYG8MlR85+FuBXhItr+V+eTqJdSytkDAlsmB+/GkH7i//w+p0viigq//VlZvWKpAP68ZOkBOqqYHhp85a8WkVVP//fCWedb3myjl6QkjuQ7usOp9QmvD5IzuKVhlP2qBkofQzj8L+L00GbM4YjR67XgIsD2YEUtWLO8ncjB8GAg==",1511422857);
+const PARTITE = _tdb("dsKK+ydLQhU4s3Eay67efxT9Ou3JHwjtcRT7qoy8tpSvIDinxUj6QWOimO4r5Oz6nTZiu0t7OpMO6afkuCTGKt1ojlvd5buTsdI0KJhT10JwEi9Zvb/fEpi/5aKHO4jZ9X8xJVPfVwr9qzUvt/BdBRzmwMznh9tflthlsLKhp2mtUW5g6c3G65Uqy6KCuPjQV/Q9wRwwURaa46LB1QXpA32KhzHK2TSyd3+bLw9FXRiEQ1WfwHtqMl9ZhQHs0Tfp4UxyP29gWnMqjuiIQUpONcwZPBqHmf0OopWLletVf9KanGjxgJBw8u6nnzaFaHO5CNIfw85m0+ypBKrDHljubmm/xdtd+YI7diWDg8O7X3ovpVsisF9/FC/DfXM9o20iLwl55XJFoT6xXu58nYwgE437ntlfsjBGWsZJW8oBbjI221S4h7A40RS429pJbc5DRPQrctnom5AXNbmxCocfZIvgPf1Sdv2ituB7bR9y2og3CUje1s/H7o5FCc0Z9558Hs8WpgzTJPz4EdiRIgXh1r7K/OzXvGa45SHtiubhWCFGwrHG5LmiSh8yPlTMo7rZORNfY/mbdkz01io1oFqQES3SbUaPwtppEG7mypcrROseDRzKWpY68+PsP+0zxZi2cc8eaHyVt20nQP3qz7EqVW4jbt7ydHuGcz+YF9Tb9dLEj9AnricdB9BUSQ3Oo+C3qegBxAR3LilxhAfonlPJhXuL87juTL/USif8wdiilCsjkdklOxc26ojpJXxI+vPZrsyqHZrfw0DQEMTqr4U4Rbgh2A==",1097595312);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
@@ -1154,7 +1156,7 @@ document.addEventListener('click', e => { if(!$('menu').hidden && !e.target.clos
       if(!c){ qErr.textContent='Serve la connessione a internet: controlla e riprova.'; return } }
     REG.salvaProfilo(prof);
     ov.classList.remove('on'); setTimeout(()=>location.reload(), 300) });
-  on($('codOk'),'click',async()=>{ if(!REG.nuovoCodice(inp.value)){ err.textContent='Il codice è fatto di 4 cifre e una lettera, per esempio 0001A.'; return }
+  on($('codOk'),'click',async()=>{ if(!REG.nuovoCodice(inp.value)){ err.textContent='Codice non valido: controlla di averlo scritto tutto, per esempio 0001A-K7M4PX.'; return }
     err.textContent='Un momento…'; await REG.recupera(); err.textContent=''; location.reload() });
   on(inp,'keydown',e=>{ if(e.key==='Enter') $('codOk').click() });
   on($('codNo'),'click',()=>{ if(REG.profilo()) ov.classList.remove('on'); else passo(0) });

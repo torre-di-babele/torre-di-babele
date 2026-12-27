@@ -14,8 +14,10 @@ try {
   if (!mio) { for (var k in s) localStorage.setItem(k, s[k]); return }      // qui non c'era niente: si prende tutto
   if (mio !== suo || localStorage.getItem('torre-studio-fase') !== s['torre-studio-fase']) return;  // codici diversi: resta quello di qui
   for (var k in s) if (localStorage.getItem(k) == null || localStorage.getItem(k) === '') localStorage.setItem(k, s[k]);
-  var a = JSON.parse(localStorage.getItem('torre-studio-punti') || '{}'), b = JSON.parse(s['torre-studio-punti'] || '{}');
-  for (var n in b) if (a[n] == null) a[n] = b[n]; localStorage.setItem('torre-studio-punti', JSON.stringify(a));
+  // stesso codice: si uniscono punti, progressi, giocate e righe ancora da inviare (il foglio scarta i doppioni per id)
+  ['torre-studio-punti', 'torre-sito-progresso', 'torre-studio-giocate', 'torre-studio-coda2'].forEach(function(k){ try {
+    var a = JSON.parse(localStorage.getItem(k) || '{}') || {}, b = JSON.parse(s[k] || '{}') || {};
+    for (var n in b) if (a[n] == null) a[n] = b[n]; localStorage.setItem(k, JSON.stringify(a)) } catch (e) {} });
 } catch (e) {}
 })();
 /* Si gioca solo dal browser del telefono (Elias, 27 dic): dentro il browser interno di Instagram e Facebook,

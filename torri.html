@@ -45,7 +45,7 @@ a.t{background:#fff;color:#2B2B2B;border:2px solid #B5A88F;border-radius:16px;pa
 a.t:active,a.imp:active{transform:scale(.98)}a.t:focus-visible,a.imp:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 a.t span{font-weight:900;font-size:21px;line-height:1.2}a.t small{font-weight:700;font-size:15px;opacity:.65;margin-top:2px}
 a.t.nuova{position:relative;border:3px solid var(--gold);min-height:96px;padding:20px 14px 18px;gap:12px;margin-top:12px;margin-bottom:22px}a.t.nuova span{font-size:25px;min-width:0;flex:1}a.t.nuova .tit{display:block;white-space:nowrap;overflow:hidden}a.t.nuova em{position:absolute;top:-14px;right:16px;margin:0}a.t.nuova b{width:48px;height:48px;font-size:22px}
-a.t .ok{color:#007000}
+a.t .ok{color:#007000}a.t small.fatti{color:#007000;opacity:1;font-weight:900}
 a.imp{display:flex;align-items:center;justify-content:center;gap:10px;max-width:300px;margin:0 auto 24px;min-height:52px;padding:0 18px;background:#fff;color:#2B2B2B;border:2px solid #B5A88F;border-radius:14px;text-decoration:none;font-weight:900;font-size:18px}
 a.imp svg{width:26px;height:26px;flex:none}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.top a.back{white-space:nowrap}.top a.back{margin:0}
@@ -57,16 +57,16 @@ a.imp svg{width:26px;height:26px;flex:none}
 <main>
 <div class="top"><a class="back" href="index.html">‹ Pagina iniziale</a><span class="tot" id="tot"></span></div>
 <a class="imp" href="torre-22.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E8B730"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.4" fill="none" stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.35" fill="#2B2B2B"/></svg>Impara a giocare</a>
-<a class="t nuova" href="torre-12.html" data-n="12"><b>6</b><span><i class="tit" style="font-style:normal">Un contrabbasso in soffitta</i><small>Difficile</small></span><em>Nuova</em></a>
-<a class="t" href="torre-20.html" data-n="20"><b>5</b><span>Cena leggera<small>Media</small></span></a>
-<a class="t" href="torre-18.html" data-n="18"><b>4</b><span>Dopotutto<small>Media</small></span></a>
-<a class="t" href="torre-10.html" data-n="10"><b>3</b><span>La notte di Natale<small>Media</small></span></a>
-<a class="t" href="torre-9.html" data-n="9"><b>2</b><span>Il vento del nord<small>Media-difficile</small></span></a>
-<a class="t" href="torre-2.html" data-n="2"><b>1</b><span>Il pensiero<small>Facile</small></span></a>
+<a class="t nuova" href="torre-12.html" data-n="12" data-max="16"><b>6</b><span><i class="tit" style="font-style:normal">Un contrabbasso in soffitta</i><small>16 punti</small></span><em>Nuova</em></a>
+<a class="t" href="torre-20.html" data-n="20" data-max="14"><b>5</b><span>Cena leggera<small>14 punti</small></span></a>
+<a class="t" href="torre-18.html" data-n="18" data-max="19"><b>4</b><span>Dopotutto<small>19 punti</small></span></a>
+<a class="t" href="torre-10.html" data-n="10" data-max="12"><b>3</b><span>La notte di Natale<small>12 punti</small></span></a>
+<a class="t" href="torre-9.html" data-n="9" data-max="14"><b>2</b><span>Il vento del nord<small>14 punti</small></span></a>
+<a class="t" href="torre-2.html" data-n="2" data-max="6"><b>1</b><span>Il pensiero<small>6 punti</small></span></a>
 </main>
 <script>
 { let pt={}; try{ pt=JSON.parse(localStorage.getItem('torre-studio-punti')||'{}')||{} }catch(e){}
-  document.querySelectorAll('a.t[data-n]').forEach(a=>{ const n=a.dataset.n; if(pt[n]!=null){ a.classList.add('fatta'); a.querySelector('b').textContent='✓'; const o=document.createElement('span'); o.className='ok'; o.textContent=pt[n]+' punti'; a.appendChild(o) } });
+  document.querySelectorAll('a.t[data-n]').forEach(a=>{ const n=a.dataset.n; if(pt[n]!=null){ a.classList.add('fatta'); a.querySelector('b').textContent='✓'; const sm=a.querySelector('small'); if(sm){ sm.textContent=pt[n]+' / '+a.dataset.max+' punti'; sm.className='fatti' } } });
   const fit=()=>document.querySelectorAll('a.t.nuova .tit').forEach(e=>{ let f=25; e.style.fontSize=''; while(e.scrollWidth>e.clientWidth && f>16){ f--; e.style.fontSize=f+'px' } }); fit(); addEventListener('load',fit); addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(fit);
   const t=document.getElementById('tot'); if(t){ let tot=0,k=0; document.querySelectorAll('a.t[data-n]').forEach(a=>{ const v=pt[a.dataset.n]; if(v!=null){tot+=+v||0;k++} }); t.innerHTML='I tuoi punti: '+tot+' <small>· '+k+(k==1?' torre':' torri')+'</small>' } }
 </script>

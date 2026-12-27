@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gioca · Torre di Babele</title>
+<script src="apri-browser.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6efe0,#16130f);--ink:light-dark(#2b2620,#f3ead8);--panel:light-dark(#fffdf7,#221e18);--edge:light-dark(#d9ccb2,#4a4134);--gold:#E8B730;--art:light-dark(#F3EBDA,#2a241c)}
@@ -77,5 +78,7 @@ a.imp svg{width:26px;height:26px;flex:none}
   const fit=()=>document.querySelectorAll('a.t.nuova .tit').forEach(e=>{ let f=25; e.style.fontSize=''; while(e.scrollWidth>e.clientWidth && f>16){ f--; e.style.fontSize=f+'px' } }); fit(); addEventListener('load',fit); addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(fit);
   const t=document.getElementById('tot'); if(t){ let tot=0,k=0; document.querySelectorAll('a.t[data-n]').forEach(a=>{ const v=pt[a.dataset.n]; if(v!=null){tot+=+v||0;k++} }); t.innerHTML='I tuoi punti: '+tot+' <small>· '+k+(k==1?' torre':' torri')+'</small>' } }
 </script>
+<script src="config.js"></script>
+<script src="progressi.js"></script>
 </body>
 </html>

@@ -227,6 +227,17 @@ html,body{touch-action:pan-x pan-y}
 #idle{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:6px}
 .panel{touch-action:none}
 </style>
+<style id="fineTorreCss">
+#over .row{flex-wrap:wrap;justify-content:center}
+#over .row #altraT{order:-1;flex:1 1 100%;background:#E8B730;color:#2B2B2B;border:0;font-weight:900;font-size:21px;min-height:58px;border-radius:14px}
+#over .row #copia{background:transparent;color:inherit;border:2px solid var(--edge,#d9ccb2)}
+#over .row #vaiP,#over .row #prossima{display:none!important}
+#barFine{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;justify-content:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--panel,#fffdf7);border-top:2px solid var(--edge,#d9ccb2);box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+#barFine[hidden],body:has(#over.on) #barFine{display:none}
+#barFine button{font:inherit;font-weight:900;border-radius:14px;min-height:54px;padding:0 14px;cursor:pointer;white-space:nowrap}
+#barFine .p{flex:1 1 auto;max-width:330px;background:#E8B730;color:#2B2B2B;border:0;font-size:18px}
+#barFine .s{background:transparent;color:inherit;border:2px solid var(--edge,#d9ccb2);font-size:16px}
+</style>
 </head>
 <body>
 <main class="fig">
@@ -879,7 +890,7 @@ function finale(){ st.done=true; save(); const arrivo=omVai(words.findIndex(w=>w
  // la frase in evidenza: cima e base restano accese, il resto della torre si attenua
  setTimeout(()=>{ words.forEach((w,wi)=>{ const fr=w.ri===0||w.ri===N-1; $('w'+wi).style.transition='opacity 1s'; $('w'+wi).style.opacity=fr?'':'.25';
    if(fr) for(let k=w.s;k<w.e;k++){ const b=$(`t${w.ri}_${k}`).querySelector('.b'); b.setAttribute('stroke','#E8B730'); b.setAttribute('stroke-width','4') } });
-  R.forEach((r,ri)=>{ if(ri!==0&&ri!==N-1){ $('f'+ri).style.transition='opacity 1s'; $('f'+ri).style.opacity='.25' } }); ladders.forEach((l,i)=>{ $('l'+i).style.transition='opacity 1s'; $('l'+i).style.opacity='.2' }) }, N*260+600); msg('Torre completata!', corrente<PARTITE.length-1?'Nel riquadro trovi la prossima torre.':'Ora sai giocare!');
+  R.forEach((r,ri)=>{ if(ri!==0&&ri!==N-1){ $('f'+ri).style.transition='opacity 1s'; $('f'+ri).style.opacity='.25' } }); ladders.forEach((l,i)=>{ $('l'+i).style.transition='opacity 1s'; $('l'+i).style.opacity='.2' }) }, N*260+600); msg('Torre completata!', 'Ora sai giocare!');window.__fineTorre&&window.__fineTorre();
  // la torre si illumina dal basso verso la cima, poi si svela la frase
  if(!fermo()) for(let ri=N-1,j=0; ri>=0; ri--,j++){ const f=$('f'+ri); f.animate([{filter:'brightness(1)'},{filter:'brightness(1.35) drop-shadow(0 0 6px #E8B730)'},{filter:'brightness(1)'}],{duration:900,delay:j*260}) }
  setTimeout(()=>{ words.forEach((w,wi)=>{ if(w.ri===0) flipWord(wi, w.s*120) }); suona('frase') }, N*260);
@@ -969,6 +980,19 @@ function adattaFrase(){ const ff=document.getElementById('ff'), fb=document.getE
  let fs=parseFloat(getComputedStyle(ff).fontSize); const maxH=Math.max(110, innerHeight*.30), alt=()=>ff.offsetHeight+(vis(fb)?fb.offsetHeight:0);
  for(let k=0;k<50 && fs>16 && (alt()>maxH || ff.scrollWidth>ff.clientWidth+1); k++){ fs-=2; ff.style.fontSize=fs+'px'; if(vis(fb)) fb.style.fontSize=fs+'px' } }
 addEventListener('resize',()=>{ const o=document.getElementById('over'); if(o&&o.classList.contains('on')) adattaFrase() });
+</script>
+<!-- fine_torre v1 -->
+<div id="barFine" hidden><button type="button" class="p" id="barAltra">Gioca un'altra torre</button><button type="button" class="s" id="barRis">Risultato</button></div>
+<script>
+{ const vai=()=>{ location.href='torri.html' };
+  const row=document.querySelector('#over .row');
+  if(row && !document.getElementById('altraT')){ const b=document.createElement('button'); b.type='button'; b.id='altraT'; b.textContent="Gioca un'altra torre"; b.onclick=vai; row.prepend(b) }
+  { const c=document.getElementById('chiudi'); if(c) c.textContent='Guarda la torre' }   // «Chiudi» chiude solo il riquadro (Elias 27 dic)
+  document.getElementById('barAltra').onclick=vai;
+  document.getElementById('barRis').onclick=()=>document.getElementById('over').classList.add('on');
+  window.__fineTorre=()=>{ document.getElementById('barFine').hidden=false };
+  new MutationObserver(()=>{ if(document.getElementById('over').classList.contains('on')) window.__fineTorre() }).observe(document.getElementById('over'),{attributes:true,attributeFilter:['class']});
+}
 </script>
 </body>
 </html>

@@ -1,3 +1,23 @@
+/* Da http a https (27 dic): http://torredibabele.org e https://torredibabele.org hanno memorie separate.
+   Chi arriva da http viene portato su https insieme ai suoi progressi (nel #, che non lascia il telefono). */
+(function(){
+var H = 'torredibabele.org', P = '#trasloco=';
+try {
+  if (location.protocol === 'http:' && location.hostname === H) {
+    var d = {}; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^torre-/.test(k)) d[k] = localStorage.getItem(k) }
+    var h = Object.keys(d).length ? P + encodeURIComponent(JSON.stringify(d)) : location.hash;
+    location.replace('https://' + H + location.pathname + location.search + h); document.write('<plaintext style="display:none">'); return }
+  if (location.hash.indexOf(P) !== 0) return;
+  var s = JSON.parse(decodeURIComponent(location.hash.slice(P.length)));
+  history.replaceState(null, '', location.pathname + location.search);
+  var mio = localStorage.getItem('torre-studio-codice'), suo = s['torre-studio-codice'];
+  if (!mio) { for (var k in s) localStorage.setItem(k, s[k]); return }      // qui non c'era niente: si prende tutto
+  if (mio !== suo || localStorage.getItem('torre-studio-fase') !== s['torre-studio-fase']) return;  // codici diversi: resta quello di qui
+  for (var k in s) if (localStorage.getItem(k) == null || localStorage.getItem(k) === '') localStorage.setItem(k, s[k]);
+  var a = JSON.parse(localStorage.getItem('torre-studio-punti') || '{}'), b = JSON.parse(s['torre-studio-punti'] || '{}');
+  for (var n in b) if (a[n] == null) a[n] = b[n]; localStorage.setItem('torre-studio-punti', JSON.stringify(a));
+} catch (e) {}
+})();
 /* Si gioca solo dal browser del telefono (Elias, 27 dic): dentro il browser interno di Instagram e Facebook,
    che ha una memoria separata e creerebbe un secondo codice, la pagina non parte e al suo posto compare questa schermata.
    Va caricato in <head>, prima di ogni altro script. */

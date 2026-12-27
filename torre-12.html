@@ -229,6 +229,12 @@ html,body{touch-action:pan-x pan-y}
 #barFine .p{flex:1 1 auto;max-width:330px;background:#E8B730;color:#2B2B2B;border:0;font-size:18px}
 #barFine .s{background:transparent;color:inherit;border:2px solid var(--edge,#d9ccb2);font-size:16px}
 </style>
+<style id="homeTorreCss">
+.homeT{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:7;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--ink);border:2px solid var(--ink);box-shadow:0 3px 10px rgb(0 0 0 / .25);text-decoration:none}
+.homeT svg{width:22px;height:22px}
+.homeT:active{transform:scale(.94)}
+.pt{left:60px!important}
+</style>
 </head>
 <body>
 <main class="fig">
@@ -265,6 +271,7 @@ html,body{touch-action:pan-x pan-y}
   <p class="note" id="ftot" style="font-weight:700"></p>
  </div>
 </div>
+<!-- home_torre v1 --><a class="homeT" href="index.html" aria-label="Pagina iniziale" title="Pagina iniziale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2h4.6v-5.4h2.8v5.4H18V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></a>
 <div class="pt" id="pt" aria-live="polite"><small>PUNTI</small><b id="ptN">0</b></div>
 <button id="qF" class="qf" type="button" aria-label="Aiuto: come si gioca">?</button>
 
@@ -1208,6 +1215,15 @@ addEventListener('resize',()=>{ const o=document.getElementById('over'); if(o&&o
   window.__fineTorre=()=>{ document.getElementById('barFine').hidden=false };
   new MutationObserver(()=>{ if(document.getElementById('over').classList.contains('on')) window.__fineTorre() }).observe(document.getElementById('over'),{attributes:true,attributeFilter:['class']});
 }
+</script>
+<!-- progresso_torre v1 -->
+<script>
+{ const n=window.TORRE_N, e=document.getElementById('progr');
+  if(n && e){ const K='torre-sito-progresso';
+    const scrivi=()=>{ const m=/(\d+)<\/b> su (\d+)/.exec(e.dataset.t||''); if(!m) return;
+      let p={}; try{ p=JSON.parse(localStorage.getItem(K)||'{}')||{} }catch(_){}
+      const v={ok:+m[1],tot:+m[2]}; if(!p[n] || p[n].ok!==v.ok || p[n].tot!==v.tot){ p[n]=v; try{ localStorage.setItem(K,JSON.stringify(p)) }catch(_){} } };
+    new MutationObserver(scrivi).observe(e,{attributes:true,attributeFilter:['data-t']}); scrivi() } }
 </script>
 </body>
 </html>

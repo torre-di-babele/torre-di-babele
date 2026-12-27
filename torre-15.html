@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Torre di Babele – Il vecchio marinaio</title>
+<script src="apri-browser.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -193,7 +194,7 @@ html.leggero .lit{animation:none}
 #over .stars{margin:2px 0}
 #over .bonus{margin:2px 0}
 #over .card .row{position:sticky;bottom:0;z-index:2;background:var(--panel);margin:8px -16px 0;padding:10px 16px 12px;flex-wrap:wrap;box-shadow:0 -10px 12px -12px rgb(0 0 0 / .35)}
-#over .note{margin:0 0 12px;font-size:12.5px}
+#over .note{margin:0 0 12px;font-size:12.5px}#over .note:empty{display:none}#over .grid{display:none}
 @media (max-height:740px){ #over .omfin{font-size:24px} #over .bw{font-size:24px} #over .card h2{font-size:13px} }
 html,body{touch-action:pan-x pan-y}
 /* tastiera_centrata */.kb{width:100%;max-width:540px;margin-left:auto;margin-right:auto;box-sizing:border-box}.kr:not(.az) button.w{max-width:72px}
@@ -1114,7 +1115,7 @@ function finale(){ st.done=true; save(); REG.fine({punti:punti(),parole_scritte:
  // la frase in evidenza: cima e base restano accese, il resto della torre si attenua
  setTimeout(()=>{ words.forEach((w,wi)=>{ const fr=w.cima||w.ri===N-1||w.ri===PARTITA.mezzo; $('w'+wi).style.transition='opacity 1s'; $('w'+wi).style.opacity=fr?'':'.25';
    if(fr) for(let k=w.s;k<w.e;k++){ const b=$(`t${w.ri}_${k}`).querySelector('.b'); b.setAttribute('stroke','#E8B730'); b.setAttribute('stroke-width','4') } });
-  R.forEach((r,ri)=>{ if(ri!==0&&ri!==N-1&&ri!==PARTITA.mezzo){ $('f'+ri).style.transition='opacity 1s'; $('f'+ri).style.opacity='.25' } }); ladders.forEach((l,i)=>{ $('l'+i).style.transition='opacity 1s'; $('l'+i).style.opacity='.2' }) }, N*260+600); msg('Torre completata!', '');window.__fineTorre&&window.__fineTorre();
+  R.forEach((r,ri)=>{ if(ri!==0&&ri!==N-1&&ri!==PARTITA.mezzo){ $('f'+ri).style.transition='opacity 1s'; $('f'+ri).style.opacity='.25' } }); ladders.forEach((l,i)=>{ $('l'+i).style.transition='opacity 1s'; $('l'+i).style.opacity='.2' }) }, N*260+600); msg('Torre completata!', '');
  // la torre si illumina dal basso verso la cima, poi si svela la frase
  if(!fermo()) for(let ri=N-1,j=0; ri>=0; ri--,j++){ const f=$('f'+ri); f.animate([{filter:'brightness(1)'},{filter:'brightness(1.35) drop-shadow(0 0 6px #E8B730)'},{filter:'brightness(1)'}],{duration:900,delay:j*260}) }
  setTimeout(()=>{ words.forEach((w,wi)=>{ if(w.cima) flipWord(wi, w.s*120) }); suona('frase') }, N*260);
@@ -1122,7 +1123,7 @@ function finale(){ st.done=true; save(); REG.fine({punti:punti(),parole_scritte:
  Promise.all([arrivo, new Promise(r=>setTimeout(r, N*260+900))]).then(()=>{ omPosa('festa'); suona('coro'); coriandoli(); $('info').textContent='Hai costruito tutta la torre!';
   setTimeout(() => { { const mz=PARTITA.mezzo?R[PARTITA.mezzo].txt+' ':'', c1=words.filter(w=>w.ri===0&&w.g===0).map(w=>w.txt).join(' '), c2=[1,2].map(g=>words.filter(w=>w.g===g&&w.cima).map(w=>w.txt).join(' ')).filter(Boolean); $('ff').innerHTML=(mz?'<span style="font-size:.6em">'+mz+'</span><br>':'')+c1+(c2.length?'<br><span style="font-size:.6em;opacity:.8">e anche</span><br><span style="font-size:.7em">'+c2.join('<br>')+'</span>':'') } $('fbase').textContent=R[N-1].txt; fraseIntera(); $('bravo').innerHTML='<span class="bw">Complimenti!</span><span class="bs">★ ★ ★</span><span class="bp">Tutte le parole trovate</span><span class="bar"><i style="width:100%"></i></span>'; const s=stelle(); $('fs').innerHTML=`<span class="omfin">${punti()} ${punti()===1?'punto':'punti'}</span><small>${st.scritte} parole indovinate · ${st.vuoti===0?'nessun tentativo a vuoto':st.vuoti===1?'1 tentativo a vuoto':st.vuoti+' tentativi a vuoto'}</small>`;
   $('fb').textContent=oro()?'✦ Stella d’oro: cima indovinata in anticipo':''; $('fg').textContent=risultato();
-  $('prossima').hidden = corrente>=PARTITE.length-1; $('fn').textContent='1 punto per ogni parola indovinata, meno 1 per ogni tentativo a vuoto.'; { const n=REG.torriFinite(); $('ftot').textContent=n?`Punteggio complessivo: ${REG.totale()} punti in ${n} torr${n===1?'e':'i'}`:''; if(window.TORRE_PROSSIMA){ $('vaiP').hidden=false; $('vaiP').textContent=window.TORRE_PROSSIMA_TESTO||'Prossima torre' } } $('over').classList.add('on'); requestAnimationFrame(adattaFrase) }, 3400) }) }
+  $('prossima').hidden = corrente>=PARTITE.length-1; $('fn').textContent=''; { const n=REG.torriFinite(); $('ftot').textContent=n?`Punteggio complessivo: ${REG.totale()} punti in ${n} torr${n===1?'e':'i'}`:''; if(window.TORRE_PROSSIMA){ $('vaiP').hidden=false; $('vaiP').textContent=window.TORRE_PROSSIMA_TESTO||'Prossima torre' } } $('over').classList.add('on'); requestAnimationFrame(adattaFrase) }, 3400) }) }
 
 // ---- eventi
 let ultimo={t:0,x:0,y:0};
@@ -1240,5 +1241,6 @@ addEventListener('resize',()=>{ const o=document.getElementById('over'); if(o&&o
       const v={ok:+m[1],tot:+m[2]}; if(!p[n] || p[n].ok!==v.ok || p[n].tot!==v.tot){ p[n]=v; try{ localStorage.setItem(K,JSON.stringify(p)) }catch(_){} } };
     new MutationObserver(scrivi).observe(e,{attributes:true,attributeFilter:['data-t']}); scrivi() } }
 </script>
+<script src="progressi.js"></script>
 </body>
 </html>

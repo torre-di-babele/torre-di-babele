@@ -898,7 +898,7 @@ function finale(){ st.done=true; save(); const arrivo=omVai(words.findIndex(w=>w
  // la frase in evidenza: cima e base restano accese, il resto della torre si attenua
  setTimeout(()=>{ words.forEach((w,wi)=>{ const fr=w.ri===0||w.ri===N-1; $('w'+wi).style.transition='opacity 1s'; $('w'+wi).style.opacity=fr?'':'.25';
    if(fr) for(let k=w.s;k<w.e;k++){ const b=$(`t${w.ri}_${k}`).querySelector('.b'); b.setAttribute('stroke','#E8B730'); b.setAttribute('stroke-width','4') } });
-  R.forEach((r,ri)=>{ if(ri!==0&&ri!==N-1){ $('f'+ri).style.transition='opacity 1s'; $('f'+ri).style.opacity='.25' } }); ladders.forEach((l,i)=>{ $('l'+i).style.transition='opacity 1s'; $('l'+i).style.opacity='.2' }) }, N*260+600); msg('Torre completata!', 'Ora sai giocare!');window.__fineTorre&&window.__fineTorre();
+  R.forEach((r,ri)=>{ if(ri!==0&&ri!==N-1){ $('f'+ri).style.transition='opacity 1s'; $('f'+ri).style.opacity='.25' } }); ladders.forEach((l,i)=>{ $('l'+i).style.transition='opacity 1s'; $('l'+i).style.opacity='.2' }) }, N*260+600); msg('Torre completata!', 'Ora sai giocare!');
  // la torre si illumina dal basso verso la cima, poi si svela la frase
  if(!fermo()) for(let ri=N-1,j=0; ri>=0; ri--,j++){ const f=$('f'+ri); f.animate([{filter:'brightness(1)'},{filter:'brightness(1.35) drop-shadow(0 0 6px #E8B730)'},{filter:'brightness(1)'}],{duration:900,delay:j*260}) }
  setTimeout(()=>{ words.forEach((w,wi)=>{ if(w.ri===0) flipWord(wi, w.s*120) }); suona('frase') }, N*260);

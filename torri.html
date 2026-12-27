@@ -46,7 +46,7 @@ a.t{background:#fff;color:#2B2B2B;border:2px solid #B5A88F;border-radius:16px;pa
 a.t:active,a.imp:active{transform:scale(.98)}a.t:focus-visible,a.imp:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 a.t span{font-weight:900;font-size:21px;line-height:1.2}a.t small{font-weight:700;font-size:15px;opacity:.65;margin-top:2px}
 a.t.nuova{position:relative;border:3px solid var(--gold);min-height:96px;padding:20px 14px 18px;gap:12px;margin-top:12px;margin-bottom:22px}a.t.nuova span{font-size:25px;min-width:0;flex:1}a.t.nuova .tit{display:block;white-space:nowrap;overflow:hidden}a.t.nuova em{position:absolute;top:-14px;right:16px;margin:0}a.t.nuova b{width:48px;height:48px;font-size:22px}
-a.t .ok{color:#007000}a.t small.fatti{color:#007000;opacity:1;font-weight:900}
+a.t .ok{color:#007000}a.t.incorso b{background:#2F7DD1;color:#fff}a.t small.corso{color:#2F7DD1;opacity:1;font-weight:900}a.t small.fatti{color:#007000;opacity:1;font-weight:900}
 a.imp{display:flex;align-items:center;justify-content:center;gap:10px;max-width:300px;margin:0 auto 24px;min-height:52px;padding:0 18px;background:#fff;color:#2B2B2B;border:2px solid #B5A88F;border-radius:14px;text-decoration:none;font-weight:900;font-size:18px}
 a.imp svg{width:26px;height:26px;flex:none}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.top a.back{white-space:nowrap}.top a.back{margin:0}
@@ -67,6 +67,8 @@ a.imp svg{width:26px;height:26px;flex:none}
 </main>
 <script>
 { let pt={}; try{ pt=JSON.parse(localStorage.getItem('torre-studio-punti')||'{}')||{} }catch(e){}
+  let pr={}; try{ pr=JSON.parse(localStorage.getItem('torre-sito-progresso')||'{}')||{} }catch(e){}
+  document.querySelectorAll('a.t[data-n]').forEach(a=>{ const n=a.dataset.n, q=pr[n]; if(pt[n]==null && q && q.ok>0 && q.ok<q.tot){ a.classList.add('incorso'); const sm=a.querySelector('small'); if(sm){ sm.textContent='In corso · '+q.ok+(q.ok==1?' parola':' parole')+' su '+q.tot; sm.className='corso' } } });
   document.querySelectorAll('a.t[data-n]').forEach(a=>{ const n=a.dataset.n; if(pt[n]!=null){ a.classList.add('fatta'); a.querySelector('b').textContent='✓'; const sm=a.querySelector('small'); if(sm){ sm.textContent=pt[n]+' / '+a.dataset.max+' punti'; sm.className='fatti' } } });
   const fit=()=>document.querySelectorAll('a.t.nuova .tit').forEach(e=>{ let f=25; e.style.fontSize=''; while(e.scrollWidth>e.clientWidth && f>16){ f--; e.style.fontSize=f+'px' } }); fit(); addEventListener('load',fit); addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(fit);
   const t=document.getElementById('tot'); if(t){ let tot=0,k=0; document.querySelectorAll('a.t[data-n]').forEach(a=>{ const v=pt[a.dataset.n]; if(v!=null){tot+=+v||0;k++} }); t.innerHTML='I tuoi punti: '+tot+' <small>· '+k+(k==1?' torre':' torri')+'</small>' } }

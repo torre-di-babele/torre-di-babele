@@ -40,6 +40,12 @@ if (window.REG && $('over')) {
 // ---- nell'elenco: il link personale
 const m = location.search.match(/[?&]codice=(\d{4}[A-Za-z])(?:&|$)/); if (!m) return;
 const cod = m[1].toUpperCase(), pulisci = () => history.replaceState(null,'',location.pathname);
+// stesso codice già su questo telefono: nessuna domanda; se nel foglio ci sono torri finite altrove, si aggiungono da sole
+if ((ls.get('torre-studio-fase')||'')===(window.TORRE_STUDIO||'') && ls.get('torre-studio-codice')===cod) {
+  pulisci();
+  fetch(window.TORRE_ENDPOINT+'?codice='+cod).then(r=>r.json()).then(j=>{ if(!j||!j.ok||!j.punti) return; const pt=leggi('torre-studio-punti'), n=Object.keys(j.punti).filter(k=>pt[k]==null);
+    if(n.length){ n.forEach(k=>pt[k]=j.punti[k]); ls.set('torre-studio-punti',JSON.stringify(pt)); location.reload() } }).catch(()=>{});
+  return }
 const ov = document.createElement('div'); ov.id='ripr'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); document.body.appendChild(ov);
 const box = h => { ov.innerHTML = '<div class="box">'+h+'</div>' }, chiudi = () => { pulisci(); ov.remove() };
 const errore = () => { box('<h2>Non riesco a ritrovare i progressi</h2><p>Controlla la connessione e riprova.</p><button class="si" type="button">Riprova</button><button class="no" type="button">Chiudi</button>'); ov.querySelector('.si').onclick = cerca; ov.querySelector('.no').onclick = chiudi };

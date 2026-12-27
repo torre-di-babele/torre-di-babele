@@ -1202,5 +1202,6 @@ addEventListener('resize',()=>{ const o=document.getElementById('over'); if(o&&o
       const v={ok:+m[1],tot:+m[2]}; if(!p[n] || p[n].ok!==v.ok || p[n].tot!==v.tot){ p[n]=v; try{ localStorage.setItem(K,JSON.stringify(p)) }catch(_){} } };
     new MutationObserver(scrivi).observe(e,{attributes:true,attributeFilter:['data-t']}); scrivi() } }
 </script>
+<script src="progressi.js"></script>
 </body>
 </html>

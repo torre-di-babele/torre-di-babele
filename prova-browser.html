@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Torre di Babele – prova apertura nel browser</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f6efe0;color:#2b2620;font:700 20px/1.4 Nunito,system-ui,sans-serif;padding:24px;text-align:center}
+main{width:100%;max-width:420px}
+h1{font-size:34px;font-weight:900;margin:0 0 24px}
+#vai{display:block;background:#2b2620;color:#fff;text-decoration:none;border:3px solid #E8B730;border-radius:18px;padding:20px;font-size:30px;font-weight:900}
+#aiuto{margin-top:24px;background:#fff;border:2px solid #B5A88F;border-radius:16px;padding:16px}
+small{display:block;margin-top:36px;font-size:12px;overflow-wrap:anywhere;opacity:.7}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Torre di Babele</h1>
+<div id="social" hidden>
+ <a id="vai" href="#">GIOCA</a>
+ <p id="aiuto" hidden>Tocca <b>···</b> in alto e scegli <b>Apri nel browser</b></p>
+</div>
+<p id="fuori" hidden>✅ Sei nel browser del telefono.<br>Qui partirebbe il gioco.</p>
+<small id="info"></small>
+</main>
+<script>
+/* Pagina di prova, non collegata al gioco e senza raccolta dati.
+   Dal browser interno di Instagram/Facebook il pulsante apre la stessa pagina nel browser del telefono. */
+const ua = navigator.userAgent, $ = id => document.getElementById(id);
+const dentro = /Instagram|FBAN|FBAV|FB_IAB/i.test(ua), android = /Android/i.test(ua);
+$('info').textContent = (dentro ? 'Browser interno' : 'Browser normale') + ' · ' + ua;
+$(dentro ? 'social' : 'fuori').hidden = false;
+if (dentro) {
+  const u = location.host + location.pathname;
+  $('vai').href = android
+    ? 'intent://' + u + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end'
+    : 'x-safari-https://' + u;
+  $('vai').addEventListener('click', () => setTimeout(() => { if (!document.hidden) $('aiuto').hidden = false }, 2000));
+}
+</script>
+</body>
+</html>

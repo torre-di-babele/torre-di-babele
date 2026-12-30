@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<base href="/">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archivio · Torre di Babele</title>
+<script src="apri-browser.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6efe0,#16130f);--ink:light-dark(#2b2620,#f3ead8);--panel:light-dark(#fffdf7,#221e18);--edge:light-dark(#d9ccb2,#4a4134);--gold:#E8B730;--art:light-dark(#F3EBDA,#2a241c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:460px;margin:auto;width:100%}
+body{display:flex;flex-direction:column}  /* pagine corte centrate in verticale; quelle lunghe partono dall'alto e scorrono (Elias 27 dic) */
+.logo{display:block;width:min(100%,360px);height:auto;margin:4px auto 26px}
+a.card{display:block;background:var(--panel);border:2px solid var(--edge);border-radius:20px;overflow:hidden;color:inherit;text-decoration:none;margin-bottom:16px;transition:transform .12s}
+a.card:active{transform:scale(.98)}
+a.card:focus-visible,a.soc:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a.card .art{background:var(--art);display:block}
+a.card .art svg{display:block;width:100%;height:auto}
+a.card .lab{display:flex;align-items:center;gap:10px;padding:14px 18px 16px}
+a.card .lab b{font-size:24px;font-weight:900;line-height:1.15}
+a.card .lab small{display:block;font-size:16px;font-weight:700;opacity:.7}
+a.card .lab i{margin-left:auto;font-style:normal;font-size:44px;line-height:1;font-weight:900;color:var(--gold)}
+a.card.big{border:3px solid var(--gold)}
+a.card.big .lab b{font-size:30px}
+a.card.wide .art svg{max-height:120px;width:auto;margin:0 auto}
+a.t.nuova{border:3px solid var(--gold)}a.t em{margin-left:auto;font-style:normal;font-weight:900;font-size:15px;background:var(--gold);color:#2b2620;border-radius:999px;padding:3px 12px}a.t.fatta em{display:none}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.due a.card .lab{padding:12px 14px 14px}.due a.card .lab b{font-size:20px}
+.soc-row{display:flex;gap:14px;margin-top:10px}
+a.soc{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:16px;border:2px solid var(--edge);background:var(--panel);color:inherit;text-decoration:none;font-weight:900;font-size:19px}
+a.soc svg{width:28px;height:28px}
+nav.menu a.soc{background:#fff;color:#2B2B2B;border:2px solid #B5A88F;border-radius:16px}nav.menu a.soc:active{transform:scale(.98)}nav.menu a.soc svg[aria-hidden] circle[fill=none]{}
+nav.menu{display:grid;gap:18px;max-width:420px;margin:0 auto}nav.menu a.soc{justify-content:flex-start;gap:18px;padding:0 22px;min-height:76px;font-size:24px}nav.menu a.soc svg{width:38px;height:38px;flex:none}
+a.soc.ig svg{color:#C13584}a.soc.fb svg{color:#1877F2}
+@media (min-width:760px){main{max-width:720px}.logo{width:420px}a.card.big .art svg{max-height:260px;width:auto;margin:0 auto}}
+h2{font-size:28px;font-weight:900;margin:0 0 10px}
+a.back{display:inline-block;margin-bottom:18px;color:inherit;font-weight:700;font-size:17px}
+a.t{display:flex;align-items:center;gap:14px;background:var(--panel);border:2px solid var(--edge);border-radius:18px;padding:16px 18px;margin-bottom:12px;color:inherit;text-decoration:none;min-height:72px}
+a.t b{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:var(--gold);color:#2b2620;font-size:20px;font-weight:900}
+a.t.fatta b{background:#008000;color:#fff}a.t b{position:relative}a.t.fatta b::after{content:'✓';position:absolute;right:-7px;top:-7px;width:20px;height:20px;border-radius:50%;background:#fff;color:#008000;border:2px solid #008000;font-size:12px;line-height:17px;text-align:center}a.t .ok{margin-left:auto;font-weight:700;font-size:15px;color:#008000}a.t span{font-weight:700;font-size:19px}a.t small{display:block;font-weight:400;font-size:15px;opacity:.75}
+.vuota{background:var(--panel);border:2px dashed var(--edge);border-radius:18px;padding:22px;text-align:center;font-size:19px}
+/* pagina Gioca: torri come pulsanti, stile della home (bordo tenue) */
+a.t{background:#fff;color:#2B2B2B;border:2px solid #B5A88F;border-radius:16px;padding:14px 18px;margin-bottom:14px;min-height:76px}
+a.t:active,a.imp:active{transform:scale(.98)}a.t:focus-visible,a.imp:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a.t span{font-weight:900;font-size:21px;line-height:1.2}a.t small{font-weight:700;font-size:15px;opacity:.65;margin-top:2px}
+a.t.nuova{position:relative;border:3px solid var(--gold);min-height:96px;padding:20px 14px 18px;gap:12px;margin-top:12px;margin-bottom:22px}a.t.nuova span{font-size:25px;min-width:0;flex:1}a.t.nuova .tit{display:block;white-space:nowrap;overflow:hidden}a.t.nuova em{position:absolute;top:-14px;right:16px;margin:0}a.t.nuova b{width:48px;height:48px;font-size:22px}
+a.t .ok{color:#007000}a.t.incorso b{background:#2F7DD1;color:#fff}a.t small.corso{color:#2F7DD1;opacity:1;font-weight:900}a.t small.fatti{color:#007000;opacity:1;font-weight:900}
+a.imp{display:flex;align-items:center;justify-content:center;gap:10px;max-width:300px;margin:0 auto 24px;min-height:52px;padding:0 18px;background:#fff;color:#2B2B2B;border:2px solid #B5A88F;border-radius:14px;text-decoration:none;font-weight:900;font-size:18px}
+a.imp svg{width:26px;height:26px;flex:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.top a.back{white-space:nowrap}.top a.back{margin:0}
+.testo{font-size:19px;line-height:1.6}.testo h2{font-size:26px;line-height:1.2;margin:8px 0 12px}.testo h2+p{margin-top:0}.testo h2:not(:first-child){margin-top:36px;padding-top:28px;border-top:2px solid #B5A88F}.testo p{margin:0 0 16px}.testo a{color:#B0761A;font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.tot{font-weight:900;font-size:16px;background:#fff;color:#2B2B2B;border:2px solid var(--gold);border-radius:999px;padding:5px 14px;white-space:nowrap}.tot small{font-weight:700;opacity:.65;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="back" href="index.html">‹ Pagina iniziale</a><span class="tot" id="tot"></span></div>
+<h2 style="text-align:center;margin:0 0 14px;font-weight:900">Archivio</h2>
+<a class="t nuova" href="torre-12.html" data-n="12" data-max="16"><b>9</b><span><i class="tit" style="font-style:normal">Un contrabbasso in soffitta</i><small>16 punti</small></span><em>Nuova</em></a>
+<a class="t" href="torre-15.html" data-n="15" data-max="31"><b>8</b><span>Il vecchio marinaio<small>31 punti</small></span></a>
+<a class="t" href="torre-13.html" data-n="13" data-max="18"><b>7</b><span>Una matita spezzata<small>18 punti</small></span></a>
+<a class="t" href="torre-11.html" data-n="11" data-max="17"><b>6</b><span>Dentro ogni parola<small>17 punti</small></span></a>
+<a class="t" href="torre-20.html" data-n="20" data-max="14"><b>5</b><span>Cena leggera<small>14 punti</small></span></a>
+<a class="t" href="torre-18.html" data-n="18" data-max="19"><b>4</b><span>Dopotutto<small>19 punti</small></span></a>
+<a class="t" href="torre-10.html" data-n="10" data-max="12"><b>3</b><span>La notte di Natale<small>12 punti</small></span></a>
+<a class="t" href="torre-9.html" data-n="9" data-max="14"><b>2</b><span>Il vento del nord<small>14 punti</small></span></a>
+<a class="t" href="torre-2.html" data-n="2" data-max="6"><b>1</b><span>Il pensiero<small>6 punti</small></span></a>
+</main>
+<script>
+{ let pt={}; try{ pt=JSON.parse(localStorage.getItem('torre-studio-punti')||'{}')||{} }catch(e){}
+  let pr={}; try{ pr=JSON.parse(localStorage.getItem('torre-sito-progresso')||'{}')||{} }catch(e){}
+  document.querySelectorAll('a.t[data-n]').forEach(a=>{ const n=a.dataset.n, q=pr[n]; if(pt[n]==null && q && q.ok>0 && q.ok<q.tot){ a.classList.add('incorso'); const sm=a.querySelector('small'); if(sm){ sm.textContent='In corso · '+q.ok+(q.ok==1?' parola':' parole')+' su '+q.tot; sm.className='corso' } } });
+  document.querySelectorAll('a.t[data-n]').forEach(a=>{ const n=a.dataset.n; if(pt[n]!=null){ a.classList.add('fatta'); const sm=a.querySelector('small'); if(sm){ sm.textContent=pt[n]+' / '+a.dataset.max+' punti'; sm.className='fatti' } } });
+  const fit=()=>document.querySelectorAll('a.t.nuova .tit').forEach(e=>{ let f=25; e.style.fontSize=''; while(e.scrollWidth>e.clientWidth && f>16){ f--; e.style.fontSize=f+'px' } }); fit(); addEventListener('load',fit); addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(fit);
+  const t=document.getElementById('tot'); if(t){ let tot=0,k=0; document.querySelectorAll('a.t[data-n]').forEach(a=>{ const v=pt[a.dataset.n]; if(v!=null){tot+=+v||0;k++} }); t.innerHTML='I tuoi punti: '+tot+' <small>· '+k+(k==1?' torre':' torri')+'</small>' } }
+</script>
+<script src="config.js"></script>
+<script src="progressi.js"></script>
+</body>
+</html>

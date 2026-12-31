@@ -59,27 +59,23 @@ a.imp svg{width:26px;height:26px;flex:none}
 </head>
 <body>
 <main>
-<div class="top"><a class="back" href="index.html">‹ Pagina iniziale</a><span class="tot" id="tot"></span></div>
-<h2 style="text-align:center;margin:0 0 14px;font-weight:900">Archivio</h2>
-<a class="t nuova" href="torre-24.html" data-n="24" data-max="11"><b>10</b><span><i class="tit" style="font-style:normal">Vento gelido sul tetto</i><small>11 punti</small></span><em>Nuova</em></a>
-<a class="t" href="torre-12.html" data-n="12" data-max="16"><b>9</b><span>Un contrabbasso in soffitta<small>16 punti</small></span></a>
-<a class="t" href="torre-15.html" data-n="15" data-max="31"><b>8</b><span>Il vecchio marinaio<small>31 punti</small></span></a>
-<a class="t" href="torre-13.html" data-n="13" data-max="18"><b>7</b><span>Una matita spezzata<small>18 punti</small></span></a>
-<a class="t" href="torre-11.html" data-n="11" data-max="17"><b>6</b><span>Dentro ogni parola<small>17 punti</small></span></a>
-<a class="t" href="torre-20.html" data-n="20" data-max="14"><b>5</b><span>Cena leggera<small>14 punti</small></span></a>
-<a class="t" href="torre-18.html" data-n="18" data-max="19"><b>4</b><span>Dopotutto<small>19 punti</small></span></a>
-<a class="t" href="torre-10.html" data-n="10" data-max="12"><b>3</b><span>La notte di Natale<small>12 punti</small></span></a>
-<a class="t" href="torre-9.html" data-n="9" data-max="14"><b>2</b><span>Il vento del nord<small>14 punti</small></span></a>
-<a class="t" href="torre-2.html" data-n="2" data-max="6"><b>1</b><span>Il pensiero<small>6 punti</small></span></a>
+<div class="top"><a class="back" href="index.html">‹ Pagina iniziale</a></div>
+<h2 style="text-align:center;margin:0 0 8px;font-weight:900">Archivio</h2>
+<p style="text-align:center;font-weight:700;font-size:15px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center"><span style="white-space:nowrap"><i style="display:inline-block;width:13px;height:13px;border-radius:4px;background:#008000;vertical-align:-1px;margin-right:5px"></i>sul sito</span> <span style="white-space:nowrap"><i style="display:inline-block;width:13px;height:13px;border-radius:4px;background:#E8B730;vertical-align:-1px;margin-right:5px"></i>confermata</span> <span style="white-space:nowrap"><i style="display:inline-block;width:13px;height:13px;border-radius:4px;background:#C62828;vertical-align:-1px;margin-right:5px"></i>da confermare</span></p>
+<h2 style="font-size:22px;font-weight:900;margin:22px 0 12px;letter-spacing:.5px">TORRI CONFERMATE</h2>
+<a class="t" href="torre-23.html" style="border-left:8px solid #008000"><b style="background:#008000;color:#fff">1</b><span>Un benvenuto nella torre<small>13 punti · sul sito</small></span></a>
+<a class="t" href="torre-24.html" style="border-left:8px solid #E8B730"><b style="background:#E8B730;color:#2b2620">2</b><span>Vento gelido sul tetto<small>11 punti · confermata</small></span></a>
+<h2 style="font-size:22px;font-weight:900;margin:22px 0 12px;letter-spacing:.5px">TORRI DA INSERIRE</h2>
+<a class="t" href="torre-2.html" style="border-left:8px solid #C62828"><b style="background:#C62828;color:#fff">1</b><span>Il pensiero<small>6 punti · da confermare</small></span></a>
+<a class="t" href="torre-9.html" style="border-left:8px solid #C62828"><b style="background:#C62828;color:#fff">2</b><span>Il vento del nord<small>14 punti · da confermare</small></span></a>
+<a class="t" href="torre-10.html" style="border-left:8px solid #C62828"><b style="background:#C62828;color:#fff">3</b><span>La notte di Natale<small>12 punti · da confermare</small></span></a>
+<a class="t" href="torre-18.html" style="border-left:8px solid #C62828"><b style="background:#C62828;color:#fff">4</b><span>Dopotutto<small>19 punti · da confermare</small></span></a>
+<a class="t" href="torre-20.html" style="border-left:8px solid #C62828"><b style="background:#C62828;color:#fff">5</b><span>Cena leggera<small>14 punti · da confermare</small></span></a>
+<a class="t" href="torre-11.html" style="border-left:8px solid #C62828"><b style="background:#C62828;color:#fff">6</b><span>Dentro ogni parola<small>17 punti · da confermare</small></span></a>
+<a class="t" href="torre-13.html" style="border-left:8px solid #C62828"><b style="background:#C62828;color:#fff">7</b><span>Una matita spezzata<small>18 punti · da confermare</small></span></a>
+<a class="t" href="torre-15.html" style="border-left:8px solid #C62828"><b style="background:#C62828;color:#fff">8</b><span>Il vecchio marinaio<small>31 punti · da confermare</small></span></a>
+<a class="t" href="torre-12.html" style="border-left:8px solid #C62828"><b style="background:#C62828;color:#fff">9</b><span>Un contrabbasso in soffitta<small>16 punti · da confermare</small></span></a>
 </main>
-<script>
-{ let pt={}; try{ pt=JSON.parse(localStorage.getItem('torre-studio-punti')||'{}')||{} }catch(e){}
-  let pr={}; try{ pr=JSON.parse(localStorage.getItem('torre-sito-progresso')||'{}')||{} }catch(e){}
-  document.querySelectorAll('a.t[data-n]').forEach(a=>{ const n=a.dataset.n, q=pr[n]; if(pt[n]==null && q && q.ok>0 && q.ok<q.tot){ a.classList.add('incorso'); const sm=a.querySelector('small'); if(sm){ sm.textContent='In corso · '+q.ok+(q.ok==1?' parola':' parole')+' su '+q.tot; sm.className='corso' } } });
-  document.querySelectorAll('a.t[data-n]').forEach(a=>{ const n=a.dataset.n; if(pt[n]!=null){ a.classList.add('fatta'); const sm=a.querySelector('small'); if(sm){ sm.textContent=pt[n]+' / '+a.dataset.max+' punti'; sm.className='fatti' } } });
-  const fit=()=>document.querySelectorAll('a.t.nuova .tit').forEach(e=>{ let f=25; e.style.fontSize=''; while(e.scrollWidth>e.clientWidth && f>16){ f--; e.style.fontSize=f+'px' } }); fit(); addEventListener('load',fit); addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(fit);
-  const t=document.getElementById('tot'); if(t){ let tot=0,k=0; document.querySelectorAll('a.t[data-n]').forEach(a=>{ const v=pt[a.dataset.n]; if(v!=null){tot+=+v||0;k++} }); t.innerHTML='I tuoi punti: '+tot+' <small>· '+k+(k==1?' torre':' torri')+'</small>' } }
-</script>
 <script src="config.js"></script>
 <script src="progressi.js"></script>
 </body>

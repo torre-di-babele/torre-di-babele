@@ -195,6 +195,7 @@ button:disabled{opacity:.4;cursor:default}
 #over .card .row{position:sticky;bottom:0;z-index:2;background:var(--panel);margin:8px -16px 0;padding:10px 16px 12px;flex-wrap:wrap;box-shadow:0 -10px 12px -12px rgb(0 0 0 / .35)}
 #over .note{margin:0 0 12px;font-size:12.5px}#over .note:empty{display:none}#over .grid{display:none}
 @media (max-height:740px){ #over .omfin{font-size:24px} #over .bw{font-size:24px} #over .card h2{font-size:13px} }
+/* domanda_regole */.regoleQ{text-align:center;font-weight:800;font-size:clamp(17px,4.6vw,20px);line-height:1.35;color:#6b5a2e;margin:18px 12px 0;padding:12px 14px;border:2px dashed #C9B48F;border-radius:14px}
 
 /* rifiniture: caratteri più grandi, avanzamento sempre visibile */
 .toast{font-size:19px;min-height:50px}
@@ -244,6 +245,7 @@ html,body{touch-action:pan-x pan-y}
   <div class="legrow"><div class="info" id="info">Tocca una parola vuota</div></div><button id="menuB" class="g" type="button" aria-expanded="false" aria-label="Menu">···</button>
   <div class="bravo" id="bravo" aria-live="polite"></div>
   <div id="progr"></div>
+  <p class="regoleQ" id="regoleQ">Non ricordi le regole?<br>Clicca sul punto interrogativo in&nbsp;alto&nbsp;a&nbsp;destra</p>
  </div>
  <div class="kb" id="kb" hidden></div>
  <div class="pop" id="pop"></div>
@@ -520,7 +522,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("Yj62qoRCHKuAlkO8tCNu7lvklelUJClydXBxf8S2iSGbdRqlf8LY9HBUKAaeklWeW6Vm5RPWxcFABmqMrelrC39HyDTn2GKOjj9Uw63wLoKzvgkdXwjV2GRfHSGiN40ffQmRsFaECTfwNT7ldai2jd593C9n3rHQ2ke2go0m+xQOx36hog6Thh8rvEGLeafXSjrfWwv26zFE3V/7rB6IoM9uFOHWJXrN79v9ZMSfslWK1FABxLnoO00NDch2iKQfR2/Y0rXDpvID5VbAkzGhaPh5nZmoNP8vbmOFR4q3QTz3lf+LSH189JnvQI48CZ9+xKQySB0vhcVFj0EU/X+BKpwh1BwC0O2K9NN2bKxzCuzi4JcFnWoc8bPbBV9K20sXUnvwBGvSP+Ol6Q==",2013445791);
+const PARTITE = _tdb("USx10WS7FTHkjyrVCCgtFge9GpMPLLyDjmhzkxDIILNTjPgXLYXNvzd/DUBxor10BXfxYpo2OmF+so+9isFXcIEVDqF3XnOzvh5iB3cYaMh1L8eyq9KQYP0TsLE3zw4gtE/C7dGb298c4EcxOypKJtjQjh+6xMGaxVrqEv26kWe7f5++bJ2JOJHEQzUWqjt5CCZOypb7ZTTfRAmpk2jpYpdyfe48VfEjKi5mRI+ioeTNHiXiw7Ctgseq+sXEwg7PDoBCRFOcneLltUev42ak/Ki7n5dqP82Ur3JxXtg7Psbq8JuFrlW5ykz4gOcOywuPpi77cqBdGqo9esKUo/HkPAEWoONOcMl19Lq+NNz6SNPz3epC+LD8IdZoeLcNmC+GMXO83EhHQwakRw==",1153622181);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
@@ -917,6 +919,7 @@ function trasferisci(wi){ const auto=[], fatte=new Set([wi]); let coda=[wi];
 const QUASI=['Ci sei quasi!','Buona strada!','Fuochino!','Stai andando bene!','Quasi!'];
 const DAI=['Niente paura!','Riprova, ce la fai!','Non mollare!','Coraggio!','Capita a tutti!'];
 const aCaso = a => a[Math.floor(Math.random()*a.length)];
+/* domanda_regole */ { const d=document.getElementById('regoleQ'); if(d){ if(st.tent>0||st.scritte>0||st.done) d.remove(); else { const h=e=>{ if(e.target.closest('#tw,#kb,#gVia')){ d.remove(); document.removeEventListener('pointerdown',h,true) } }; document.addEventListener('pointerdown',h,true) } } }
 function sbagliata(wi, want){ const sh=shown(wi), P=pos(wi), giuste=P.filter((i,j)=>!sh.has(i) && typed[j]===want[i]); typed='';
  if(giuste.length){ st.rev[wi]=(st.rev[wi]||[]).concat(giuste); save(); paint(false); suona('quasi');
   giuste.forEach(i=>{ const t=$(`t${words[wi].ri}_${words[wi].s+i}`); if(t && !fermo()){ t.style.animationDelay='0ms'; t.classList.remove('flip'); void t.getBBox(); t.classList.add('flip') } });

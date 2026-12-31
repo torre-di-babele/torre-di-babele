@@ -523,7 +523,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("ZlNaYP0SuOEa7Hc0CviYP3EidQmkNT+CH6mTQ+67l99uhSKTmeMjDlbV2Vny2s7UlxgAahaDIbCRIg1M7/8SkWNsEVTwd+WM2aTdlXrzjx+qIc6a3anqCwOf8jSutfYXnUTpbgd623OnAdQQkp6bf/B5Cqco8Bc/KFViCY86GMTyhNDP2n3YA2TsprsFqabxq2b6zoOiQjUUC81VUASybl0md94XHbPpAAfVac4KXZvZy+0iRaa+dMAlIN3nKwbJLHgeoRMWMuBfpBQBxu8NPwxqaBoFHBlTFE/WWIWsibRA435ja9j8LoczqiiBYF6kSSGoAQPbbC5uiQ5iTJKn0+hRilJfisiWyBrQ433agFPAyJxEv2Sd3DlQJwR20vILnT3UwoIUj/Da9Qsvq+QLnLMCDjU9zV20Q2IKfVkpHtdlhwLKY0/vuokzT7PtsTQyzvY+EWspGyTAhpHwPFzJBKRiN9HE5MstlLTEULqc0W/5qtwbwdlzlDQIMy9V3K4Mw4BDBlDAScjpGnop95nrdkV7mANlfkzwmANw3+fiOwo0jSufJ8r+L7s6oWgYIZz0+F2/Po9pc8WWsVcKbvzI5ClSL6ixlrnYkdZqAdgDkwPtMlVSZg9FTr6dubm1ZTTzxK4Ez6jAFPftHF4GZ3f3rU+ayK3NX0XF4ucAgY6GRpPi7UJIAkQ8ax2gkVVQy8Q=",1001134685);
+const PARTITE = _tdb("aAo3ayaBx5yc1TBFve9JK0S6/somdhiWQB9EGrkPWbY1vmJSwRJkAaZZC/j7ziJf+3yuvdVs8TYbVI0zfK9p4pE0ZxjRsMuumUpVno3h7Fmcy8EoR4m2bljlhUB6uzCD+uoLJ9BJz3qYSoS0fpnvR5qbFU5iTXggu3EJu8fKSVm467WNq3JI2Gb4vsHP8EYbAYvXKfkGhX8Y7bHVcHvcb5cvlSs9QVwU9EfkIivNNJPGmZ+5/gBvAJ9Pc/VSTNChbY2pv70fgfslBlExiiTFPfFnHVFesjHWBqSR92wMUHCyPoDTmpzLP6y8I1lmw3UfOYNkUu562XFEyJqPOtgJLNT2ZcT1fuxleugLBW98ZN/1kv0yic9c6etH4fERC4JczZnsENIyVdnd1fBmGqe4OsMmAr4jQR/TL4AQhoMyeFggJnGeMcYi6qGoWS3HhJ4oSq4pcYCASs2PVt9L8ifJQzf1Y4VFhAQDZS8fEcuk8N0raAyghLkFyiSL1h1lFGeTEA2t1RnwZskzOYBgjObmh929cDSLjX9nE5vUuVEfFx0iGPYiLNHB8dmZzwCezDwLM1dGrHwLa8deo+sTOANXSmNfyT3YBrd4H05pURVzKE7+K5jAUeLQPyP2S7A0tJEbRtak1Y9heQXdmQXw0pntB88A4Rh/mgghvIbXRxsT2a7h83a1Sx93GmvU9s4V294=",1343912702);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
@@ -871,7 +871,7 @@ function apertura(){ if(fermo()) return;
 
 // ---- interazione
 // collegamenti utili: quelli che portano a lettere già note (se nessuna è nota, tutti)
-const utili = wi => { const p=partnerOf(wi), k=p.filter(({ot})=>spanOn(ot)); return k.length?k:p };
+const utili = wi => { let p=partnerOf(wi); if(wi===sel){ const w=words[wi], sh=shown(wi), q=p.filter(({me})=>{ const idx=[]; for(let k=Math.max(me.s,w.s);k<Math.min(me.e,w.e);k++) idx.push(k-w.s); return seg ? idx.some(i=>seg.includes(i)) : idx.some(i=>!sh.has(i)) }); if(q.length) p=q } const k=p.filter(({ot})=>spanOn(ot)); return k.length?k:p };
 const partnerOf = wi => { const w=words[wi], out=[];
  ladders.forEach(l => { for(const [me,ot] of [[l.up,l.dn],[l.dn,l.up]]) if(me.ri===w.ri && me.s<w.e && me.e>w.s) out.push({l,me,ot}) }); return out };
 const spanTxt = sp => { const r=R[sp.ri]; let o=''; for(let k=sp.s;k<sp.e;k++){ if(k>sp.s && r.wOf[k]!==r.wOf[k-1]) o+=' '; o+=r.chars[k] } return o };
@@ -959,7 +959,7 @@ function sbagliata(wi, want){ const sh=shown(wi), P=pos(wi), giuste=P.filter((i,
  if(giuste.length){ st.rev[wi]=(st.rev[wi]||[]).concat(giuste); save(); paint(false); suona('quasi');
   giuste.forEach(i=>{ const t=$(`t${words[wi].ri}_${words[wi].s+i}`); if(t && !fermo()){ t.style.animationDelay='0ms'; t.classList.remove('flip'); void t.getBBox(); t.classList.add('flip') } });
   msg(aCaso(QUASI), `${giuste.length===1?'Una lettera è':giuste.length+' lettere sono'} al posto giusto e ${giuste.length===1?'resta scritta':'restano scritte'}: ${schemaSel(wi)} · questo tentativo non conta`); return }
- st.vuoti++; st.vw[wi]=(st.vw[wi]||0)+1;   // conta solo il tentativo a vuoto
+ st.persi=(st.persi ?? st.vuoti)+(punti()>0?1:0); st.vuoti++; st.vw[wi]=(st.vw[wi]||0)+1;   // conta solo il tentativo a vuoto
  const libere=seg ? buchi(wi).filter(i=>seg.includes(i)) : buchi(wi);   // la lettera d'aiuto non completa mai la parola: almeno l'ultima resta da scrivere
  if(libere.length>1){ const nx=aCaso(libere); st.rev[wi]=(st.rev[wi]||[]).concat(nx); save(); paint(false); suona('dai');
   const t=$(`t${words[wi].ri}_${words[wi].s+nx}`); if(t && !fermo()){ t.style.animationDelay='0ms'; t.classList.remove('flip'); void t.getBBox(); t.classList.add('flip') }
@@ -1024,7 +1024,7 @@ function aiuto(){ if(sel===null) return; const wi=sel, n=len(wi), sh=shown(wi);
 
 // punteggio: contano solo i tentativi a vuoto (nessuna lettera nuova al posto giusto), pesati sulle parole scritte (non quelle automatiche)
 const quotaVuoti = () => st.scritte ? st.vuoti/st.scritte : 0;
-const punti = () => Math.max(0, st.scritte - st.vuoti);   // +1 per parola scritta, -1 per tentativo a vuoto, mai sotto 0
+const punti = () => Math.max(0, st.scritte - (st.persi ?? st.vuoti));   // +1 per parola scritta, -1 per tentativo a vuoto, mai sotto 0
 let ptPrima=null;
 function mostraPunti(){ const p=punti(), el=$('pt'); if(!el) return; $('ptN').textContent=p; el.setAttribute('aria-label',`Punti: ${p}`);
  if(ptPrima!==null && p!==ptPrima && !fermo()){ const su=p>ptPrima, dp=Math.abs(p-ptPrima); el.classList.remove('su','giu');

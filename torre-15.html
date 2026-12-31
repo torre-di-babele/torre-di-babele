@@ -198,6 +198,7 @@ html.leggero .lit{animation:none}
 @media (max-height:740px){ #over .omfin{font-size:24px} #over .bw{font-size:24px} #over .card h2{font-size:13px} }
 html,body{touch-action:pan-x pan-y}
 /* tastiera_centrata */.kb{width:100%;max-width:540px;margin-left:auto;margin-right:auto;box-sizing:border-box}.kr:not(.az) button.w{max-width:72px}
+/* domanda_regole */.regoleQ{text-align:center;font-weight:800;font-size:clamp(17px,4.6vw,20px);line-height:1.35;color:#6b5a2e;margin:18px 12px 0;padding:12px 14px;border:2px dashed #C9B48F;border-radius:14px}
 
 /* rifiniture: caratteri più grandi, avanzamento sempre visibile */
 .toast{font-size:19px;min-height:50px}
@@ -247,6 +248,7 @@ html,body{touch-action:pan-x pan-y}
   <div class="legrow"><div class="info" id="info">Tocca una parola vuota</div></div><button id="menuB" class="g" type="button" aria-expanded="false" aria-label="Menu">···</button>
   <div class="bravo" id="bravo" aria-live="polite"></div>
   <div id="progr"></div>
+  <p class="regoleQ" id="regoleQ">Non ricordi le regole?<br>Clicca sul punto interrogativo in&nbsp;alto&nbsp;a&nbsp;destra</p>
  </div>
  <div class="kb" id="kb" hidden></div>
  <div class="pop" id="pop"></div>
@@ -523,7 +525,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("A3EiPMoaeqOS2dWXtW1wRXbuu0r0NKjtw8tK9p0hn/OXgKow+y4FPQbnI0/BEGvt+sLyziKvrthWRVRknZxgx3/l8SlTeCJjD5buydZG1HDr3/g2QlzO0Jh5Tuk8S+3Nk2m6oFgQsD5vgD5KlHLCnV306C/xwqVpxKKAt0tLbNKvzDAxr3OgefKtxrk6Fn68EUrXl8Y6dAHh/SKYLItQbsFzT9OyjVBxqHmSfm73ve5toxpD47Hs1huRiTyMj/ntgMy9xWs4bct32JB1XJHD9V3PPWzVt4ROBlhXKRUWWWEY4pKbu7LfTtpCVjMja2mXumNzTJczWyjKftSRSP+I45wEOUMpaxsjZpEmg58r2iWAvZ6aJaOgdwvVnmB9CQAMj1PpL855ULbNuttckb7JEtqru1IhMURlALytB8zZ0hCorG0GGt4fVavWA3SFZ/4Hg+Cil9mAyFMCfm3jLJ6Gq5gDlv+uu76USCox/hkZ/dJwD536kshuFQWjcVGuh2uYbFehUxWwPphKWufG3hV1T3OoSwdFINAKYzU+xiFpuiky9vh5K6R/4YFSx8kxJQ0a+7Gpylfj+rbAmj9UTJ6i2q9JvjE74hODaWQHIHXopKyqFVq2CYUig4kCRejMfaWObooVXuwUxWlt5VwWEkugpAEPATr7zSGrgCNpzwW2OnIHqOFUmOltFWljB1Zunai7tjTHQbEGqHOpRAw4Zy7zKloEcWHklBKxZdbu6TVY86V6JNKUwyuruoovJvrzLaPg+acEbv5yPNUOMyJqco/yyfGolKMSj8GXesJl7EBwwxKyRhRIfb2VseucfvxovRlZNHRbAo4i0PZhw4GNmqJ0yCQjNEspYF+BRr0ENg6rY1z0o0ZKpmJ+hBGQ7cffL8S7ybigETBbcOipfQdZ5Ld0o9bgXOWam21uJcKZc2VI3IQiYPB9VhP3QmFYjegeyTNnkjlkruV1AsefzyVyv9GyJYhhLbWMPddyOaewAioZUE2zk3OQ6fyTT/c5+w+V3Zj6VqSZDAIBKUO8JPofuoB7WY6W2mMQ27IQn6Uu2gtt7u9eXhX34yuT6o3uNwYv4KY1uUALh4KePaNl+999+mpCq+wgrofV4yg/xxUrnZ6MxuUKJByCfyi6FlM9Dn2B8F5mWk9P1O04JiGlLj2ZNY3QqtY4fIvjtrDmL0dvwLD7xa5pVjZVp5ZyFFOnf0qIFL/i1Hq8Fhceb5xHjQXqIE/ApVLfpEq0ip0cFYyu6kM/byU3SuqlbPRAsfwLsUw32qBBnXQ/30r4PTYzHhBqgXBxLOo5+RQbkdLKgnCtMH+ySXZb5lpmaLom2G1TwArHNf9NAWOgwUOOJuRjZUGxrJboOuPrhGvuqX8/HHHAyyczlvhx8YSvDDIAqXVvvVJmuwNp32yF5C53Gnz1EAHV9OoI6clDFiwSF0QSNLG5yHc4K0cItzOTmhqU2OpRuw1rEHnBPldsbLNlvUJn/Jsat32ImG+lo39/anXw20I1rbBuie+UZ6KXsc9YmP9lvGZz5j/2gw+UXL8m9NAcfKK8fuUsQZKH+ko+f6lbN4tu5SEDZSzCvS7QiQG+rq0htEmZRrisguNJVRjGYk693R9yxRrCXkYwsQ/dJFuK3yOk5gpX5ZQzBGJTvoFlEXqbibQNYbZ/UZwUDU+PIyceqWqy2X/kkpwxDZNqaUgJAuM91lsbjM1fXb2ErBGjzaraFFz2ERp/z7hj+udBNa0BXfFAk7A=",699200963);
+const PARTITE = _tdb("IPJsKArotCi9FT260/BRe8CIeJVDcUmC/nt+fq1o7Jq+LpaNCvFD+l6XJI4HSiKXvX+n1xpI4Pr/U+1BJnZrNH7IzWLki6u5ZF8LGpNqzNm4Sv9Du28H9JmN4Tmlp+CXNu+Ce1164SthzrARjPun6Mc9Vc7rHcg+M7du/ktX0vftDT6RC8qDH+ckfdWjeuIz7JecYAD7lnqUK1dUc770tY8UNimn3eBimOgm/nl9fXAVZKL8+nNeqYlupp/AVwQi29pcv5Vbo5lS2/E37ztwT1bK1LUNQaYV/Ma0KOGzz24ztepv2uW/kqmnlKOMVvZjpaSkwz2LBPzMelZC9Wg1CKwe07WpYdqcFV4J/+rwS3FVYujsTnA0eizRFoi4z75uzlbSYNtzM8A9MLVGojxIdZVo1loHCS3NTHEsF+AqHAaOnQghbW/RIzDy+ELR3tibkXs4/JqXFCTn1cv5wZMeQkNfMDSVmOWd/anJbbSTlwZ8Q/nSfryc5LVfR0fsZqr/hly33cZGJfHTBvHLyWeT1I36WBS6J5IQZYSsq7hTi2va832Zy1niESkvh0S7NYp+/FVyvgqb6aVE8oV/M6UQEjN1rGHglP1kuLafc3kk2ZFyf3D1Pznj07HROfLOHi/9d0r5WSdA0GiKoaDBMho7c+gcfTHCdwshHJzETxtGZLaiVN+suKuFDkCYGG3K7UWst8sOWKdHEcLwvRFB3CWZb9IO39aenfKrPdWRtP0QpO1UuuBcfzpw68xbsJ4uHdXZwkGJhRPECMqP0NG7wQHWSwSO7GZECkA8lmFnSXEO1zu37bbSiO/ZU56tdP8a+ZJmS0S2EUiAK4VwAJLgf1gFyh19cmcNKkywiOLcyMYUC1A/fPxduF8lUdE7ewmU1uikqekwd+TTGdxpge2zhr+AZi2Ip8DYJYEAojq3iGPm1kBDEZLHuj3vf4VQgmz7WH3oTItnj9FXjhGWQ81PxmsX+TecvaW6JAkW6qJoiKZojewIFbFQdqGSh/Xk/EEt8ZLLnFIUReIbOAPgKC9drtpGpvR2/64BRRTeTG8fnAIqJ6DvztayOa4XcM3NoGmjt20jrg4q3oujJQbNZFGWoP4wrvyUqNHIbfQmCVzBTeT/zNxdskO1M0no85VPdeor2v9P/ZZGsa3hR384MKnqxHkaC2fMamNTZdA6gvm+kFSMhCsklovfcrCY7K1Q1eEBsPEwiwn5snP0XKL9Zf5xlpcoEMsHaPacrUtk7SPaO1z54uegvnY21PD1Uk2w/Hy3KX4wy6Ut/D9KllWbuZu/E3Zh6TmQubNQWUoOl1iOxGoCb0IFIv3gvv1FcI1t9tJthP5FHJkI6H6BPq0wz9TrS33X9fTDV0Du3FHXTMMSkgo2b7R60NpePW6S3Z5tX5cJz8bUFqf6biwko86derYDCrApLG0Zx3RDkw3OpkP3P6fh8cjdiUh3acjDYIxdtvoKwKk2UITekZCMdg8vZ442ci0UsTYd1P5TLdNLpxYyZ4XslbckQBpXv61gtgV0bFU4R+0OM/WPpBvctlB6KDWspOTgQDA7G6qIxNr0a4SpKjEYcVBT/yGmreaC6r1alX1RbSAM4fNacQpplfGx9pKnngZlhLBllExhhi3G653oKPxIry8zOwRKP3OPHndEmJDsGfSy+ieN4cLsb5SOyXaWFwIXfajHvANKOnnHgYAxjzVZ9zsdHvHpbeRGXAabR4yMoSOZDDiIPxGLzUTcsosc3fY=",1803018745);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
@@ -955,6 +957,7 @@ function trasferisci(wi){ const auto=[], fatte=new Set([wi]), arrivo={}; let cod
 const QUASI=['Ci sei quasi!','Buona strada!','Fuochino!','Stai andando bene!','Quasi!'];
 const DAI=['Niente paura!','Riprova, ce la fai!','Non mollare!','Coraggio!','Capita a tutti!'];
 const aCaso = a => a[Math.floor(Math.random()*a.length)];
+/* domanda_regole */ { const d=document.getElementById('regoleQ'); if(d){ if(st.tent>0||st.scritte>0||st.done) d.remove(); else { const h=e=>{ if(e.target.closest('#tw,#kb,#gVia')){ d.remove(); document.removeEventListener('pointerdown',h,true) } }; document.addEventListener('pointerdown',h,true) } } }
 function sbagliata(wi, want){ const sh=shown(wi), P=pos(wi), giuste=P.filter((i,j)=>!sh.has(i) && typed[j]===want[i]); typed='';
  if(giuste.length){ st.rev[wi]=(st.rev[wi]||[]).concat(giuste); save(); paint(false); suona('quasi');
   giuste.forEach(i=>{ const t=$(`t${words[wi].ri}_${words[wi].s+i}`); if(t && !fermo()){ t.style.animationDelay='0ms'; t.classList.remove('flip'); void t.getBBox(); t.classList.add('flip') } });

@@ -520,7 +520,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("dsKK+ydLQhU4s3Eay67efxT9Ou3JHwjtcRT7qoy8tpSvIDinxUj6QWOimO4r5Oz6nTZiu0t7OpMO6afkuCTGKt1ojlvd5buTsdI0KJhT10JwEi9Zvb/fEpi/5aKHO4jZ9X8xJVPfVwr9qzUvt/BdBRzmwMznh9tflthlsLKhp2mtUW5g6c3G65Uqy6KCuPjQV/Q9wRwwURaa46LB1QXpA32KhzHK2TSyd3+bLw9FXRiEQ1WfwHtqMl9ZhQHs0Tfp4UxyP29gWnMqjuiIQUpONcwZPBqHmf0OopWLletVf9KanGjxgJBw8u6nnzaFaHO5CNIfw85m0+ypBKrDHljubmm/xdtd+YI7diWDg8O7X3ovpVsisF9/FC/DfXM9o20iLwl55XJFoT6xXu58nYwgE437ntlfsjBGWsZJW8oBbjI221S4h7A40RS429pJbc5DRPQrctnom5AXNbmxCocfZIvgPf1Sdv2ituB7bR9y2og3CUje1s/H7o5FCc0Z9558Hs8WpgzTJPz4EdiRIgXh1r7K/OzXvGa45SHtiubhWCFGwrHG5LmiSh8yPlTMo7rZORNfY/mbdkz01io1oFqQES3SbUaPwtppEG7mypcrROseDRzKWpY68+PsP+0zxZi2cc8eaHyVt20nQP3qz7EqVW4jbt7ydHuGcz+YF9Tb9dLEj9AnricdB9BUSQ3Oo+C3qegBxAR3LilxhAfonlPJhXuL87juTL/USif8wdiilCsjkdklOxc26ojpJXxI+vPZrsyqHZrfw0DQEMTqr4U4Rbgh2A==",1097595312);
+const PARTITE = _tdb("0SX3fpgDB2GDK1xqU4kO0xncD2W8yxQWW0kGmViRUcf3QLOsjKuSex9XA+4FSYKp7GFQ6irwuOqlLX3/6C3HtqHVaHvQ7ygKVJKB/ZEPtJxcUW0jPL9p3m0iAK558OjYjPLcAte0gsTcubuRkYS2Md5EQcUvvZjzkViKIMAni3kunY45z8ur6dAn8CGz6Jn2BUktH8bYmxrj3y5urUzVylM+22s83ieQi438D+7//Lan4AV3N3K5ZuVWQTfbNu4ekoMr2YfC8sjOycgojmB/fywRHB1m0wlEHfJWlD8UwKNLU29jwD7MPgFqPpVhKogaKi6+y/7ljTRj0qMscxILQSl/NFru+W2IdJ9MNiVTCIEg80mipKA8Lq7KLG51Rhx3lzsnEzJIFwVJgtMI60V8Akt6LeWtAJDIUz2cf6mxeZwIsRvIoF5fY2Vtgxs+sEOVFDSkIDtJ09UZimb6ADrFvcxezYIKKTxtjm+BPwnOS2ncZ5ej1Z8jxg2GSKD6QiqZ9Z/skuj4psGfddTU2ND76wn2tVux2WKuMQgHQBKxr8o8TrVC4khbq29zx5Ax/S+JRQtHtslzL6Mp8Pmy9b3TYqgi37zBGI7HbuQZY2Ha+VIzbjEp0MGaz3uVFFAUc9MnC/SmZaiNFibR/0A54lPDs3HPQdRNYJwC5n6EOAp0yKtSG/GTEb4RgvAJi/ktjUOqf+fhG++pocQ9uf+UEU1ZGoC/zii1wzPk1V3LiZ/nAgbMnXrMKKFBpdwOkWltcbpZdu5GDUpNCDI5WpdJ21JBotaz8g==",821495267);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
@@ -853,7 +853,7 @@ function apertura(){ if(fermo()) return;
 
 // ---- interazione
 // collegamenti utili: quelli che portano a lettere già note (se nessuna è nota, tutti)
-const utili = wi => { const p=partnerOf(wi), k=p.filter(({ot})=>spanOn(ot)); return k.length?k:p };
+const utili = wi => { let p=partnerOf(wi); if(wi===sel){ const w=words[wi], sh=shown(wi), q=p.filter(({me})=>{ const idx=[]; for(let k=Math.max(me.s,w.s);k<Math.min(me.e,w.e);k++) idx.push(k-w.s); return seg ? idx.some(i=>seg.includes(i)) : idx.some(i=>!sh.has(i)) }); if(q.length) p=q } const k=p.filter(({ot})=>spanOn(ot)); return k.length?k:p };
 const partnerOf = wi => { const w=words[wi], out=[];
  ladders.forEach(l => { for(const [me,ot] of [[l.up,l.dn],[l.dn,l.up]]) if(me.ri===w.ri && me.s<w.e && me.e>w.s) out.push({l,me,ot}) }); return out };
 const spanTxt = sp => { const r=R[sp.ri]; let o=''; for(let k=sp.s;k<sp.e;k++){ if(k>sp.s && r.wOf[k]!==r.wOf[k-1]) o+=' '; o+=r.chars[k] } return o };
@@ -921,7 +921,7 @@ function sbagliata(wi, want){ const sh=shown(wi), P=pos(wi), giuste=P.filter((i,
  if(giuste.length){ st.rev[wi]=(st.rev[wi]||[]).concat(giuste); save(); paint(false); suona('quasi');
   giuste.forEach(i=>{ const t=$(`t${words[wi].ri}_${words[wi].s+i}`); if(t && !fermo()){ t.style.animationDelay='0ms'; t.classList.remove('flip'); void t.getBBox(); t.classList.add('flip') } });
   msg(aCaso(QUASI), `${giuste.length===1?'Una lettera è':giuste.length+' lettere sono'} al posto giusto e ${giuste.length===1?'resta scritta':'restano scritte'}: ${schemaSel(wi)} · questo tentativo non conta`); return }
- st.vuoti++; st.vw[wi]=(st.vw[wi]||0)+1;   // conta solo il tentativo a vuoto
+ st.persi=(st.persi ?? st.vuoti)+(punti()>0?1:0); st.vuoti++; st.vw[wi]=(st.vw[wi]||0)+1;   // conta solo il tentativo a vuoto
  const libere=seg ? buchi(wi).filter(i=>seg.includes(i)) : buchi(wi);   // la lettera d'aiuto non completa mai la parola: almeno l'ultima resta da scrivere
  if(libere.length>1){ const nx=aCaso(libere); st.rev[wi]=(st.rev[wi]||[]).concat(nx); save(); paint(false); suona('dai');
   const t=$(`t${words[wi].ri}_${words[wi].s+nx}`); if(t && !fermo()){ t.style.animationDelay='0ms'; t.classList.remove('flip'); void t.getBBox(); t.classList.add('flip') }
@@ -986,7 +986,7 @@ function aiuto(){ if(sel===null) return; const wi=sel, n=len(wi), sh=shown(wi);
 
 // punteggio: contano solo i tentativi a vuoto (nessuna lettera nuova al posto giusto), pesati sulle parole scritte (non quelle automatiche)
 const quotaVuoti = () => st.scritte ? st.vuoti/st.scritte : 0;
-const punti = () => Math.max(0, st.scritte - st.vuoti);   // +1 per parola scritta, -1 per tentativo a vuoto, mai sotto 0
+const punti = () => Math.max(0, st.scritte - (st.persi ?? st.vuoti));   // +1 per parola scritta, -1 per tentativo a vuoto, mai sotto 0
 let ptPrima=null;
 function mostraPunti(){ const p=punti(), el=$('pt'); if(!el) return; $('ptN').textContent=p; el.setAttribute('aria-label',`Punti: ${p}`);
  if(ptPrima!==null && p!==ptPrima && !fermo()){ const su=p>ptPrima; el.classList.remove('su','giu'); void el.offsetWidth; el.classList.add(su?'su':'giu');

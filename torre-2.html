@@ -520,7 +520,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("RvvkjCNyIGfRxvhw+6ySJtNwX8EVGLPzOOG5j8P+AETZl0fOAZNHpfroi0BODVTrpsGr9F25h/iBNK1KD50Tvr4Wowfip3cKgu6HqAvzFRUWObL/B0g+/gSOLDU0zkD2etg0sbAscPSeWtUKjUs0nm3SAjUgG0Zulh6zIHgW/0x3IL2LRY806zIzOSKPTsapT6JXYIn/H46kh9xA+Izu/5mopKsO3jkJhU07DZcoZLDUfA+cDqRar8gobovdiq812tUp1xAG5DLII4ZXQ0uR4xAgzYx5zgPGLVT2TMgjRxDZGH61lrLpPYD7wkmva4QmKwsY472m7r62NqpqcwgCbFPKsNdcYbRRq20827dS2WxVhrV/7mi03jZbf7Ek2Gnye3jpnQqR04Tn3Q==",1819370592);
+const PARTITE = _tdb("Yj62qoRCHKuAlkO8tCNu7lvklelUJClydXBxf8S2iSGbdRqlf8LY9HBUKAaeklWeW6Vm5RPWxcFABmqMrelrC39HyDTn2GKOjj9Uw63wLoKzvgkdXwjV2GRfHSGiN40ffQmRsFaECTfwNT7ldai2jd593C9n3rHQ2ke2go0m+xQOx36hog6Thh8rvEGLeafXSjrfWwv26zFE3V/7rB6IoM9uFOHWJXrN79v9ZMSfslWK1FABxLnoO00NDch2iKQfR2/Y0rXDpvID5VbAkzGhaPh5nZmoNP8vbmOFR4q3QTz3lf+LSH189JnvQI48CZ9+xKQySB0vhcVFj0EU/X+BKpwh1BwC0O2K9NN2bKxzCuzi4JcFnWoc8bPbBV9K20sXUnvwBGvSP+Ol6Q==",2013445791);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
@@ -853,7 +853,7 @@ function apertura(){ if(fermo()) return;
 
 // ---- interazione
 // collegamenti utili: quelli che portano a lettere già note (se nessuna è nota, tutti)
-const utili = wi => { const p=partnerOf(wi), k=p.filter(({ot})=>spanOn(ot)); return k.length?k:p };
+const utili = wi => { let p=partnerOf(wi); if(wi===sel){ const w=words[wi], sh=shown(wi), q=p.filter(({me})=>{ const idx=[]; for(let k=Math.max(me.s,w.s);k<Math.min(me.e,w.e);k++) idx.push(k-w.s); return seg ? idx.some(i=>seg.includes(i)) : idx.some(i=>!sh.has(i)) }); if(q.length) p=q } const k=p.filter(({ot})=>spanOn(ot)); return k.length?k:p };
 const partnerOf = wi => { const w=words[wi], out=[];
  ladders.forEach(l => { for(const [me,ot] of [[l.up,l.dn],[l.dn,l.up]]) if(me.ri===w.ri && me.s<w.e && me.e>w.s) out.push({l,me,ot}) }); return out };
 const spanTxt = sp => { const r=R[sp.ri]; let o=''; for(let k=sp.s;k<sp.e;k++){ if(k>sp.s && r.wOf[k]!==r.wOf[k-1]) o+=' '; o+=r.chars[k] } return o };
@@ -921,7 +921,7 @@ function sbagliata(wi, want){ const sh=shown(wi), P=pos(wi), giuste=P.filter((i,
  if(giuste.length){ st.rev[wi]=(st.rev[wi]||[]).concat(giuste); save(); paint(false); suona('quasi');
   giuste.forEach(i=>{ const t=$(`t${words[wi].ri}_${words[wi].s+i}`); if(t && !fermo()){ t.style.animationDelay='0ms'; t.classList.remove('flip'); void t.getBBox(); t.classList.add('flip') } });
   msg(aCaso(QUASI), `${giuste.length===1?'Una lettera è':giuste.length+' lettere sono'} al posto giusto e ${giuste.length===1?'resta scritta':'restano scritte'}: ${schemaSel(wi)} · questo tentativo non conta`); return }
- st.vuoti++; st.vw[wi]=(st.vw[wi]||0)+1;   // conta solo il tentativo a vuoto
+ st.persi=(st.persi ?? st.vuoti)+(punti()>0?1:0); st.vuoti++; st.vw[wi]=(st.vw[wi]||0)+1;   // conta solo il tentativo a vuoto
  const libere=seg ? buchi(wi).filter(i=>seg.includes(i)) : buchi(wi);   // la lettera d'aiuto non completa mai la parola: almeno l'ultima resta da scrivere
  if(libere.length>1){ const nx=aCaso(libere); st.rev[wi]=(st.rev[wi]||[]).concat(nx); save(); paint(false); suona('dai');
   const t=$(`t${words[wi].ri}_${words[wi].s+nx}`); if(t && !fermo()){ t.style.animationDelay='0ms'; t.classList.remove('flip'); void t.getBBox(); t.classList.add('flip') }
@@ -986,7 +986,7 @@ function aiuto(){ if(sel===null) return; const wi=sel, n=len(wi), sh=shown(wi);
 
 // punteggio: contano solo i tentativi a vuoto (nessuna lettera nuova al posto giusto), pesati sulle parole scritte (non quelle automatiche)
 const quotaVuoti = () => st.scritte ? st.vuoti/st.scritte : 0;
-const punti = () => Math.max(0, st.scritte - st.vuoti);   // +1 per parola scritta, -1 per tentativo a vuoto, mai sotto 0
+const punti = () => Math.max(0, st.scritte - (st.persi ?? st.vuoti));   // +1 per parola scritta, -1 per tentativo a vuoto, mai sotto 0
 let ptPrima=null;
 function mostraPunti(){ const p=punti(), el=$('pt'); if(!el) return; $('ptN').textContent=p; el.setAttribute('aria-label',`Punti: ${p}`);
  if(ptPrima!==null && p!==ptPrima && !fermo()){ const su=p>ptPrima; el.classList.remove('su','giu'); void el.offsetWidth; el.classList.add(su?'su':'giu');

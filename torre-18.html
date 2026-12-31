@@ -64,7 +64,7 @@ button:disabled{opacity:.4;cursor:default}
 .help h3{font:800 15px Nunito,sans-serif;margin:14px 0 6px;color:var(--ink)}
 .help p,.help li{font-size:14.5px;line-height:1.45;margin:0 0 6px;color:var(--ink)}
 .help ul{padding-left:18px;margin:0}
-.help .tipi{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:14px}
+.help .tipi{display:grid;gap:10px;font-size:14.5px}.help .tipi .sc{display:flex;gap:12px;align-items:stretch}.help .tipi svg{width:26px;flex:none;height:auto}.help .tipi .sc>div{display:flex;flex-direction:column;justify-content:center;line-height:1.3}.help .tipi b{font:900 15px Nunito,sans-serif}.help .tipi .ex{font-weight:800;letter-spacing:.04em}
 .help .sw{width:34px;height:10px;border-radius:5px}
 .help .es{display:block;margin:6px auto 4px;max-width:260px;width:100%}
 .help .row{justify-content:center;margin-top:14px}
@@ -1208,8 +1208,8 @@ function intro(){ msg('') }
 
 $('over').classList.remove('on'); sel=null; $('kb').hidden=true; $('idle').hidden=false;
 draw(); apertura(); tastoAiuto();
-{ const SP={C:['significato opposto','ALTO → BASSO'],S:['stesso significato','CASA → DIMORA'],A:['stesse lettere in altro ordine','ROMA → AMOR'],L:['cambia una sola lettera','MENTO → MENTA'],X:['parole che vanno insieme','CAVALLO → TROIA'],T:['dall\u2019italiano all\u2019inglese','CANE → DOG'],P:['salendo si aggiunge una lettera','ORA → ORCA'],M:['salendo si toglie una lettera','CASTA → CASA']};
-  $('tipiH').innerHTML=Object.keys(SP).map(k=>`<span class="sw" style="background:${TIPI[k][1]}"></span><span><b style="color:${TIPI[k][1]}">${NOMI[k]}</b> · ${SP[k][0]}<br>${SP[k][1]}</span>`).join('');
+{ const SP={C:['2 parole di significato opposto','ALTO → BASSO'],S:['2 parole con lo stesso significato','CASA → DIMORA'],A:['2 parole con le stesse lettere, in un altro ordine','PORTA → PRATO'],L:['2 parole uguali tranne una lettera','MENTO → MENTA'],X:['2 parole che vanno spesso insieme','VINO → ROSSO'],T:['2 parole con lo stesso significato, in italiano e in inglese','CANE → DOG'],P:['2 parole uguali, ma quella sopra ha una lettera in più','ORA → ORCA'],M:['2 parole uguali, ma quella sopra ha una lettera in meno','CASTA → CASA']};
+  $('tipiH').innerHTML=Object.keys(SP).map(k=>{ const c=TIPI[k][1]; return `<div class="sc"><svg viewBox="0 0 30 66" aria-hidden="true"><path d="M6 2V64M24 2V64" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M6 12H24M6 25H24M6 38H24M6 51H24" stroke="${c}" stroke-width="3"/></svg><div><b style="color:${c}">${NOMI[k]}</b><span>${SP[k][0]}</span><span class="ex">${SP[k][1]}</span></div></div>` }).join('');
   const apriH=()=>{ $('help').classList.add('on'); $('menu').hidden=true };
   const FR={S:p=>`Trova un sinonimo di ${p}: una parola che vuol dire la stessa cosa.`,C:p=>`Trova il contrario di ${p}.`,A:p=>`Usa le stesse lettere di ${p}, in un altro ordine.`,T:p=>`Traduci ${p} (dall’italiano all’inglese o viceversa).`,L:p=>`Cambia una sola lettera di ${p}.`,X:p=>`Trova una parola che si associa a ${p}.`,B:p=>`Copia le stesse lettere di ${p}.`,K:p=>`Trova una parola della stessa categoria di ${p}.`,P:(p,su)=>su?`Aggiungi una lettera a ${p}, in un punto qualsiasi.`:`Togli una lettera a ${p}.`,M:(p,su)=>su?`Togli una lettera a ${p}.`:`Aggiungi una lettera a ${p}, in un punto qualsiasi.`};
   const apriTip=soloL=>{ const wi=sel??vis; if(wi==null){ apriH(); return } const w=words[wi]; const righe=(sel!==null?utili(sel):partnerOf(vis)).filter(x=>!soloL||x.l===soloL).map(({l,me,ot})=>{ const p=spanOn(ot)?'«'+spanTxt(ot)+'»':'«'+(()=>{ const r=R[ot.ri]; let o=''; for(let k=ot.s;k<ot.e;k++){ const wj=r.wOf[k]; if(k>ot.s&&wj!==r.wOf[k-1]) o+='  '; const ww=words[wj]; o+=(shown(wj).has(k-ww.s)?r.chars[k]:'_')+(k<ot.e-1?' ':'') } return o })()+'»';

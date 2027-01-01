@@ -534,7 +534,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("B3dMDAbn3LHplPv+JviaiZSEzWVWjJmuzK3e47pZdobvGkwZpTlZH5+52Numo+fMjvte4k59ls2S8DsUbhzFDIAy4LCqpWrhrB8ht+4EtEW+eywlS4WfqxaYu11nn/Ijw9BvY6SQEIH45mZoSDjQtugzV2JUv5kKkgkO+7mJzoKyIInb4inJ+Fx+x0dLxGSuJXpxslLaILnBQ/AT4MLzgVZT6xzS+kT7g6h/evKU/0X9CoP+uOb52upzIiQTKe1Nu23FMxwu8YcveuuTPqKLQbu5GO7JRbEPdtVRCF9V6uIBq8xZ31FpHFm56KQlnU0wQsQ11kmogPJ1dL3GCD12Rgxy/4bOOk63NClwKuhAeJMa3MG+Ki6jqKP5CJiWBUk9KJKl9dHWbYRrHOFKFvQoz2fR3lbmsaL5zNRtHty9Esef/Z6G5bgn5hrQvT3FydLkDqlANVpxWA2LViCS1d5ot7OkKhxspl1t91DtElFI0GFQITag84thUJrARjdwxRLy6ufxqmCCBBIfW27xkgNAjWbDa9Hxecyj8ioYJkNL74uL7ZNA1uT7UyPcIBKwnV5rjuOAWoXr8W+mhJaKp/ggguf3HjwMN8PYAyuEuAuhR1ydEfiavjhhSVPAH6jS1EbUwr6qd5cpldzBFu7yTOTnesmDHRwEFeaDZ4/mvJsQanXf/1G/vKVR5F1rQU5i591oYI3lr5Vjx/ukNcimJuxiDhlc+vQPuILMYO4OqRMx5iwQjrFfzQRtQTUsSKISCCazYhG1Dw/Qox4S9l9o2glQYJ3KqKPh8hWQc7b2Qzb+lYIN6dEc9om5becUIeEDxCYY95g7lSJH9CMw4EAG/SDnyD4234K8OvgruKjvsLg2bea8fzDK",1401658069);
+const PARTITE = _tdb("hBVAjbuYoOvz7e/0FWkIzx3o7o+QqjCB9YN2ycWMyC8bZN6l4YUiVz9A4cshayUlRyMujsjPbY0TtlSY3LaGivemAbazu7lVdUf6WNfaErLbUz99YC1/x3AQiiAScF48sYvO6NphGkCzStUIUjLUG/I18k/9kz+sOwzsnfX/6RdCIBu2o0ZowOR8o23yt/bgk5v0mdD+75s0b7vUwMA0yI0NXjQHRQF4/wLkgF/C5/3NTChiHlhMEJRsGbnLzUfvmU9QfAgHQlwwky3/VVk9DNZ/AgprY1cP8TcI+gyh9wHESLA9Y+3PVT/UDK/VsJ0d4O3O/ENTbdeZJMlQM/3R9R2sjq2rQAcO+y+Wh+c9SWVCTfHnfS/UNLiI3URHGcUSW/5B6fvo2BdEEgqnjZDaMM1Hq7weQ7fy4ivrUM5/9Z225ibmfHYoytn1g80dUg8DgTCA39mLBxH/e00hSXTIEWYe8E/EzKSzfZhSLztuc8wZvRp9CV5HEHoLufzGOGWPIQvfYlKclBc2nylAaBBbPReM0dbTjsLsa47IgSyeInIw2wxLZODZgap+j7w2fZI2fblFUdMbL2QCxKAkupYeps+Qd8k/3JbFsgmQ1t25CYfVSgvR0zCmTb9IyaebfOqc3D4rVAyF+JY0hUiw7v4ljR1zNEqy/J5xklc4/D2mj/skOM92aNqRoIrKznbeQWkxvDZ8Z5k67ilnC5hjYIyJ7FG3XjmVeRVQnOPtYFDjrr5Qx5abYSD2/11UQbhFnDd/szWwjrEMvi7n47AuU9iZMj0r7A2I80c3qXpJWmTvCJKagYj6D6/3nr+eAwtYymZvaUtrPllQL6F09REH9HQVh9SffxY2sB3P8+46XVoNVTz211FWluIzxuFnXxhf3cTYH7eIY/3CykN6e5Z2+kvwtSKtfu5r3d0Hjjca0aGI",488021295);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
@@ -644,7 +644,7 @@ const ladders = []; for(let ri=0;ri<N-1;ri++) for(const a of R[ri].sotto){ for(l
 const len = wi => words[wi].e-words[wi].s;
 
 // ---- stato
-const KEY='torre-fotobn3-'+norm(PARTITA.titolo);
+const KEY='torre-fotobn3b-'+norm(PARTITA.titolo);
 const nuovo = () => ({solved:[], hints:{}, rev:{}, blind:0, done:false, tent:0, tw:{}, scritte:0, vuoti:0, vw:{}});
 let st = nuovo();
 try { const v=JSON.parse(localStorage.getItem(KEY)); if(v&&Array.isArray(v.solved)) st=Object.assign(nuovo(),v) } catch(e){}
@@ -1223,10 +1223,10 @@ document.addEventListener('click', e => { if(!$('menu').hidden && !e.target.clos
   aggB(); if(!REG.profilo()) passo(0); }
 // una torre alla volta: quando la finisci passi alla successiva
 let corrente=0;
-function apri(n){ corrente=Math.max(0,Math.min(PARTITE.length-1,n)); try{ localStorage.setItem('torre-fotobn3-corrente',corrente) }catch(e){}
+function apri(n){ corrente=Math.max(0,Math.min(PARTITE.length-1,n)); try{ localStorage.setItem('torre-fotobn3b-corrente',corrente) }catch(e){}
  try{ history.replaceState(null,'','#torre-'+(corrente+1)) }catch(e){} gioco(PARTITE[corrente]) }
 on($('prossima'),'click', () => apri(corrente+1));
-let n0=parseInt((location.hash.match(/torre-(\d+)/)||[])[1])-1; if(isNaN(n0)){ try{ n0=+(localStorage.getItem('torre-fotobn3-corrente')||0) }catch(e){ n0=0 } }
+let n0=parseInt((location.hash.match(/torre-(\d+)/)||[])[1])-1; if(isNaN(n0)){ try{ n0=+(localStorage.getItem('torre-fotobn3b-corrente')||0) }catch(e){ n0=0 } }
 apri(n0||0);
 }
 

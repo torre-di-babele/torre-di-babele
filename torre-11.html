@@ -198,7 +198,7 @@ html.leggero .lit{animation:none}
 @media (max-height:740px){ #over .omfin{font-size:24px} #over .bw{font-size:24px} #over .card h2{font-size:13px} }
 html,body{touch-action:pan-x pan-y}
 /* tastiera_centrata */.kb{width:100%;max-width:540px;margin-left:auto;margin-right:auto;box-sizing:border-box}.kr:not(.az) button.w{max-width:72px}
-/* domanda_regole */.regoleQ{text-align:center;font-weight:800;font-size:clamp(17px,4.6vw,20px);line-height:1.35;color:#6b5a2e;margin:18px 12px 0;padding:12px 14px;border:2px dashed #C9B48F;border-radius:14px}
+/* domanda_regole */.regoleQ{text-align:center;font-weight:800;font-size:clamp(17px,4.6vw,20px);line-height:1.35;color:#6b5a2e;margin:8px 12px 0;padding:10px 14px;border:2px dashed #C9B48F;border-radius:14px}
 
 /* rifiniture: caratteri più grandi, avanzamento sempre visibile */
 .toast{font-size:19px;min-height:50px}
@@ -525,7 +525,7 @@ setTimeout(() => invia(false), 1500);
 <script>
 {
 function _tdb(s,k){const b=atob(s),u=new Uint8Array(b.length);let x=k>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(x>>>16&255)}return JSON.parse(new TextDecoder().decode(u))}
-const PARTITE = _tdb("JE9ejOzxmzGZcjtvI1MuhxXAGWI83cxaaEoS5yl6DtdN6lm8ml85M0tGCjs3WD5ia+m3zI9+LYEXVBSvYDRNp5mYXJHNLSAqUCCbPLz/94HyYejpgl6fau6o6pyaf5efU6Uq97PWkppBjQudaAIaSwK9asVWgTsaRnwYrFkLtySirwnWhAej0ruU/7mee+yqMAGUxHhej1D2xRcbjtAOz+xbjN9QfOlATk6DvU8gDLjBO0Bn9B8qa807webQo0ij2deNs5FuzaZlPIqkLd6opftpufqpJoV9ag6IM+ftCu0uAfJCfzLRIkmGZw8blDhAgv+4IRMZ/YRFSwbVRSSvc8QkGTci60h779L5Fg6+zJYkQ/3GBhRnP6ffwnOeU5H1TDPtj4cKR88WlXXlLEKJlbpc2gKEFUkfvxs0rsY6waonA+5g49zvX10iQkEU2cd70NmAqDryr+/Y0XqttI+OynxzcE9OCkxdbsrrhkUOLIj8zAXGHjcYdFq6Hhj2lTVTbY2jpPlF4hqYKGkAJszjJWZq6z/8JZCb1GOHxukBddLJJR28ocMpjfFQbiB/QjJ/CqkIqSXXBS7SqZD8Jn32bAmaWojHHUtg0rVrC1ldRDOtTCprDBgcPZmiiQYbIA7O0Fiq2M94Uvbivs4moRVf03GveqQNQ9KlwW+9Xk29H5qTsM08Teci/vQ71pTeRMuGiC6WqDSdBhWaxsDo3GBKc8GyvI44l5DFjlYdJSjLLZ0/4sdhgAGw1i1844Tn5aJoQtsoG5D5yY6RzRmltX+JsvrRIUwPtsFiwUNnj//M1GetwO0R5I3dMdNqY0iup4rWp062wpbLPsCRE7HfrYmpo/SDWPCJIFWbVsODZ6YaVh0fYHclPie+tyZDHI0cBfuic8ICXo3l9j5utSEMnTmL30X5eeMsLUiPJR5yzZrkvMHEP4W06Wz6zvop5WEKj+hPGhfN8NWk",1136502218);
+const PARTITE = _tdb("JQ6T0wmWA0ah0ex5qh4DC6tplpnJpNokAi1XMsKzoF7k6scfaOS6dcJ+dJvpY/9Mar9qoFh6QDSXXhPuil/3c9Qgaexz5dkqk6m9PmW7WmkReJ+62aWfSXvsh0FCTnXqgx1lTrorpx+HrqQCY+tVUoSpoTDDL1VjUmSV97/6xzbyII1zKqzL5AaJqnRcEP1stGbevEAcMCRxwTM3qxzzvKgMemyhYOn3hmTXjMAORRAACZqutSuMpae91njARMwvMhfYREghDtYiJAfzVvAJsgpfD2HhdCStCC9axeZx80Qi2/yxHeqxMrKRuP8Sb2j0Vvu+PqhG5qX8m/E7lZU0yfX3PF9jSiKErQvInnDEiYaOXb482hbXLD+klna645D0fGmznof7lD/Peai6rwcG3g8HQjoKrkgeuY3AmbrBVO5gTXKczwFTacP/8sNcosC0oSoEJD4kOhhnZDAqQScsNRTRimb7yOrQzy17DVZQbyqid47W4qCDLsCycgujF2Hi7QFNeMYDqFLp57JGRWcqE3n6jnotEylcF/6Si9vkBgxCkodSAzwnyCSFuQSrFwls3Zly1MfyUV1Nl69l7L0FT7M5VtiREiT+51GWuCFQk1DKZCy1fd0wGEnFetZ/Wxq91DgtaCu8T4ELb6y4AeGgy1451o6SynMiDX/MVonDwXzzKmT9dzvOztjkTLcEGqjqB3JYNfG4NIiw1id60/93tRkGutAE8zisYiZlqcBlKxzZW4x8DKfZBHjDFJGHjv3/QKc8B4FIaO0eLCZdui0sLX1CCFR9IaTacezI9+4v8mVSV7A4FrSigxFfZoWSappQmHk01ovbsyWR60zDlP9BNQTZctxexpkcDxbD1+SpF88gmbb0NNc1t2BOnszdx8DgZ51liDnvwzQKO9LWMYF13f2nTELwF0aQDAStTl8D2e2qcLAdKhwCIik5jBbz1/k/I/HWVj9I",93860878);
 const TIPI = {S:['Sinonimi','#008000','='],C:['Contrari','#E6C700','≠'],A:['Anagrammi','#FF0000','↻'],K:['Categoria','#9B30FF','⊂'],T:['Traduzioni','#0000FF','EN'],L:['Cambia 1 lettera','#FF6600','1'],X:['Associazioni','#3366FF','&'],B:['Bonus','#FF53CA','★'],P:['1 lettera in +','#8B4513','+1'],M:['1 lettera in −','#7A3DB8','−1']};
 const ORD = ['C','L','A','B','S','X','T','K'];
 const $ = id => document.getElementById(id);
@@ -957,7 +957,7 @@ function trasferisci(wi){ const auto=[], fatte=new Set([wi]), arrivo={}; let cod
 const QUASI=['Ci sei quasi!','Buona strada!','Fuochino!','Stai andando bene!','Quasi!'];
 const DAI=['Niente paura!','Riprova, ce la fai!','Non mollare!','Coraggio!','Capita a tutti!'];
 const aCaso = a => a[Math.floor(Math.random()*a.length)];
-/* domanda_regole */ { const d=document.getElementById('regoleQ'); if(d){ if(st.tent>0||st.scritte>0||st.done) d.remove(); else { const h=e=>{ if(e.target.closest('#tw,#kb,#gVia')){ d.remove(); document.removeEventListener('pointerdown',h,true) } }; document.addEventListener('pointerdown',h,true) } } }
+/* domanda_regole v2 */ { const d=document.getElementById('regoleQ'), pr=document.getElementById('progr'); if(d){ if(st.tent>0||st.scritte>0||st.done) d.remove(); else { if(pr){ pr.before(d); pr.style.display='none' } const h=e=>{ if(e.target.closest('#tw,#kb,#gVia')){ d.remove(); if(pr) pr.style.display=''; document.removeEventListener('pointerdown',h,true) } }; document.addEventListener('pointerdown',h,true) } } }
 function sbagliata(wi, want){ const sh=shown(wi), P=pos(wi), giuste=P.filter((i,j)=>!sh.has(i) && typed[j]===want[i]); typed='';
  if(giuste.length){ st.rev[wi]=(st.rev[wi]||[]).concat(giuste); save(); paint(false); suona('quasi');
   giuste.forEach(i=>{ const t=$(`t${words[wi].ri}_${words[wi].s+i}`); if(t && !fermo()){ t.style.animationDelay='0ms'; t.classList.remove('flip'); void t.getBBox(); t.classList.add('flip') } });
